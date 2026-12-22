@@ -1,0 +1,215 @@
+# AGENTS.md
+
+Central instructions for AI agents working in this repository. The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
+
+## Goal
+
+This repository holds **InCL iOS** ("Inclusive Component Library for iOS"): the components and layouts of the design system of **Digitale Barrierefreiheit e.V.** for iPhone and iPad apps with SwiftUI, published as a Swift package. The association is a German non-profit (eingetragener Verein) in Nuremberg that promotes the accessibility of digital products in German-speaking regions. InCL iOS is one of three component libraries; those for Android and for Vue and Nuxt are projects of their own.
+
+- **It does what the design system specifies.** The manual describes every component with its interface for SwiftUI; this library builds it, no more and no less.
+- **It feels at home on iOS.** Components follow the Human Interface Guidelines and build on the controls of the system. Colors, typeface, shapes and symbols give them the character of the association.
+- **It is easy to use.** An app adds one package and writes `import DbfUI`. What apps easily forget, the components do by themselves: names for VoiceOver, focus, target sizes, growing texts, dark mode.
+- **It is accessible.** A barrier in a component is a barrier in every app that uses it, and undermines the association's credibility. Accessibility is never traded for visual design, convenience or speed.
+- **It is simple.** Small parts with clear names, code that reads nearly like natural language, and tests for everything.
+
+## The design system is the contract
+
+The design system is the sibling checkout `../design-system`; its `AGENTS.md` describes how it works. It specifies how components look and behave, and holds the design tokens and the symbols.
+
+- Every component has a page in `../design-system/docs/komponenten/`. The section „Schnittstelle: SwiftUI“ decides on types, parameters and how the component is built; the sections before it on variants, sizes, states, behavior, accessibility and words. The page `../design-system/docs/digital/ios.md` does the same for layouts and for everything that concerns apps as a whole. All of it is binding, also rules marked „(Vorschlag)“, although these may still change.
+- Read the whole page before you build or change a component, not only its samples.
+- A component MUST NOT offer anything that its page does not specify. If a page contradicts itself, leaves something open or would lead to a barrier, the page changes first, then the component. Never guess and never deviate without saying so.
+- `ManualContractTests` in `Tools` compares both: whatever the manual declares exists, and whatever `DbfUI` offers is declared in the manual.
+- **Colors, sizes and symbols come from there.** `Scripts/import-design-system.sh` writes `Sources/DbfDesign/Generated`, the symbols and the ring of the logo. Never change these files by hand and never write a color or a size of your own; a value that is missing is added to the tokens first.
+- **The usage documentation is the manual.** It is German and has its own rules (`../design-system/AGENTS.md`, `docs/marke/sprache.md`). A change of an interface changes the page in the same task, with pictures where they show something new (see [Pictures for the manual](#pictures-for-the-manual)). Open questions for the association become a proposal in its `DECISIONS.md`.
+- Others work in `../design-system` too. Look at a file right before you edit it, change only what the task needs, and never commit or push there without being asked. If a test here fails for no apparent reason, look first whether something has just changed there.
+- The siblings `../incl-vue` and `../incl-android` build the same components. Look there for how they solve something; never change them.
+
+## Language
+
+- Code, identifiers, file names, doc comments, commit messages and the documents of this repository are English, in American spelling.
+- What people see or hear in an app is German. The few words that components bring themselves, such as „(freiwillig)“ or „Fehler:“, are fixed by the manual and stand in `Sources/DbfUI/Resources/Localizable.xcstrings`. Everything else comes from the app: components MUST NOT invent texts.
+- German texts in tests and in the showcase address people with "du", as the manual does, and take their words from the manual's examples.
+
+## Tech stack
+
+- **Swift 6** in its strict mode for concurrency, and **SwiftUI**. The library depends on no other package.
+- **iOS 18 and iPadOS 18** are the oldest systems. What is newer needs `if #available`, and an equal way for the older ones.
+- **Swift Package Manager** builds and publishes the library. The showcase is an Xcode project that uses the package beside it.
+- **Swift Testing** for unit tests, **XCTest** for UI tests, accessibility audits and pictures.
+- **swift format** and **SwiftLint** for the rules below, **swift-syntax** to read interfaces.
+
+All tools SHOULD be at their latest stable versions; Dependabot proposes updates every Monday (`.github/dependabot.yml`). Follow Apple's documentation of the current SDK rather than memory. The code has to compile with the newest Xcode and with Xcode 26.3, which has the oldest simulators that GitHub offers.
+
+Add a dependency to `Tools` only if Swift or Apple's frameworks cannot reasonably do the job. The library itself MUST NOT get one without the requester's approval. Install nothing system-wide: on Linux, tools run in Docker.
+
+## Commands
+
+| Purpose | Command | Needs |
+| --- | --- | --- |
+| Run all tests of the library and the showcase | `Scripts/test.sh` | macOS |
+| Run them on another device and system | `Scripts/test.sh "iPhone 16" 18.6` | macOS |
+| Take the pictures for the manual | `Scripts/take-screenshots.sh` | macOS |
+| Check the format and the style of the code | `Scripts/lint.sh` | Swift 6.4 |
+| Correct the format | `Scripts/lint.sh --fix` | Swift 6.4 |
+| Compare the library with the manual, and test the tools | `swift test --package-path Tools` | Swift 6.4 |
+| Bring in tokens and symbols from the design system | `Scripts/import-design-system.sh` | Swift 6.4 |
+
+SwiftUI exists only on macOS. On Linux, run what needs only Swift in the container `swift:6.4-noble`, with the folder above this repository mounted, so that the design system is there too:
+
+```bash
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$(dirname "$PWD")":/work -w /work/incl-ios \
+    swift:6.4-noble swift test --package-path Tools
+```
+
+For everything else, somebody runs the scripts on a Mac, or a workflow on GitHub does (`.github/workflows/`):
+
+- **Tests** checks every push and every pull request: code and manual on Linux, the app on an iPhone and an iPad with the newest system, and on an iPhone with the oldest one, on macOS. It takes the design system as it is published on GitHub, so a change that needs something new from there is pushed after it.
+- **Screenshots** is started by hand and keeps the pictures as a download.
+
+Never claim that something works on iOS if it has only been compiled or tested on Linux.
+
+## Project structure
+
+```text
+Package.swift           The library with its two products
+Sources/
+  DbfDesign/            Colors, surfaces, texts and symbols, for components and for the views of apps
+    Generated/          Tokens, color roles and names of symbols, written by the import
+    Resources/          Inter, symbols and their licenses
+  DbfUI/                Components and layouts, one folder for each domain
+    Actions/            Buttons
+    Cards/              Cards and their lists
+    Choices/            Checkboxes, radio buttons, toggle buttons, segmented buttons and switches
+    Controls/           What all controls share, such as colors, margins and hints
+    Developers/         Warnings about a wrong use
+    Disclosures/        Disclosures and accordions
+    Fields/             Text fields, text areas and dropdowns
+    Layouts/            Sections, bands, columns, forms and headings
+    Links/              Links and texts with links
+    Navigation/         The areas of an app
+    Notices/            Notices and the error summary
+    Questions/          What fields and groups ask, with hint and error message
+    Words/              The words that components bring themselves
+Tests/
+  DbfDesignTests/       Contrasts, texts and symbols
+  DbfUITests/           Rules of the components, and their sizes in a simulator
+  DbfTestSupport/       What both share
+Showcase/               App that shows every component, and its UI tests
+  App/Pages/            One page for each component or layout
+  Shared/               The list of pages, which the app and its tests share
+Scripts/                Everything that people and workflows run
+Tools/                  Package of its own: the import of the design system, the comparison with the manual
+```
+
+## Building a component
+
+- A public type is called `Dbf<Name>`, has a file of its own in the folder of its domain and stands in `Sources/DbfUI/DbfUI.docc/DbfUI.md`. Everything else is internal and has no prefix.
+- Interfaces follow the API Design Guidelines of Swift: the title comes first and without a label, as `LocalizedStringKey`; Boolean parameters begin with `is`; content comes last, as a `@ViewBuilder`. Error messages are a `String`, because apps find them at runtime.
+- Build on the control of the system and style it (`ButtonStyle`, `ToggleStyle`), instead of drawing a control with gestures.
+- **Rules are plain values, views only show them.** Which color belongs to which state, how a row wraps, what VoiceOver says: each is a small `struct` or `enum` that a unit test can check without a view.
+- Colors are roles: `.foregroundStyle(.dbf(.text))`. A surface sets the roles for everything on it (`.dbfSurface(_:)`). Texts take their style from `.dbfTextStyle(_:)`.
+- Sizes come from `DbfTokens`. What separates or surrounds words grows with them (`@ScaledMetric(relativeTo: .body)`); lines and the margins of a page do not.
+- What people have set on their device comes from the environment: text size, bold text, more contrast, reduced motion, light or dark mode, direction. Ask for the room that a component has, never for the kind of device or its orientation.
+- `.disabled(true)`, `.focused(_:equals:)`, `.id(_:)` and the modifiers for keyboards have to work on every component as they do on a control of the system.
+- Types rule out a wrong use wherever they can. Where they cannot and people would be left without help, `Misuse` names it and `warnsDevelopers(about:)` tells the developer. An app for people stays silent.
+- Components MUST NOT send requests, load anything or store anything.
+- A new component gets a page in the showcase: a case of `Page`, a view in `App/Pages` and an `Example` for each picture of the manual. The audit and the pictures find it by themselves.
+
+Good examples: `DbfToggleButton` (a control with a style), `DbfTextField` (a field), `DbfRadioGroup` (a group), `DbfSplit` (a layout).
+
+What SwiftUI does not tell you:
+
+- `Group(subviews:)` resolves its parts in the environment that it stands in itself. What the parts need goes outside of it.
+- A `scrollTargetLayout()` inside another one is ignored. In a form, every field has one of its own.
+- `@State` is a macro since Xcode 27: give it its value where you declare it, never through `_name = State(…)`.
+- `.help(_:)` sets the hint of VoiceOver on iOS. A hint of the component follows after it.
+
+## Accessibility
+
+- **WCAG 2.2 level AA is the minimum** for every component in every state. Level AAA SHOULD be met wherever feasible: 7 : 1 for running text, targets of 44 × 44 points.
+- VoiceOver learns name, value, state, role and hint of every control, in the order in which people see them. What only decorates is hidden from it. Voice Control finds a control by its visible words.
+- Texts grow to the largest accessibility sizes. Nothing is cut off, nothing overlaps, and rows become columns before words break.
+- Color is never the only sign. A state shows in a second way too, such as a symbol, a frame or a weight.
+- Contents stand on solid surfaces, never on Liquid Glass; only the bars and menus of the system keep it.
+- Whatever is not available says why.
+- The focus only moves where people expect it, such as to the error summary after they have sent a form. Nothing closes by itself, nothing flashes, and movement stops where people have asked for less of it.
+- Automated tests find only part of all barriers. After a visible change, look at the showcase in a simulator: small iPhone and iPad, light and dark, very large text, from right to left. Tell the requester which checks with VoiceOver, Voice Control and a keyboard are still open on a device.
+
+## Test-driven development
+
+Everything MUST be tested, and the tests come first:
+
+1. Write a test that describes the intended behavior, run it and see it fail for the expected reason.
+2. Write the simplest implementation that makes it pass.
+3. Refactor while all tests stay green.
+
+- `Tests/` mirrors the folders of `Sources/`. Test rules as values, in all branches. What only a rendered view shows, such as the size of a target, stands in `Tests/DbfUITests/Rendering`.
+- `Showcase/UITests` holds what only a running app shows: a tap on a question leads into its field, an error to the place where it is corrected. `AccessibilityAuditTests` runs Apple's audit on every part of every example.
+- Contrasts are tested in light and dark mode: texts and lines on every surface in `ColorTests`, controls in each of their states and on each surface on which they may stand in `PaletteTests`. A new pair of colors gets its place there.
+- Test code follows the same rules as all other code.
+
+## Architecture and code
+
+### Structure
+
+- Every module, type, method and function MUST have **exactly one responsibility** at its level of abstraction. If describing it needs an "and", split it.
+- Everything MUST be small and simple: as little as possible, as much as needed. Do not write code for needs that nobody has yet.
+- Folders follow the domains of the design system, not technical kinds: no folders such as `Utils`, `Helpers` or `Extensions`.
+- Use the patterns of SwiftUI: composition of views, styles, view modifiers, preference and container values, the environment. Views hold no business logic.
+- Prefer values to classes. Everything is as private as it can be.
+
+### Names and comments
+
+- Names MUST say clearly, in the words of the domain, what something is and what it is for, so that the code reads nearly like natural language: `parts.map(\.containerValues.formPart)`, `.warnsDevelopers(about: misuses)`. Avoid unclear abbreviations and generic names such as `data`, `info` or `manager`.
+- **Inline comments are not allowed**, neither in Swift nor in scripts or configuration files. Say it with a name.
+- **Every type, extension, function, method, initializer, property, constant and case MUST have a doc comment** (`///`), whether public or private, also in tests and in the showcase.
+- Doc comments describe purpose and contract: what something is, what it is for, why it is needed where that may surprise, and its parameters, return value and errors (`- Parameters`, `- Returns`, `- Throws`). They do not describe how it works. The first paragraph is one sentence.
+- Public types show how to use them in a short sample.
+- Scripts and workflows start with a comment that says what they are for.
+
+SwiftLint and swift format check these rules as far as they can. Never switch off a rule without asking.
+
+### Formatting
+
+`swift format` (`.swift-format`: four spaces, 110 characters per line) and `.editorconfig` define the format. `Scripts/lint.sh --fix` applies it.
+
+## Pictures for the manual
+
+- Every `Example` in the showcase has a name in kebab case that says what it shows, such as `button-loading`. The manual's pictures have the same name with the mode behind it: `button-loading_light.png` and `button-loading_dark.png`.
+- `Scripts/take-screenshots.sh` takes all of them in both modes, on an iPhone and on an iPad. `Screenshots/` is not committed.
+- The manual gets only the pictures that explain something, as the rules of the design system ask for images: an alternative text, a caption, both modes, and small files.
+- Pictures show the library as it is. Never edit or invent them.
+
+## Publication
+
+The library is under the [MIT license](LICENSE). The ring of the logo, Inter and Tabler Icons are exceptions, named in `README.md`.
+
+Its address is https://github.com/digitale-barrierefreiheit/incl-ios. A version is a tag such as `0.1.0` on `main`, which apps get through Swift Package Manager. Versions follow [Semantic Versioning](https://semver.org): to remove or rename something public, to change its meaning or to require a newer iOS is a breaking change. Identifiers of apps and subsystems begin with `org.digitale-barrierefreiheit.ui`.
+
+Agents MUST NOT publish anything – a repository, a version, a release – without being asked.
+
+## Definition of done
+
+A task is done when:
+
+- [ ] the component does what its page in the manual says, and the requester knows every open question,
+- [ ] the page describes the interface and shows it where a picture helps,
+- [ ] the tests were written first, and all of them pass, also in a simulator with the oldest and the newest system,
+- [ ] `Scripts/lint.sh` reports no problems,
+- [ ] visible changes were checked as described under Accessibility, or the requester was told which checks are still open,
+- [ ] the showcase shows the change,
+- [ ] every declaration has a doc comment, and there are no inline comments,
+- [ ] `README.md` and this file are up to date.
+
+## Git
+
+- Commit, push and open pull requests only when asked.
+- Commit messages are one English sentence in the past tense ending with a period, e.g. `Added the error summary.`
+- As in the association's other repositories, code, commits, issues and pull requests MUST NOT carry any note about AI tools that took part, even if a tool adds it by default.
+- Never commit pictures from the simulator, build output, secrets, personal data or details of internal systems: the repository is public, and what was pushed once cannot be taken back.
+
+## About this file
+
+- `AGENTS.md` is the single source of instructions for all AI agents. Files for single tools, such as `CLAUDE.md`, only refer to it.
+- Keep it current: a change to conventions, commands or structure updates this file in the same commit.

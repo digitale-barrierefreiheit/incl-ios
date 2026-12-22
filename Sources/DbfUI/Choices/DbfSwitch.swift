@@ -1,0 +1,68 @@
+import SwiftUI
+
+/// A setting that is on or off, as the row of a list.
+///
+/// It applies at once.
+///
+/// ```swift
+/// Section("Einstellungen für Videos") {
+///     DbfSwitch("Untertitel", isOn: $model.showsCaptions)
+/// }
+/// ```
+///
+/// Outside of lists, a ``DbfToggleButton`` turns something on, and a ``DbfCheckbox`` asks people to agree.
+public struct DbfSwitch: View {
+    /// What the switch turns on.
+    private let label: LocalizedStringKey
+
+    /// Whether the switch is on.
+    @Binding private var isOn: Bool
+
+    /// A sentence that helps with the switch, or says why nobody can use it.
+    private let hint: LocalizedStringKey?
+
+    /// Whether people can use the switch.
+    @Environment(\.isEnabled) private var isEnabled
+
+    /// Light or dark mode.
+    @Environment(\.colorScheme) private var colorScheme
+
+    /// The room between the label and the hint.
+    @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space1
+
+    /// Creates a switch.
+    ///
+    /// - Parameters:
+    ///   - label: What the switch turns on.
+    ///   - isOn: Whether the switch is on.
+    ///   - hint: A sentence below the label. If nobody can use the switch now, it says why.
+    public init(_ label: LocalizedStringKey, isOn: Binding<Bool>, hint: LocalizedStringKey? = nil) {
+        self.label = label
+        _isOn = isOn
+        self.hint = hint
+    }
+
+    /// The label at the start of the row and the switch of iOS at its end.
+    public var body: some View {
+        Toggle(isOn: $isOn) {
+            VStack(alignment: .leading, spacing: gap) {
+                Text(label)
+                    .dbfTextStyle(.body)
+                    .foregroundStyle(.dbf(isEnabled ? .text : .textMuted))
+                if let hint { HintText(hint) }
+            }
+        }
+        .toggleStyle(.switch)
+        .tint(trackColor)
+        .accessibilityInputLabels([label])
+        .frame(minHeight: DbfTokens.Sizes.targetIos)
+        .warnsDevelopers(about: Misuse.found([.unexplained: !isEnabled && hint == nil]))
+    }
+
+    /// The color of the track while the switch is on.
+    ///
+    /// The knob of iOS is white in both modes, so the track is dark enough for it in both.
+    private var trackColor: Color {
+        colorScheme == .dark ? DbfTokens.Colors.blue500 : DbfTokens.LightRoles.selected
+    }
+}

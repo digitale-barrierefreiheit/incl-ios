@@ -1,0 +1,64 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "%@ %@" : {
+      "comment" : "Joins texts that are translated by themselves.",
+      "shouldTranslate" : false
+    },
+    "%@ (Anmeldung nötig)" : {
+      "comment" : "What VoiceOver says about a link into an area that opens only after signing in. The placeholder holds the words of the link."
+    },
+    "%@%@" : {
+      "comment" : "Joins the pieces of a running text.",
+      "shouldTranslate" : false
+    },
+    "%@%@%@" : {
+      "comment" : "Joins the words of a link and its symbols.",
+      "shouldTranslate" : false
+    },
+    "%@, %@" : {
+      "comment" : "Joins texts that are translated by themselves.",
+      "shouldTranslate" : false
+    },
+    "%@, öffnet sich im Browser" : {
+      "comment" : "What VoiceOver says about a link that leaves the app. The placeholder holds the words of the link."
+    },
+    "%@: %@" : {
+      "comment" : "A message with the word for its kind before it, such as an error."
+    },
+    "%lld Zeichen zu viel" : {
+      "comment" : "Below a text area whose text is too long."
+    },
+    "(freiwillig)" : {
+      "comment" : "Behind the question of a field that people may leave empty."
+    },
+    "Achtung" : {
+      "comment" : "The word for a notice about an action whose consequences last."
+    },
+    "Bitte wählen" : {
+      "comment" : "What a dropdown shows as long as people have chosen nothing."
+    },
+    "Erledigt" : {
+      "comment" : "The word for a notice about something that has worked."
+    },
+    "Fehler" : {
+      "comment" : "The word for a notice about something that has not worked, and for a wrong answer in a form."
+    },
+    "Hinweis" : {
+      "comment" : "The word for a notice with something that helps."
+    },
+    "Noch %lld Zeichen" : {
+      "comment" : "Below a text area with a limit."
+    },
+    "Tastatur schließen" : {
+      "comment" : "The button above the keyboard that puts it away."
+    },
+    "Wichtig" : {
+      "comment" : "The word for a notice with a message that everybody should see."
+    },
+    "Wird geladen" : {
+      "comment" : "What VoiceOver says about a button whose action goes on."
+    }
+  },
+  "version" : "1.0"
+}

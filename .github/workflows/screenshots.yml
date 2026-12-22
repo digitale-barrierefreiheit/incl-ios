@@ -1,0 +1,27 @@
+# Takes the pictures of all examples for the manual of the design system. Started by hand, it keeps them
+# as a file for download.
+name: Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    name: Screenshots
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app
+    steps:
+      - name: Check out the library
+        uses: actions/checkout@v7
+      - name: Take the pictures
+        run: Scripts/take-screenshots.sh
+      - name: Keep the pictures
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: Screenshots
+          if-no-files-found: error

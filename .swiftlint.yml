@@ -1,0 +1,64 @@
+strict: true
+
+included:
+  - Showcase
+  - Sources
+  - Tests
+  - Tools/Sources
+  - Tools/Tests
+
+excluded:
+  - Sources/DbfDesign/Generated
+
+disabled_rules:
+  - implicit_optional_initialization
+  - opening_brace
+  - trailing_comma
+
+opt_in_rules:
+  - accessibility_label_for_image
+  - accessibility_trait_for_button
+  - closure_body_length
+  - empty_count
+  - empty_string
+  - fatal_error_message
+  - file_name
+  - first_where
+  - force_unwrapping
+  - identical_operands
+  - implicitly_unwrapped_optional
+  - last_where
+  - local_doc_comment
+  - missing_docs
+  - modifier_order
+  - private_swiftui_state
+  - prohibited_super_call
+  - sorted_first_last
+  - toggle_bool
+  - variable_shadowing
+  - yoda_condition
+
+line_length: 110
+file_length: 150
+type_body_length: 100
+function_body_length: 20
+closure_body_length: 20
+cyclomatic_complexity:
+  warning: 6
+  ignores_case_statements: true
+
+identifier_name:
+  excluded: [id]
+
+missing_docs:
+  warning: [open, public, package, internal, fileprivate, private]
+  excludes_extensions: false
+  excludes_inherited_types: false
+  excludes_trivial_init: false
+
+custom_rules:
+  no_inline_comments:
+    name: No Inline Comments
+    message: Say it with a name or in a doc comment.
+    regex: "//|/\\*"
+    match_kinds: comment

@@ -1,0 +1,31 @@
+# Dependabot proposes updates every week: minor and patch versions in one pull request, each major
+# version in its own. The library itself depends on nothing, only its tools do.
+version: 2
+updates:
+  - package-ecosystem: swift
+    directory: /Tools
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
+    groups:
+      swift-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"

@@ -1,0 +1,47 @@
+import SwiftUI
+
+/// Inter in a text style, as this person sees it: with their text size, their wish for bold text and their
+/// window.
+///
+/// Texts that change their style in the middle of a line ask for a font this way.
+@propertyWrapper
+package struct StyledFont: DynamicProperty {
+    /// How the design system sets the text.
+    let typesetting: Typesetting
+
+    /// The font size in narrow windows, grown with the text size that people have chosen.
+    @ScaledMetric private var narrowSize: CGFloat
+
+    /// The font size in wide windows, grown with the text size that people have chosen.
+    @ScaledMetric private var wideSize: CGFloat
+
+    /// Whether the window is narrow or wide.
+    @Environment(\.horizontalSizeClass) private var windowWidth
+
+    /// Whether people have turned on bold text.
+    @Environment(\.legibilityWeight) private var legibilityWeight
+
+    /// Prepares the font of a text style.
+    ///
+    /// - Parameter style: The text style.
+    package init(_ style: DbfTextStyle) {
+        typesetting = style.typesetting
+        _narrowSize = ScaledMetric(wrappedValue: typesetting.narrowSize, relativeTo: typesetting.reference)
+        _wideSize = ScaledMetric(wrappedValue: typesetting.wideSize, relativeTo: typesetting.reference)
+    }
+
+    /// The font.
+    package var wrappedValue: Font {
+        InterFont(size: size, weight: weight).font
+    }
+
+    /// The font size in this window.
+    var size: CGFloat {
+        windowWidth == .regular ? wideSize : narrowSize
+    }
+
+    /// How strong the letters are for this person.
+    private var weight: InterWeight {
+        legibilityWeight == .bold ? typesetting.weight.stronger : typesetting.weight
+    }
+}
