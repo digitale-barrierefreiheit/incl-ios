@@ -15,12 +15,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: [iphone, ipad]
+        include:
+          - device: iphone
+            simulator: iPhone 17
+          - device: ipad
+            simulator: iPad Pro 11-inch (M5)
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app
     steps:
       - name: Check out the library
         uses: actions/checkout@v7
+      - name: Start the simulator
+        timeout-minutes: 20
+        run: Scripts/start-simulator.sh "${{ matrix.simulator }}" 27.2
       - name: Take the pictures
         timeout-minutes: 60
         run: Scripts/take-screenshots.sh ${{ matrix.device }}

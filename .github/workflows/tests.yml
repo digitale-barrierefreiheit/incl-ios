@@ -71,13 +71,9 @@ jobs:
     steps:
       - name: Check out the library
         uses: actions/checkout@v7
-      - name: Wait for the simulator, which a new machine finds only some time after its start
-        timeout-minutes: 5
-        run: |
-          until xcodebuild -showdestinations -project Showcase/Showcase.xcodeproj -scheme Showcase \
-              | grep --quiet "OS:${{ matrix.system }}, name:${{ matrix.device }} }"; do
-              sleep 5
-          done
+      - name: Start the simulator
+        timeout-minutes: 20
+        run: Scripts/start-simulator.sh "${{ matrix.device }}" "${{ matrix.system }}"
       - name: Test the library and the showcase
         timeout-minutes: 60
         run: Scripts/test.sh "${{ matrix.device }}" "${{ matrix.system }}"
