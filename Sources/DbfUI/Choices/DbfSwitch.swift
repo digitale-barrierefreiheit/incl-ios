@@ -2,11 +2,14 @@ import SwiftUI
 
 /// A setting that is on or off, as the row of a list.
 ///
-/// It applies at once.
+/// It applies at once. A heading above it needs our text style and color, because the gray of iOS is hard
+/// to read.
 ///
 /// ```swift
-/// Section("Einstellungen für Videos") {
+/// Section {
 ///     DbfSwitch("Untertitel", isOn: $model.showsCaptions)
+/// } header: {
+///     Text("Einstellungen für Videos").dbfTextStyle(.label).foregroundStyle(.dbf(.text))
 /// }
 /// ```
 ///

@@ -12,6 +12,8 @@ struct BandRingTests {
     }
 
     /// The ring grows with the band up to its largest size.
+    ///
+    /// - Throws: An error if a band has no ring.
     @Test func growsWithTheBand() throws {
         #expect(try #require(BandRing(bandWidth: 1000, textScale: 1)).size == 420)
         #expect(try #require(BandRing(bandWidth: 2000, textScale: 1)).size == 544)
@@ -20,6 +22,8 @@ struct BandRingTests {
     /// Words end before the ring.
     ///
     /// In a very wide band, the ring already lies outside of the page.
+    ///
+    /// - Throws: An error if a band has no ring.
     @Test func keepsWordsAway() throws {
         #expect(try #require(BandRing(bandWidth: 1000, textScale: 1)).roomBesideWords == 273)
         #expect(try #require(BandRing(bandWidth: 2400, textScale: 1)).roomBesideWords == 0)

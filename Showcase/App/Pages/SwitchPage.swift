@@ -55,6 +55,6 @@ struct SwitchPage: View {
     /// - Parameter title: What the settings have in common.
     /// - Returns: The heading.
     private func heading(_ title: LocalizedStringKey) -> some View {
-        Text(title).dbfTextStyle(.label).foregroundStyle(.dbf(.textMuted))
+        Text(title).dbfTextStyle(.label).foregroundStyle(.dbf(.text))
     }
 }

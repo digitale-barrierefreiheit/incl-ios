@@ -24,6 +24,8 @@ struct ImportedDesignSystemTests {
     /// Nothing has changed since the last import.
     ///
     /// If this fails, run `Scripts/import-design-system.sh`.
+    ///
+    /// - Throws: An error if a file is missing.
     @Test func isUpToDate() throws {
         let folders = try DesignSystemImport(from: Self.designSystem, into: Self.library).folders()
         for (folder, files) in folders {
@@ -35,6 +37,8 @@ struct ImportedDesignSystemTests {
     }
 
     /// All sizes that the design system itself writes for iOS have the same names and values here.
+    ///
+    /// - Throws: An error if a file is missing.
     @Test func matchesTheSizesOfTheDesignSystem() throws {
         let original = try text(
             at: Self.designSystem.appending(path: "packages/tokens/swift/DbfTokens.swift")
@@ -48,6 +52,8 @@ struct ImportedDesignSystemTests {
     }
 
     /// All colors that the design system itself writes for iOS have names here, too.
+    ///
+    /// - Throws: An error if a file is missing.
     @Test func matchesTheColorsOfTheDesignSystem() throws {
         let original = try text(
             at: Self.designSystem.appending(path: "packages/tokens/swift/DbfTokens.swift")

@@ -24,6 +24,8 @@ struct LinkNoteTests {
     }
 
     /// The note about signing in comes last.
+    ///
+    /// - Throws: An error if the address is none.
     @Test func putsSigningInLast() throws {
         let destination = try #require(URL(string: "https://example.org"))
         #expect(LinkNote.notes(on: destination, isSignInRequired: true) == [.opensInBrowser, .needsSignIn])

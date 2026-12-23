@@ -19,22 +19,26 @@ struct ErrorBarTests {
     ///
     /// - Parameter hasError: Whether its answer is wrong.
     /// - Returns: The picture.
-    private func picture(hasError: Bool) -> Picture? {
-        Picture(
-            of: Color.clear.frame(width: Self.size, height: Self.size).modifier(ErrorBar(isVisible: hasError))
-        )
+    /// - Throws: An error if there is no picture.
+    private func pictureOfField(hasError: Bool) throws -> Picture {
+        let field = Color.clear.frame(width: Self.size, height: Self.size)
+        return try #require(Picture(of: field.modifier(ErrorBar(isVisible: hasError))))
     }
 
     /// The bar stands in the margin before the field.
+    ///
+    /// - Throws: An error if there is no picture.
     @Test func standsInTheMargin() throws {
-        let picture = try #require(picture(hasError: true))
+        let picture = try pictureOfField(hasError: true)
         #expect(picture.isDrawn(at: Self.placeInTheMargin))
         #expect(!picture.isDrawn(at: Self.placeInTheField))
     }
 
     /// A right answer has no bar.
+    ///
+    /// - Throws: An error if there is no picture.
     @Test func appearsOnlyWithAnError() throws {
-        let picture = try #require(picture(hasError: false))
+        let picture = try pictureOfField(hasError: false)
         #expect(!picture.isDrawn(at: Self.placeInTheMargin))
     }
 }

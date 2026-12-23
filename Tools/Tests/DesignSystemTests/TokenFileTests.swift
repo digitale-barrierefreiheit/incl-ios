@@ -15,6 +15,8 @@ struct TokenFileTests {
     }
 
     /// A token knows its groups, its value and what it is for.
+    ///
+    /// - Throws: An error if the text is not written in JSON.
     @Test func readsTokensInGroups() throws {
         let tokens = try tokens(
             in: """
@@ -34,12 +36,16 @@ struct TokenFileTests {
     }
 
     /// Steps stand in the order of their numbers, not of their letters.
+    ///
+    /// - Throws: An error if the text is not written in JSON.
     @Test func sortsStepsByTheirNumbers() throws {
         let tokens = try tokens(in: #"{ "blue": { "100": { "$value": 1 }, "50": { "$value": 2 } } }"#)
         #expect(tokens.map(\.path.last) == ["50", "100"])
     }
 
     /// What only websites need is marked, and apps do without it.
+    ///
+    /// - Throws: An error if the text is not written in JSON.
     @Test func recognizesTokensForWebsites() throws {
         let tokens = try tokens(
             in: """

@@ -39,6 +39,8 @@ struct FormErrorsTests {
     }
 
     /// The page scrolls to the field and not to the error in the summary, which stands above it.
+    ///
+    /// - Throws: An error if there is none to look at.
     @Test func setsErrorsApartFromTheirFields() throws {
         let errors = DbfFormErrors<Field>([(.email, "Gib eine Adresse ein.")])
         let error = try #require(errors.all.first)
