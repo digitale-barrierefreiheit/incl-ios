@@ -17,6 +17,10 @@ struct SwitchPage: View {
         List {
             availableSettings
             unavailableSettings
+            Section {
+            } footer: {
+                EndOfExample()
+            }
         }
         .exhibited(as: "switch-settings")
     }
@@ -47,8 +51,6 @@ struct SwitchPage: View {
             .disabled(true)
         } header: {
             heading("Nicht verfügbar")
-        } footer: {
-            EndOfExample().padding(.top, DbfTokens.Sizes.layoutGutterNarrow)
         }
     }
 

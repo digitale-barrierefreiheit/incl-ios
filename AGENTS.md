@@ -114,7 +114,7 @@ Tools/                  Package of its own: the import of the design system, the
 - `.disabled(true)`, `.focused(_:equals:)`, `.id(_:)` and the modifiers for keyboards have to work on every component as they do on a control of the system.
 - Types rule out a wrong use wherever they can. Where they cannot and people would be left without help, `Misuse` names it and `warnsDevelopers(about:)` tells the developer. An app for people stays silent.
 - Components MUST NOT send requests, load anything or store anything.
-- A new component gets a page in the showcase: a case of `Page`, a view in `App/Pages` and an `Example` for each picture of the manual. The `Exhibition` shows every example alone; there the audit and the pictures find it by themselves. What reaches from one edge of the screen to the other, such as a band, stands alone on a `Stage`. A page that scrolls by itself, such as a list, sets `EndOfExample` at its end, so that tests know how far to scroll and where to cut the picture.
+- A new component gets a page in the showcase: a case of `Page`, a view in `App/Pages` and an `Example` for each picture of the manual. The `Exhibition` shows every example alone; there the audit and the pictures find it by themselves. What reaches from one edge of the screen to the other, such as a band, stands alone on a `Stage`. A page that scrolls by itself, such as a list, sets `EndOfExample` at its end, in a list as a section of its own, so that tests know how far to scroll and where to cut the picture.
 
 Good examples: `DbfToggleButton` (a control with a style), `DbfTextField` (a field), `DbfRadioGroup` (a group), `DbfSplit` (a layout).
 
@@ -131,7 +131,9 @@ What SwiftUI does not tell you:
 - A stack with a limited height, as on a page that does not scroll, shares it evenly among its parts and cuts texts off although there is room for all. A component ends with `.takingNeededHeight()`, which prevents this.
 - Whether a shape mirrors by itself depends on the app around the library; tests on iOS 18 do not mirror it. A shape that points somewhere says it with `layoutDirectionBehavior`.
 - The contrast and the text size that SwiftUI hands down from view to view do not reach sheets, menus and dialogs. They follow the window: whatever an app offers in its own settings goes there as a `WindowSetting`. Values of our own do reach a sheet: what a row tells its buttons is also heard by those in a sheet that opens from it.
-- On iOS 18, the accent color overlooks the contrast that an app hands to its window, both in sheets and in an app that starts with more contrast. `dbfMoreContrast(_:)` therefore gives the window the stronger color of links itself. A `.tint(_:)` around the whole app would do so too, but it turns the black buttons in the bars of iOS 27 blue.
+- On iOS 18, the accent color overlooks the contrast that an app hands to its window, both in sheets and in an app that starts with more contrast. `dbfMoreContrast(_:)` therefore gives the window the stronger color of links itself.
+- From iOS 26 on, the buttons in the bars are black, or white in dark mode. A `.tint(_:)` around them turns them blue. That is why `DbfNavigation` takes its own back for the pages.
+- A `NavigationStack` inside another navigation, as in the catalog of the showcase, shows no bar of its own. The `Exhibition` shows it.
 - Before iOS 26, the tab bar shows the areas that are not the current one in a gray that is too pale, and SwiftUI cannot change it. `ReadableTabBar` does so with UIKit, before the area appears: any later, a navigation that appears in a running app keeps its gray. In a phone that lies on its side, the bar fits every symbol into a square of 20 points.
 - `.background(_:in:)` does not mirror its shape from right to left. A shape that points somewhere is a view of its own: `.background { shape.fill(…) }`.
 - A `ForEach` gives its rows the identity of their elements. If a field has the same one, the page scrolls to whichever comes first.

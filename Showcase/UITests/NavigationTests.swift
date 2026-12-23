@@ -10,6 +10,24 @@ final class NavigationTests: XCTestCase {
         XCTAssert(app.element(.staticText, named: "Schreib uns").waitForExistence(timeout: .patience))
     }
 
+    /// The buttons in the bar of a page look as usual, which is black since iOS 26.
+    ///
+    /// Only the current area is blue.
+    ///
+    /// - Throws: An error if there is no picture of the button.
+    func testLeavesTheBarsOfPagesToTheSystem() throws {
+        let app = XCUIApplication.launched(at: .exhibition(from: .navigation))
+        app.element(.button, named: "Kontakt").tap()
+        let button = app.buttons["Anrufen"]
+        XCTAssert(button.waitForExistence(timeout: .patience))
+        let contrast = try button.contrast()
+        if #available(iOS 26, *) {
+            XCTAssertGreaterThan(contrast, 18)
+        } else {
+            XCTAssertGreaterThan(contrast, 7)
+        }
+    }
+
     /// The names of all areas stand out, also if the navigation appears in an app that is already running.
     ///
     /// - Throws: An error if there is no picture of a name.
