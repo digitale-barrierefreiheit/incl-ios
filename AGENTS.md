@@ -97,7 +97,7 @@ Tests/
   DbfTestSupport/       What both share
 Showcase/               App that shows every component, and its UI tests
   App/Pages/            One page for each component or layout
-  Shared/               The list of pages, which the app and its tests share
+  Shared/               The pages and what the app shows first, which its tests know too
 Scripts/                Everything that people and workflows run
 Tools/                  Package of its own: the import of the design system, the comparison with the manual
 ```
@@ -114,7 +114,7 @@ Tools/                  Package of its own: the import of the design system, the
 - `.disabled(true)`, `.focused(_:equals:)`, `.id(_:)` and the modifiers for keyboards have to work on every component as they do on a control of the system.
 - Types rule out a wrong use wherever they can. Where they cannot and people would be left without help, `Misuse` names it and `warnsDevelopers(about:)` tells the developer. An app for people stays silent.
 - Components MUST NOT send requests, load anything or store anything.
-- A new component gets a page in the showcase: a case of `Page`, a view in `App/Pages` and an `Example` for each picture of the manual. The audit and the pictures find it by themselves.
+- A new component gets a page in the showcase: a case of `Page`, a view in `App/Pages` and an `Example` for each picture of the manual. The `Exhibition` shows every example alone; there the audit and the pictures find it by themselves.
 
 Good examples: `DbfToggleButton` (a control with a style), `DbfTextField` (a field), `DbfRadioGroup` (a group), `DbfSplit` (a layout).
 
@@ -124,6 +124,9 @@ What SwiftUI does not tell you:
 - A `scrollTargetLayout()` inside another one is ignored. In a form, every field has one of its own.
 - `@State` is a macro since Xcode 27: give it its value where you declare it, never through `_name = State(…)`.
 - `.help(_:)` sets the hint of VoiceOver on iOS. A hint of the component follows after it.
+- An `alignmentGuide` is ignored if its view stands in a condition inside an `overlay`. Let the view stay there and become transparent.
+- `.animation(_:value:)` also moves a control that gets another place at the same time. `.fadingColors(with:)` lets only its colors move.
+- A `ForEach` gives its rows the identity of their elements. If a field has the same one, the page scrolls to whichever comes first.
 
 ## Accessibility
 
@@ -145,7 +148,8 @@ Everything MUST be tested, and the tests come first:
 3. Refactor while all tests stay green.
 
 - `Tests/` mirrors the folders of `Sources/`. Test rules as values, in all branches. What only a rendered view shows, such as the size of a target, stands in `Tests/DbfUITests/Rendering`.
-- `Showcase/UITests` holds what only a running app shows: a tap on a question leads into its field, an error to the place where it is corrected. `AccessibilityAuditTests` runs Apple's audit on every part of every example.
+- `Showcase/UITests` holds what only a running app shows: a tap on a question leads into its field, an error to the place where it is corrected. `AccessibilityAuditTests` runs Apple's audit on every part of every example, without its two checks of the text size, which raise false alarms.
+- A UI test has to end within 15 minutes, otherwise the system stops it. Starting the app takes the longest: whoever visits all examples starts the `Exhibition` once.
 - Contrasts are tested in light and dark mode: texts and lines on every surface in `ColorTests`, controls in each of their states and on each surface on which they may stand in `PaletteTests`. A new pair of colors gets its place there.
 - Test code follows the same rules as all other code.
 
@@ -177,8 +181,10 @@ SwiftLint and swift format check these rules as far as they can. Never switch of
 ## Pictures for the manual
 
 - Every `Example` in the showcase has a name in kebab case that says what it shows, such as `button-loading`. The manual's pictures have the same name with the mode behind it: `button-loading_light.png` and `button-loading_dark.png`.
-- `Scripts/take-screenshots.sh` takes all of them in both modes, on an iPhone and on an iPad. `Screenshots/` is not committed.
+- `Scripts/take-screenshots.sh` takes all of them on an iPhone and on an iPad, with two pixels per point. `Screenshots/` is not committed.
+- It takes two more of each example, which are not for the manual: `_large-text` and `_right-to-left` show whether a component stands the largest text and the other direction. Look at them after every visible change. An example that is higher than the screen continues in `button-variants-2_large-text.png`.
 - The manual gets only the pictures that explain something, as the rules of the design system ask for images: an alternative text, a caption, both modes, and small files.
+- Look at each picture in both modes, shrink it with `optipng -o2` and copy it to `../design-system/docs/public/ios/`. The name of a picture from the iPad ends with `-ipad` before the mode: `navigation-areas-ipad_light.png`.
 - Pictures show the library as it is. Never edit or invent them.
 
 ## Publication

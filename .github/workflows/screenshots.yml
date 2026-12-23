@@ -1,5 +1,5 @@
 # Takes the pictures of all examples for the manual of the design system. Started by hand, it keeps them
-# as a file for download.
+# as a file for download, one for each device. If it fails, the pictures that exist until then are kept.
 name: Screenshots
 
 on:
@@ -10,18 +10,24 @@ permissions:
 
 jobs:
   screenshots:
-    name: Screenshots
+    name: Screenshots on ${{ matrix.device }}
     runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iphone, ipad]
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app
     steps:
       - name: Check out the library
         uses: actions/checkout@v7
       - name: Take the pictures
-        run: Scripts/take-screenshots.sh
+        timeout-minutes: 60
+        run: Scripts/take-screenshots.sh ${{ matrix.device }}
       - name: Keep the pictures
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: screenshots
+          name: screenshots-${{ matrix.device }}
           path: Screenshots
           if-no-files-found: error
