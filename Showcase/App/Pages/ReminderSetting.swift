@@ -12,7 +12,7 @@ struct ReminderSetting: View {
     /// When the app reminds this person of an event.
     @State private var time: String? = "Einen Tag vorher"
 
-    /// The dropdown, whose change gets lost.
+    /// The dropdown, whose change gets lost, and its notice, which is as wide as the field.
     var body: some View {
         UnsavedSetting(value: $time, title: "Wir erinnern dich weiterhin einen Tag vorher.") {
             DbfDropdown(
@@ -22,5 +22,6 @@ struct ReminderSetting: View {
                 isSetting: true
             )
         }
+        .dbfReadingWidth()
     }
 }
