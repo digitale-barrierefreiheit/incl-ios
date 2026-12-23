@@ -14,6 +14,14 @@ extension XCUIApplication {
     /// The setting of the device that holds the text size.
     private static let textSizeKey = "-UIPreferredContentSizeCategoryName"
 
+    /// The settings of a German device on which people have written before.
+    ///
+    /// On a new one, the system covers its first keyboard with an introduction, and what a test types gets
+    /// lost.
+    private static let usualSettings = [
+        "-AppleLanguages", "(de)", "-AppleLocale", "de_DE", "-DidShowContinuousPathIntroduction", "YES",
+    ]
+
     /// Starts the showcase, which speaks German.
     ///
     /// - Parameters:
@@ -22,25 +30,18 @@ extension XCUIApplication {
     /// - Returns: The running showcase.
     static func launched(at start: Start, with settings: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"] + settings
+        app.launchArguments = usualSettings + settings
         app.launchEnvironment = start.environment
         app.launch()
         return app
     }
 
-    /// Writes into the field that has the focus.
+    /// Writes into the field that has the focus, as soon as the keyboard is open.
     ///
     /// - Parameter words: What somebody writes.
     func write(_ words: String) {
-        closeIntroductionOfKeyboard()
+        _ = keyboards.firstMatch.waitForExistence(timeout: .patience)
         typeText(words)
-    }
-
-    /// Closes the introduction with which the system covers its keyboard when somebody writes for the first
-    /// time on a device.
-    func closeIntroductionOfKeyboard() {
-        let introduction = descendants(matching: .any)["UIContinuousPathIntroductionView"].firstMatch
-        if introduction.waitForExistence(timeout: 2) { introduction.buttons.firstMatch.tap() }
     }
 
     /// The button that closes the keyboard of a text area.

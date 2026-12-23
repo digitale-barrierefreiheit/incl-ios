@@ -70,7 +70,6 @@ final class KeyboardTests: XCTestCase {
     private func startedMessage(with settings: [String] = []) -> XCUIApplication {
         let app = XCUIApplication.launched(at: .catalog(.textArea), with: settings)
         app.element(named: "Deine Nachricht").tap()
-        app.closeIntroductionOfKeyboard()
         XCTAssert(app.keyboardCloser.waitForExistence(timeout: .patience))
         return app
     }
