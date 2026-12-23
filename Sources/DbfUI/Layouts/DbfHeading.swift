@@ -2,7 +2,8 @@ import SwiftUI
 
 /// A heading.
 ///
-/// VoiceOver knows its level, so that people can jump from one heading to the next.
+/// VoiceOver knows its level, so that people can jump from one heading to the next. A word that is too long
+/// for a line goes on in the next one after a hyphen.
 ///
 /// ```swift
 /// DbfHeading("Termine", level: .h2)
@@ -27,11 +28,7 @@ public struct DbfHeading: View {
 
     /// The heading in the size of its level.
     public var body: some View {
-        Text(title)
-            .dbfTextStyle(DbfTextStyle(of: level))
-            .foregroundStyle(.dbf(.heading))
-            .takingNeededHeight()
-            .accessibilityAddTraits(.isHeader)
+        HeadingWords(words: title, style: DbfTextStyle(of: level))
             .accessibilityHeading(level)
     }
 }

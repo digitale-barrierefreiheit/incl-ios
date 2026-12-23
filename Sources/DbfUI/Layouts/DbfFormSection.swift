@@ -47,10 +47,6 @@ public struct DbfFormSection<Content: View>: View {
     ///
     /// The section does not know its place in the outline of the page, so it names no level to VoiceOver.
     private var heading: some View {
-        Text(title)
-            .dbfTextStyle(.heading3)
-            .foregroundStyle(.dbf(.heading))
-            .takingNeededHeight()
-            .accessibilityAddTraits(.isHeader)
+        HeadingWords(words: title, style: .heading3)
     }
 }
