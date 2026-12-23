@@ -10,7 +10,7 @@ extension View {
     /// - Parameter state: What decides the colors.
     /// - Returns: The control.
     func fadingColors(with state: some Equatable) -> some View {
-        animation(.colorChange, value: state).geometryGroup()
+        WholePoints { self }.animation(.colorChange, value: state).geometryGroup()
     }
 }
 

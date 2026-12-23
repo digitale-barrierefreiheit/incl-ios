@@ -20,7 +20,7 @@ struct ControlSurface: ViewModifier {
             .foregroundStyle(palette.words)
             .padding(DbfTokens.Sizes.borderControl)
             .frame(minWidth: smallestSize.width, minHeight: smallestSize.height)
-            .background(palette.fill, in: shape)
+            .background { shape.fill(palette.fill) }
             .overlay { shape.strokeBorder(palette.frame, lineWidth: palette.frameWidth) }
             .contentShape(Rectangle())
             .fadingColors(with: palette)

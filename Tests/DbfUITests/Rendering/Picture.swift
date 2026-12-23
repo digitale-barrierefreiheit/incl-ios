@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// A picture of a view and of what it draws outside of its bounds.
 @MainActor
@@ -16,11 +17,29 @@ struct Picture {
     ///
     /// - Parameter view: The view.
     init?(of view: some View) {
-        let renderer = ImageRenderer(content: view.padding(Self.margin))
-        renderer.scale = 1
-        guard let drawing = renderer.cgImage, let pixels = drawing.dataProvider?.data else { return nil }
-        image = drawing
+        var drawing: UIImage?
+        ImageRenderer(content: view.padding(Self.margin)).render { size, draw in
+            drawing = Self.drawing(of: size, with: draw)
+        }
+        guard let bitmap = drawing?.cgImage, let pixels = bitmap.dataProvider?.data else { return nil }
+        image = bitmap
         colors = pixels as Data
+    }
+
+    /// Draws a picture at once, while a renderer would finish its own one later.
+    ///
+    /// - Parameters:
+    ///   - size: The size of the picture.
+    ///   - draw: What draws the view. It counts from the lower edge of the picture upward.
+    /// - Returns: The picture.
+    private static func drawing(of size: CGSize, with draw: (CGContext) -> Void) -> UIImage {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        return UIGraphicsImageRenderer(size: size, format: format).image { picture in
+            picture.cgContext.translateBy(x: 0, y: size.height)
+            picture.cgContext.scaleBy(x: 1, y: -1)
+            draw(picture.cgContext)
+        }
     }
 
     /// Whether the view draws something at a place.

@@ -27,9 +27,6 @@ public struct DbfButton: View {
     /// The room between the button and the reason below it.
     @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space2
 
-    /// The room between the ring and the words.
-    @ScaledMetric(relativeTo: .body) private var ringGap = DbfTokens.Sizes.space2
-
     /// Creates a button.
     ///
     /// - Parameters:
@@ -61,8 +58,13 @@ public struct DbfButton: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: gap) {
             Button(action: act) {
-                HStack(spacing: ringGap) {
-                    if isLoading { LoadingRing() }
+                if isLoading {
+                    Label {
+                        Text(title)
+                    } icon: {
+                        LoadingRing()
+                    }
+                } else {
                     Text(title)
                 }
             }

@@ -68,6 +68,14 @@ struct ControlSizeTests {
         #expect(row.height > words.height + DbfTokens.Sizes.controlChoice)
     }
 
+    /// Very large words have the whole line while their button is loading, and the ring stands above them.
+    @Test func leavesTheLineToLoadingWords() {
+        let usual = Measured(DbfButton("Antrag absenden") {}, at: .accessibility3).size
+        let loading = Measured(DbfButton("Antrag absenden", isLoading: true) {}, at: .accessibility3).size
+        #expect(loading.width == usual.width)
+        #expect(loading.height > usual.height)
+    }
+
     /// A symbol alone stays as wide as it is high.
     ///
     /// - Parameter textSize: The text size.
