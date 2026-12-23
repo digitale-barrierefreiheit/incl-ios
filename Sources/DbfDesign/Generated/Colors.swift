@@ -15,11 +15,6 @@ extension DbfTokens {
         /// Token `color.amber.700`.
         public static let amber700 = Color(hex: 0x854A00)
 
-        /// Warnings on light backgrounds with more contrast (10.8:1 on white).
-        ///
-        /// Token `color.amber.800`.
-        public static let amber800 = Color(hex: 0x5E3300)
-
         /// Token `color.blue.50`.
         public static let blue50 = Color(hex: 0xEDF7FF)
 
@@ -73,6 +68,21 @@ extension DbfTokens {
         ///
         /// Token `color.blue-muted.300`.
         public static let blueMuted300 = Color(hex: 0xAAC0D3)
+
+        /// Lines on the emphasis surface with more contrast (5.3:1 on Blau 900).
+        ///
+        /// Token `color.blue-muted.400`.
+        public static let blueMuted400 = Color(hex: 0x87A1BD)
+
+        /// Lines on the emphasis surface in light mode (2.9:1 on Blau 800).
+        ///
+        /// Token `color.blue-muted.500`.
+        public static let blueMuted500 = Color(hex: 0x6986A4)
+
+        /// Lines on the emphasis surface in dark mode (2.8:1 on Blau 900).
+        ///
+        /// Token `color.blue-muted.600`.
+        public static let blueMuted600 = Color(hex: 0x54718E)
 
         /// Visited links on light backgrounds (7.7:1 on white).
         ///
@@ -137,11 +147,11 @@ extension DbfTokens {
         /// Token `color.chart.7`.
         public static let chart7 = Colors.brandAnthracite
 
-        /// Attributes, properties and parameters in code samples in dark mode with more contrast (10.1:1 on
+        /// Attributes, properties and parameters in code samples in dark mode with more contrast (9.1:1 on
         /// Neutral 900).
         ///
         /// Token `color.code-brown.200`.
-        public static let codeBrown200 = Color(hex: 0xF0D5B6)
+        public static let codeBrown200 = Color(hex: 0xEFC89A)
 
         /// Attributes, properties and parameters in code samples in dark mode (7.6:1 on Neutral 900).
         ///
@@ -159,10 +169,10 @@ extension DbfTokens {
         /// Token `color.code-brown.800`.
         public static let codeBrown800 = Color(hex: 0x5B340A)
 
-        /// Texts and numbers in code samples in dark mode with more contrast (10.1:1 on Neutral 900).
+        /// Texts and numbers in code samples in dark mode with more contrast (9.1:1 on Neutral 900).
         ///
         /// Token `color.code-moss.200`.
-        public static let codeMoss200 = Color(hex: 0xBFE2C5)
+        public static let codeMoss200 = Color(hex: 0xA7DBB1)
 
         /// Texts and numbers in code samples in dark mode (7.6:1 on Neutral 900).
         ///
@@ -179,11 +189,11 @@ extension DbfTokens {
         /// Token `color.code-moss.800`.
         public static let codeMoss800 = Color(hex: 0x144623)
 
-        /// Elements, types and functions in code samples in dark mode with more contrast (10.1:1 on Neutral
+        /// Elements, types and functions in code samples in dark mode with more contrast (9.1:1 on Neutral
         /// 900).
         ///
         /// Token `color.code-raspberry.200`.
-        public static let codeRaspberry200 = Color(hex: 0xFFCCDA)
+        public static let codeRaspberry200 = Color(hex: 0xFFBDD0)
 
         /// Elements, types and functions in code samples in dark mode (7.7:1 on Neutral 900).
         ///
@@ -201,10 +211,10 @@ extension DbfTokens {
         /// Token `color.code-raspberry.800`.
         public static let codeRaspberry800 = Color(hex: 0x6E203E)
 
-        /// Keywords in code samples in dark mode with more contrast (10.1:1 on Neutral 900).
+        /// Keywords in code samples in dark mode with more contrast (9.1:1 on Neutral 900).
         ///
         /// Token `color.code-violet.200`.
-        public static let codeViolet200 = Color(hex: 0xE1D3FF)
+        public static let codeViolet200 = Color(hex: 0xD9C6FF)
 
         /// Keywords in code samples in dark mode (7.6:1 on Neutral 900).
         ///
@@ -232,11 +242,6 @@ extension DbfTokens {
 
         /// Token `color.green.700`.
         public static let green700 = Color(hex: 0x02684A)
-
-        /// Success on light backgrounds with more contrast (10.8:1 on white).
-        ///
-        /// Token `color.green.800`.
-        public static let green800 = Color(hex: 0x004731)
 
         /// Token `color.neutral.0`.
         public static let neutral0 = Color(hex: 0xFFFFFF)
@@ -305,10 +310,5 @@ extension DbfTokens {
         ///
         /// Token `color.yellow.800`.
         public static let yellow800 = Color(hex: 0x5A4600)
-
-        /// Marker behind light text in dark mode with more contrast (9.9:1 with Neutral 50).
-        ///
-        /// Token `color.yellow.900`.
-        public static let yellow900 = Color(hex: 0x4C3B06)
     }
 }

@@ -63,13 +63,38 @@ struct ColorTests {
         #expect(surface.replacement(for: .background) == expected)
     }
 
-    /// Separators only shine through an emphasis surface, unless people have asked for more contrast.
-    @Test func softensSeparatorsOnEmphasis() {
-        let separator = light(of: DbfColorRole.border.color(on: .emphasis, in: Appearance()))
-        #expect(abs(separator.opacity - 0.35) < 0.001)
-        let clearSeparator = DbfColorRole.border.color(on: .emphasis, in: Appearance(hasMoreContrast: true))
-        #expect(light(of: clearSeparator).opacity == 1)
-        #expect(light(of: DbfColorRole.border.color(on: .page, in: Appearance())).opacity == 1)
+    /// Lines and whatever people cannot use have colors of their own on an emphasis surface.
+    ///
+    /// The pale gray of a page would glare there. On a calm surface, the words of a control that people
+    /// cannot use stay gray, while secondary text becomes as strong as running text.
+    ///
+    /// - Parameters:
+    ///   - surface: The surface.
+    ///   - role: The role that a view asks for.
+    ///   - expected: The role whose color the view gets.
+    @Test(arguments: [
+        (DbfSurface.emphasis, DbfColorRole.border, DbfColorRole.emphasisBorder),
+        (.emphasis, .borderDisabled, .emphasisBorder),
+        (.emphasis, .textDisabled, .emphasisTextDisabled),
+        (.emphasis, .surfaceDisabled, .surfaceEmphasis),
+        (.calm, .textDisabled, .textDisabled),
+        (.calm, .textMuted, .text),
+    ])
+    func staysQuietOnColoredSurfaces(surface: DbfSurface, role: DbfColorRole, expected: DbfColorRole) {
+        #expect(surface.replacement(for: role) == expected)
+    }
+
+    /// Whatever people cannot use looks different from what they can use, also with more contrast.
+    ///
+    /// - Parameters:
+    ///   - surface: The surface.
+    ///   - appearance: Light or dark mode, with or without more contrast.
+    @Test(arguments: DbfSurface.allCases, Appearance.allCases)
+    func tellsApartWhatPeopleCannotUse(surface: DbfSurface, appearance: Appearance) {
+        let frames = Contrast(of: .borderControl, on: .borderDisabled, surface: surface, in: appearance)
+        #expect(frames.ratio >= 2.5)
+        let words = Contrast(of: .text, on: .textDisabled, surface: surface, in: appearance)
+        #expect(words.ratio >= 1.4)
     }
 
     /// Texts are easy to read on every surface, however people look at the colors.

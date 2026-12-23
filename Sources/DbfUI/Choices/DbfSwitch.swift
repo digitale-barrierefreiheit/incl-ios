@@ -51,7 +51,7 @@ public struct DbfSwitch: View {
             VStack(alignment: .leading, spacing: gap) {
                 Text(label)
                     .dbfTextStyle(.body)
-                    .foregroundStyle(.dbf(isEnabled ? .text : .textMuted))
+                    .foregroundStyle(.dbf(isEnabled ? .text : .textDisabled))
                 if let hint { HintText(hint) }
             }
         }

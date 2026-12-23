@@ -18,7 +18,6 @@ extension DbfColorRole: ShapeStyle {
     /// - Returns: The color.
     package func color(on surface: DbfSurface, in appearance: Appearance) -> Color {
         surface.replacement(for: self).color(in: appearance)
-            .opacity(surface.opacity(of: self, in: appearance))
     }
 
     /// The color that the design system gives the role, whatever the surface.

@@ -50,10 +50,12 @@ struct ControlSizeTests {
     }
 
     /// Buttons in a row share it as their words need it, and not equally, so that no word breaks.
+    ///
+    /// With very large letters, each of them would fill a line of its own on a phone.
     @Test func leavesEachButtonItsWidth() {
         let row = DbfActions {
             DbfToggleButton("Fett", isOn: .constant(true))
-            DbfToggleButton("Kursiv", isOn: .constant(false))
+            DbfToggleButton("Unterstrichen", isOn: .constant(false))
         }
         let roomy = Measured(row, within: 1000, at: .accessibility4).size
         let tight = Measured(row, within: roomy.width.rounded(.up), at: .accessibility4).size

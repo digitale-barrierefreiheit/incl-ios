@@ -1,33 +1,38 @@
 import SwiftUI
 
-/// Buttons side by side as long as they fit, with their hints below all of them.
+/// Buttons side by side as long as all of them fit, with the hints that they leave to the row.
 ///
-/// Between two buttons, nobody would see to which of them a hint belongs.
+/// If one of them does not fit, each gets a line of its own, so that none stands alone in the second line.
 struct ButtonRow<Content: View>: View {
     /// The buttons.
     @ViewBuilder let content: Content
 
     /// The hints that the buttons leave to the row.
-    @Environment(\.hintsBelowRow) private var hintsBelowRow
+    @Environment(\.hintsShownByRow) private var hintsShownByRow
 
-    /// The room between two buttons, and between them and their hints.
-    @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space4
+    /// How large the person reads.
+    @TextScale private var textScale: CGFloat
 
-    /// The buttons in a row or in a column, and their hints.
-    ///
-    /// In a row, each button is as wide as its words need, also if it would fill a line of its own.
+    /// The buttons, each with its hint, and below them what several of them share.
     var body: some View {
         Group(subviews: content) { buttons in
-            let hints = buttons.compactMap(\.containerValues.visibleHint)
-            VStack(alignment: .leading, spacing: gap) {
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .top, spacing: gap) { buttons }
-                        .fixedSize(horizontal: true, vertical: false)
-                    VStack(alignment: .leading, spacing: gap) { buttons }
+            let sharedHints = HintList.shared(by: buttons.map(hint))
+            WrappingRow(textScale: textScale, wrapsAllAtOnce: true) {
+                ForEach(buttons) { button in
+                    button
+                    HintList([hint(of: button)], except: sharedHints)
                 }
-                HintList(hints.filter(hintsBelowRow.contains).map(\.text), gap: DbfTokens.Sizes.space4)
+                HintList(sharedHints)
             }
         }
         .takingNeededHeight()
+    }
+
+    /// Finds the hint that a button leaves to the row.
+    ///
+    /// - Parameter button: The button.
+    /// - Returns: The hint, or nothing if the button has none or shows it itself.
+    private func hint(of button: Subview) -> LocalizedStringKey? {
+        button.containerValues.visibleHint.flatMap { hintsShownByRow.contains($0) ? $0.text : nil }
     }
 }

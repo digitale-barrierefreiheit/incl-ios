@@ -30,6 +30,12 @@ extension DbfTokens {
         /// Token `color.role.border-control`.
         public static let borderControl = Colors.neutral200
 
+        /// Two steps: people see where a control stands that is not available (4.6 : 1), and its frame stays
+        /// far weaker than that of one that is (2.7 : 1 between the two).
+        ///
+        /// Token `color.role.border-disabled`.
+        public static let borderDisabled = Colors.neutral500
+
         /// Token `color.role.calm-link`.
         public static let calmLink = Colors.blue200
 
@@ -63,14 +69,21 @@ extension DbfTokens {
         /// Token `color.role.emphasis-action-hover`.
         public static let emphasisActionHover = Colors.blue50
 
+        /// 5.3 : 1 on Blau 900: as clear as a separator on the page, and far quieter than the white words.
+        ///
+        /// Token `color.role.emphasis-border`.
+        public static let emphasisBorder = Colors.blueMuted400
+
         /// Token `color.role.emphasis-focus-in-text`.
         public static let emphasisFocusInText = Colors.brandYellow
 
         /// Token `color.role.emphasis-link`.
         public static let emphasisLink = Colors.neutral0
 
+        /// Marker stripe behind white text on the emphasis surface.
+        ///
         /// Token `color.role.emphasis-marker`.
-        public static let emphasisMarker = Colors.yellow800
+        public static let emphasisMarker = Colors.yellow700
 
         /// Token `color.role.emphasis-on-action`.
         public static let emphasisOnAction = Colors.neutral950
@@ -89,6 +102,9 @@ extension DbfTokens {
 
         /// Token `color.role.emphasis-text`.
         public static let emphasisText = Colors.neutral0
+
+        /// Token `color.role.emphasis-text-disabled`.
+        public static let emphasisTextDisabled = Colors.neutral300
 
         /// Token `color.role.error`.
         public static let error = Colors.red300
@@ -136,8 +152,10 @@ extension DbfTokens {
         /// Token `color.role.link-visited`.
         public static let linkVisited = Colors.blueMuted200
 
+        /// Marker stripe behind text; the text keeps its color and reaches 7:1 on it.
+        ///
         /// Token `color.role.marker`.
-        public static let marker = Colors.yellow900
+        public static let marker = Colors.yellow800
 
         /// Token `color.role.on-accent`.
         public static let onAccent = Colors.neutral950
@@ -164,7 +182,7 @@ extension DbfTokens {
         public static let selected = Colors.blue200
 
         /// Token `color.role.selected-disabled`.
-        public static let selectedDisabled = Colors.neutral400
+        public static let selectedDisabled = Colors.neutral500
 
         /// Token `color.role.selected-hover`.
         public static let selectedHover = Colors.blue50
@@ -198,6 +216,9 @@ extension DbfTokens {
         ///
         /// Token `color.role.text`.
         public static let text = Colors.neutral50
+
+        /// Token `color.role.text-disabled`.
+        public static let textDisabled = Colors.neutral300
 
         /// Token `color.role.text-muted`.
         public static let textMuted = Colors.neutral200

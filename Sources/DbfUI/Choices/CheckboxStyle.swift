@@ -41,6 +41,9 @@ private struct CheckboxFace: View {
     /// Whether people can use the checkbox.
     @Environment(\.isEnabled) private var isEnabled
 
+    /// How people look at the colors.
+    @Environment(\.appearance) private var appearance
+
     /// Whether a pointer rests on the checkbox.
     @State private var isUnderPointer = false
 
@@ -70,7 +73,12 @@ private struct CheckboxFace: View {
 
     /// The state in this moment.
     private var state: CheckboxState {
-        CheckboxState(isOn: isOn, isEnabled: isEnabled, isTouched: isUnderPointer || configuration.isPressed)
+        CheckboxState(
+            isOn: isOn,
+            isEnabled: isEnabled,
+            isTouched: isUnderPointer || configuration.isPressed,
+            hasMoreContrast: appearance.hasMoreContrast
+        )
     }
 }
 
@@ -90,13 +98,19 @@ private struct CheckboxBox: View {
     @ScaledMetric(relativeTo: .body) private var size = DbfTokens.Sizes.controlChoice
 
     /// The box with sharp corners.
+    ///
+    /// Its frame grows outward, because the check mark stands close inside it.
     var body: some View {
         CheckMark()
             .foregroundStyle(palette.words)
             .opacity(isOn ? 1 : 0)
             .frame(width: size, height: size)
             .background(palette.fill, in: Rectangle())
-            .overlay { Rectangle().strokeBorder(palette.frame, lineWidth: palette.frameWidth) }
+            .overlay {
+                Rectangle()
+                    .inset(by: DbfTokens.Sizes.borderControl - palette.frameWidth)
+                    .strokeBorder(palette.frame, lineWidth: palette.frameWidth)
+            }
             .alignmentGuide(.firstTextBaseline) { $0.height * Self.baseline }
     }
 }

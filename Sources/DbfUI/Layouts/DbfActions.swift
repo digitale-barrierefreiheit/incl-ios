@@ -11,8 +11,8 @@ import SwiftUI
 /// }
 /// ```
 ///
-/// The hints of toggle buttons stand below the whole row. If several of them have the same one, it stands
-/// there once.
+/// The hint of a button, which says why it is not available, stands below the whole row, or directly below
+/// its button if each one has a line of its own. If several buttons have the same hint, it stands there once.
 public struct DbfActions<Content: View>: View {
     /// The buttons.
     private let content: Content
@@ -28,7 +28,7 @@ public struct DbfActions<Content: View>: View {
     public var body: some View {
         Group(subviews: content) { buttons in
             ButtonRow { content }
-                .environment(\.hintsBelowRow, buttons.compactMap(\.containerValues.visibleHint))
+                .environment(\.hintsShownByRow, buttons.compactMap(\.containerValues.visibleHint))
         }
     }
 }

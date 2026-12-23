@@ -129,6 +129,7 @@ What SwiftUI does not tell you:
 - `.animation(_:value:)` also moves a control that gets another place at the same time. `.fadingColors(with:)` lets only its colors move.
 - `.geometryGroup()` rounds the size of what is in it to pixels. Dots then take the place of the last letters of a word that lacks the smallest fraction of a point. `WholePoints`, which is part of `.fadingColors(with:)`, prevents this.
 - A stack with a limited height, as on a page that does not scroll, shares it evenly among its parts and cuts texts off although there is room for all. A component ends with `.takingNeededHeight()`, which prevents this.
+- A control that fills its line tells a `Layout` the whole width of the line. The width that its words need is the answer to `.unspecified`.
 - Whether a shape mirrors by itself depends on the app around the library; tests on iOS 18 do not mirror it. A shape that points somewhere says it with `layoutDirectionBehavior`.
 - The contrast and the text size that SwiftUI hands down from view to view do not reach sheets, menus and dialogs. They follow the window: whatever an app offers in its own settings goes there as a `WindowSetting`. Values of our own do reach a sheet: what a row tells its buttons is also heard by those in a sheet that opens from it.
 - On iOS 18, the accent color overlooks the contrast that an app hands to its window, both in sheets and in an app that starts with more contrast. `dbfMoreContrast(_:)` therefore gives the window the stronger color of links itself.

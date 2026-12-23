@@ -29,7 +29,7 @@ private struct ChoiceRowFace: View {
     var body: some View {
         configuration.label
             .multilineTextAlignment(.leading)
-            .foregroundStyle(.dbf(isEnabled ? .text : .textMuted))
+            .foregroundStyle(.dbf(isEnabled ? .text : .textDisabled))
             .padding(.vertical, verticalMargin)
             .frame(minHeight: DbfTokens.Sizes.targetIos)
             .background(isTouched ? Paint(.text, opacity: DbfTokens.Tint.hover) : .clear, in: Rectangle())

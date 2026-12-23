@@ -4,15 +4,14 @@ import Testing
 
 @testable import DbfUI
 
-/// People see what the hint of a toggle button is about, and the row of the buttons stays whole.
+/// People see what the hint of a button is about, and the row of the buttons stays whole.
 @MainActor
 struct HintPlaceTests {
-    /// Why nobody can turn on the button, in more words than fit into one line.
+    /// Why nobody can use the button, in more words than fit into one line.
     private static let reason: LocalizedStringKey = "Überschriften sind immer fett und nie kursiv."
 
     /// The room above a hint with these words, and the hint itself.
-    private static let roomOfReason =
-        DbfTokens.Sizes.space4 + Measured(HintText(reason, color: .text)).size.height
+    private static let roomOfReason = DbfTokens.Sizes.space2 + Measured(HintText(reason)).size.height
 
     /// The height of a button without a hint.
     private static let heightOfButton = Measured(DbfToggleButton("Fett", isOn: .constant(true))).size.height
@@ -20,6 +19,16 @@ struct HintPlaceTests {
     /// A hint stands below the whole row, so that it does not push the buttons below each other.
     @Test func standsBelowTheRow() {
         expect(height(ofRowWith: nil, Self.reason), toBe: height(ofRowWith: nil, nil) + Self.roomOfReason)
+    }
+
+    /// The reason why nobody can start an action now stands below the whole row, too.
+    @Test func standsBelowARowOfActions() {
+        let row = DbfActions {
+            DbfButton("Ja", disabledReason: Self.reason) {}
+            DbfButton("Nein", variant: .secondary) {}
+        }
+        let button = Measured(DbfButton("Nein", variant: .secondary) {})
+        expect(Measured(row).size.height, toBe: button.size.height + Self.roomOfReason)
     }
 
     /// Buttons with the same hint share it.

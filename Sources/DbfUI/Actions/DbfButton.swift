@@ -24,9 +24,6 @@ public struct DbfButton: View {
     /// What happens when somebody presses the button.
     private let action: () -> Void
 
-    /// The room between the button and the reason below it.
-    @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space2
-
     /// Creates a button.
     ///
     /// - Parameters:
@@ -34,7 +31,7 @@ public struct DbfButton: View {
     ///   - variant: How much weight the button has. A view has one primary button at most.
     ///   - direction: Where the action leads.
     ///   - disabledReason: Why people cannot use the button now. It makes the button unavailable and stands
-    ///     below it.
+    ///     below it, in ``DbfActions`` below the whole row.
     ///   - isLoading: Whether the action goes on. The button then ignores another press. A status text of the
     ///     app says what happens.
     ///   - action: What happens when somebody presses the button.
@@ -56,25 +53,22 @@ public struct DbfButton: View {
 
     /// The button, and below it the reason why people cannot use it.
     public var body: some View {
-        VStack(alignment: .leading, spacing: gap) {
-            Button(action: act) {
-                if isLoading {
-                    Label {
-                        Text(title)
-                    } icon: {
-                        LoadingRing()
-                    }
-                } else {
+        Button(action: act) {
+            if isLoading {
+                Label {
                     Text(title)
+                } icon: {
+                    LoadingRing()
                 }
+            } else {
+                Text(title)
             }
-            .buttonStyle(DbfButtonStyle(variant: variant, direction: direction))
-            .disabled(disabledReason != nil)
-            .accessibilityHint(ifPresent: disabledReason)
-            .accessibilityValue(isLoading ? Words.loading : "")
-            if let disabledReason { HintText(disabledReason, color: .text) }
         }
-        .takingNeededHeight()
+        .buttonStyle(DbfButtonStyle(variant: variant, direction: direction))
+        .disabled(disabledReason != nil)
+        .accessibilityHint(ifPresent: disabledReason)
+        .accessibilityValue(isLoading ? Words.loading : "")
+        .modifier(HintBelowButton(hint: disabledReason.map { ButtonHint(title: title, text: $0) }))
     }
 
     /// Starts the action, unless it goes on already.

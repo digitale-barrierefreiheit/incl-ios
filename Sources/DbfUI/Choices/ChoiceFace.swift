@@ -14,6 +14,9 @@ struct ChoiceFace: View {
     /// Whether people can use the control.
     @Environment(\.isEnabled) private var isEnabled
 
+    /// How people look at the colors.
+    @Environment(\.appearance) private var appearance
+
     /// How much room a line leaves for words.
     @Environment(\.lineRoom) private var lineRoom
 
@@ -58,10 +61,20 @@ struct ChoiceFace: View {
         composition.checkMarkRoom * textScale
     }
 
+    /// The state in this moment.
+    private var state: ChoiceState {
+        ChoiceState(
+            isOn: style.isOn,
+            isEnabled: isEnabled,
+            isTouched: isTouched,
+            hasMoreContrast: appearance.hasMoreContrast
+        )
+    }
+
     /// The surface below the words.
     private var surface: ControlSurface {
         ControlSurface(
-            palette: ChoiceState(isOn: style.isOn, isEnabled: isEnabled, isTouched: isTouched).palette,
+            palette: state.palette,
             shape: RoundedEnds(style.place.roundedEnds),
             smallestSize: style.place.smallestSize
         )

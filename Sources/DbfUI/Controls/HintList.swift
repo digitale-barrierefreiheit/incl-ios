@@ -8,16 +8,15 @@ struct HintList: View {
     private let hints: [LocalizedStringKey]
 
     /// The room between two hints.
-    @ScaledMetric private var gap: CGFloat
+    @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space2
 
     /// Collects the hints.
     ///
     /// - Parameters:
     ///   - hints: The hint of each control, if it has one.
-    ///   - gap: The room between two hints, at the default text size.
-    init(_ hints: [LocalizedStringKey?], gap: CGFloat = DbfTokens.Sizes.space2) {
-        self.hints = Self.unique(hints)
-        _gap = ScaledMetric(wrappedValue: gap, relativeTo: .body)
+    ///   - others: The hints that already stand somewhere else.
+    init(_ hints: [LocalizedStringKey?], except others: [LocalizedStringKey] = []) {
+        self.hints = Self.unique(hints).filter { !others.contains($0) }
     }
 
     /// The hints below each other.
@@ -26,8 +25,9 @@ struct HintList: View {
     var body: some View {
         if !hints.isEmpty {
             VStack(alignment: .leading, spacing: gap) {
-                ForEach(hints.indices, id: \.self) { HintText(hints[$0], color: .text) }
+                ForEach(hints.indices, id: \.self) { HintText(hints[$0]) }
             }
+            .layoutValue(key: IsHint.self, value: true)
         }
     }
 
@@ -39,5 +39,13 @@ struct HintList: View {
         hints.compactMap(\.self).reduce(into: []) { unique, hint in
             if !unique.contains(hint) { unique.append(hint) }
         }
+    }
+
+    /// Finds the hints that several controls have.
+    ///
+    /// - Parameter hints: The hint of each control, if it has one.
+    /// - Returns: Each of these hints once, in the same order.
+    nonisolated static func shared(by hints: [LocalizedStringKey?]) -> [LocalizedStringKey] {
+        unique(hints).filter { hint in hints.count { $0 == hint } > 1 }
     }
 }

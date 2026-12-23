@@ -14,6 +14,9 @@ struct ButtonFace: View {
     /// Whether people can use the button.
     @Environment(\.isEnabled) private var isEnabled
 
+    /// How people look at the colors.
+    @Environment(\.appearance) private var appearance
+
     /// Whether people want as little motion as possible.
     @Environment(\.accessibilityReduceMotion) private var isMotionReduced
 
@@ -50,8 +53,10 @@ struct ButtonFace: View {
 
     /// The colors of the button in this moment.
     private var palette: ControlPalette {
-        isEnabled
-            ? variant.palette(isTouched: isUnderPointer || configuration.isPressed)
-            : variant.unavailablePalette
+        guard isEnabled else { return variant.unavailablePalette }
+        return variant.palette(
+            isTouched: isUnderPointer || configuration.isPressed,
+            hasMoreContrast: appearance.hasMoreContrast
+        )
     }
 }

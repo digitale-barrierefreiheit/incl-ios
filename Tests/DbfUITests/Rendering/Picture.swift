@@ -35,6 +35,7 @@ struct Picture {
     private static func drawing(of size: CGSize, with draw: (CGContext) -> Void) -> UIImage {
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
+        format.preferredRange = .standard
         return UIGraphicsImageRenderer(size: size, format: format).image { picture in
             picture.cgContext.translateBy(x: 0, y: size.height)
             picture.cgContext.scaleBy(x: 1, y: -1)
@@ -47,9 +48,16 @@ struct Picture {
     /// - Parameter place: The place in the coordinates of the view, which are negative before and above it.
     /// - Returns: Whether the place has a color.
     func isDrawn(at place: CGPoint) -> Bool {
+        opacity(at: place) > 0
+    }
+
+    /// Measures how completely the view covers a place.
+    ///
+    /// - Parameter place: The place in the coordinates of the view, which are negative before and above it.
+    /// - Returns: An opacity from 0, where the view draws nothing, to 1, where nothing shines through.
+    func opacity(at place: CGPoint) -> Double {
         let length = image.bitsPerPixel / 8
-        let start =
-            Int(place.y + Self.margin) * image.bytesPerRow + Int(place.x + Self.margin) * length
-        return colors[start..<start + length].contains { $0 != 0 }
+        let start = Int(place.y + Self.margin) * image.bytesPerRow + Int(place.x + Self.margin) * length
+        return Double(colors[start + length - 1]) / 255
     }
 }

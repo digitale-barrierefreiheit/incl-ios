@@ -21,12 +21,6 @@ public struct DbfToggleButton: View {
     /// Whether people can use the button.
     @Environment(\.isEnabled) private var isEnabled
 
-    /// The hints that the row around the button shows.
-    @Environment(\.hintsBelowRow) private var hintsBelowRow
-
-    /// The room between the button and the hint below it.
-    @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space4
-
     /// Creates a toggle button.
     ///
     /// - Parameters:
@@ -61,15 +55,9 @@ public struct DbfToggleButton: View {
 
     /// The button, and the hint below it.
     public var body: some View {
-        VStack(alignment: .leading, spacing: gap) {
-            ToggleButton(words: words, isOn: $isOn, spokenLabel: Text(words.title), hint: hint)
-            if let visibleHint, !hintsBelowRow.contains(visibleHint) {
-                HintText(visibleHint.text, color: .text)
-            }
-        }
-        .takingNeededHeight()
-        .containerValue(\.visibleHint, visibleHint)
-        .warnsDevelopers(about: Misuse.found([.unexplained: !isEnabled && hint == nil]))
+        ToggleButton(words: words, isOn: $isOn, spokenLabel: Text(words.title), hint: hint)
+            .modifier(HintBelowButton(hint: visibleHint))
+            .warnsDevelopers(about: Misuse.found([.unexplained: !isEnabled && hint == nil]))
     }
 
     /// The hint, unless only VoiceOver reads it.

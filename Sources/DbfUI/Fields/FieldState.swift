@@ -12,7 +12,11 @@ struct FieldState: Equatable {
     /// The colors of the field.
     var palette: ControlPalette {
         guard isEnabled else {
-            return ControlPalette(words: .textMuted, fill: Paint(.surfaceDisabled), frame: Paint(.border))
+            return ControlPalette(
+                words: .textDisabled,
+                fill: Paint(.surfaceDisabled),
+                frame: Paint(.borderDisabled)
+            )
         }
         return ControlPalette(
             words: .text,

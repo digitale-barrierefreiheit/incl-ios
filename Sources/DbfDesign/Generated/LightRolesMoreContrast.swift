@@ -27,6 +27,12 @@ extension DbfTokens {
         /// Token `color.role.border-control`.
         public static let borderControl = Colors.neutral800
 
+        /// Two steps: people see where a control stands that is not available (3.8 : 1), and its frame stays
+        /// far weaker than that of one that is (2.9 : 1 between the two).
+        ///
+        /// Token `color.role.border-disabled`.
+        public static let borderDisabled = Colors.neutral500
+
         /// Token `color.role.calm-link`.
         public static let calmLink = Colors.blue900
 
@@ -60,6 +66,11 @@ extension DbfTokens {
         /// Token `color.role.emphasis-action-hover`.
         public static let emphasisActionHover = Colors.blue50
 
+        /// 5.3 : 1 on Blau 900: as clear as a separator on the page, and far quieter than the white words.
+        ///
+        /// Token `color.role.emphasis-border`.
+        public static let emphasisBorder = Colors.blueMuted400
+
         /// Focus of a link in running text on the emphasis surface, as `focus-in-text` elsewhere: yellow in
         /// both modes, since the surface is dark in both.
         ///
@@ -69,8 +80,10 @@ extension DbfTokens {
         /// Token `color.role.emphasis-link`.
         public static let emphasisLink = Colors.neutral0
 
+        /// Marker stripe behind white text on the emphasis surface.
+        ///
         /// Token `color.role.emphasis-marker`.
-        public static let emphasisMarker = Colors.yellow800
+        public static let emphasisMarker = Colors.yellow700
 
         /// Token `color.role.emphasis-on-action`.
         public static let emphasisOnAction = Colors.neutral950
@@ -103,6 +116,15 @@ extension DbfTokens {
         /// Token `color.role.emphasis-text`.
         public static let emphasisText = Colors.neutral0
 
+        /// Words of a button that is not available on the emphasis surface, which `roles-emphasis` hands to
+        /// its content as `text-disabled`: the gray of dark mode in both modes, since the surface is dark in
+        /// both (5.8 : 1, in dark mode 7.6 : 1).
+        ///
+        /// Token `color.role.emphasis-text-disabled`.
+        public static let emphasisTextDisabled = Colors.neutral300
+
+        /// The one color of a status that is also a text, the error message of a field (10.8 : 1).
+        ///
         /// Token `color.role.error`.
         public static let error = Colors.red800
 
@@ -125,8 +147,12 @@ extension DbfTokens {
         /// Token `color.role.heading`.
         public static let heading = Colors.blue900
 
+        /// Bar and symbol of an important notice: colours of the brand, the navy of the website on light
+        /// surfaces and paper, the yellow of the logo in dark mode; its word stays in the text color (D-036,
+        /// D-040).
+        ///
         /// Token `color.role.important`.
-        public static let important = Colors.blue900
+        public static let important = Colors.blue800
 
         /// Surface of an important notice: as calm as the other four types, in neutral instead of a hue of
         /// its own; its content keeps the calm roles (D-040).
@@ -135,7 +161,7 @@ extension DbfTokens {
         public static let importantSurface = Colors.neutral50
 
         /// Token `color.role.info`.
-        public static let info = Colors.blue800
+        public static let info = Colors.blue700
 
         /// Token `color.role.info-surface`.
         public static let infoSurface = Colors.blue75
@@ -188,8 +214,16 @@ extension DbfTokens {
         /// Token `color.role.selected`.
         public static let selected = Colors.blue800
 
+        /// Surface of a toggle button, a segment or a checkbox that is on but not available (D-078), and of a
+        /// switch (D-081, proposed), and the knob of such a switch that is off: the fill stays and loses its
+        /// color. It stands out by 4.3 : 1 from one that is off and not available, in dark mode by 3.7 : 1,
+        /// so that people see at a glance what was chosen, also without a check mark. On paper a checkbox has
+        /// no fill. With more contrast it stays as it is: a step further it would come closer to the blue of
+        /// one that is available, 1.4 : 1 instead of 1.5 : 1, while now the two are 2.1 : 1 apart, in dark
+        /// mode 2.7 : 1 (D-088, item 8, proposed).
+        ///
         /// Token `color.role.selected-disabled`.
-        public static let selectedDisabled = Colors.neutral700
+        public static let selectedDisabled = Colors.neutral600
 
         /// Token `color.role.selected-hover`.
         public static let selectedHover = Colors.blue900
@@ -205,7 +239,7 @@ extension DbfTokens {
         public static let shadow = Colors.neutral200
 
         /// Token `color.role.success`.
-        public static let success = Colors.green800
+        public static let success = Colors.green700
 
         /// Token `color.role.success-surface`.
         public static let successSurface = Colors.green100
@@ -220,8 +254,9 @@ extension DbfTokens {
 
         /// Surface of text fields, text areas, dropdowns, empty checkboxes, radio buttons, primary buttons
         /// and of toggle buttons, segments and switches that are off, while they are not available (disabled,
-        /// D-071): a pale gray, on which muted text keeps 6.5 : 1 in light mode and 7.6 : 1 in dark mode,
-        /// although WCAG exempts disabled controls. Read-only fields have no surface; they look like text.
+        /// D-071): a pale gray, on which `text-disabled` keeps 6.5 : 1 in light mode and 7.6 : 1 in dark
+        /// mode, although WCAG exempts disabled controls. The emphasis surface sets it to itself, because a
+        /// pale gray would glare there. Read-only fields have no surface; they look like text.
         ///
         /// Token `color.role.surface-disabled`.
         public static let surfaceDisabled = Colors.neutral100
@@ -242,11 +277,18 @@ extension DbfTokens {
         /// Token `color.role.text`.
         public static let text = Colors.neutral950
 
+        /// Words, symbols and marks of a control that is not available (D-071): the gray of `text-muted`. A
+        /// role of its own, because it stays as it is with more contrast, where every other word gets
+        /// stronger: a control that is not available must not look available there (D-088).
+        ///
+        /// Token `color.role.text-disabled`.
+        public static let textDisabled = Colors.neutral700
+
         /// Token `color.role.text-muted`.
         public static let textMuted = Colors.neutral800
 
         /// Token `color.role.warning`.
-        public static let warning = Colors.amber800
+        public static let warning = Colors.amber700
 
         /// Token `color.role.warning-surface`.
         public static let warningSurface = Colors.amber100

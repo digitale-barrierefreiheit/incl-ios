@@ -23,6 +23,13 @@ public enum DbfColorRole: CaseIterable, Sendable {
     /// Token `color.role.border-control`.
     case borderControl
 
+    /// Frame of a control that is not available (D-071): the gray of `border`. A role of its own, because
+    /// with more contrast separators take the gray that the frames of controls have otherwise, and a control
+    /// that is not available would look available (D-088).
+    ///
+    /// Token `color.role.border-disabled`.
+    case borderDisabled
+
     /// Links on the calm surface (navy in light mode: 7:1 on pale blue).
     ///
     /// Token `color.role.calm-link`.
@@ -74,6 +81,14 @@ public enum DbfColorRole: CaseIterable, Sendable {
     /// Token `color.role.emphasis-action-hover`.
     case emphasisActionHover
 
+    /// Lines on the emphasis surface, which `roles-emphasis` hands to its content as `border`: a washed-out
+    /// blue, as strong as white at about a third of its opacity (2.9 : 1, in dark mode 2.8 : 1), but opaque,
+    /// so that lines that cross show no dots and apps can use it too. Also the frame of a control that is not
+    /// available there.
+    ///
+    /// Token `color.role.emphasis-border`.
+    case emphasisBorder
+
     /// Focus of a link in running text on the emphasis surface, as `focus-in-text` elsewhere: yellow in both
     /// modes, since the surface is dark in both.
     ///
@@ -120,6 +135,13 @@ public enum DbfColorRole: CaseIterable, Sendable {
 
     /// Token `color.role.emphasis-text`.
     case emphasisText
+
+    /// Words of a button that is not available on the emphasis surface, which `roles-emphasis` hands to its
+    /// content as `text-disabled`: the gray of dark mode in both modes, since the surface is dark in both
+    /// (5.8 : 1, in dark mode 7.6 : 1).
+    ///
+    /// Token `color.role.emphasis-text-disabled`.
+    case emphasisTextDisabled
 
     /// Token `color.role.error`.
     case error
@@ -232,9 +254,12 @@ public enum DbfColorRole: CaseIterable, Sendable {
     case selected
 
     /// Surface of a toggle button, a segment or a checkbox that is on but not available (D-078), and of a
-    /// switch (D-081, proposed): the fill stays and loses its color. It stands out by 4.3 : 1 from one that
-    /// is off and not available, in dark mode by 3.7 : 1, so that people see at a glance what was chosen,
-    /// also without a check mark. On paper a checkbox has no fill.
+    /// switch (D-081, proposed), and the knob of such a switch that is off: the fill stays and loses its
+    /// color. It stands out by 4.3 : 1 from one that is off and not available, in dark mode by 3.7 : 1, so
+    /// that people see at a glance what was chosen, also without a check mark. On paper a checkbox has no
+    /// fill. With more contrast it stays as it is: a step further it would come closer to the blue of one
+    /// that is available, 1.4 : 1 instead of 1.5 : 1, while now the two are 2.1 : 1 apart, in dark mode 2.7 :
+    /// 1 (D-088, item 8, proposed).
     ///
     /// Token `color.role.selected-disabled`.
     case selectedDisabled
@@ -272,8 +297,9 @@ public enum DbfColorRole: CaseIterable, Sendable {
 
     /// Surface of text fields, text areas, dropdowns, empty checkboxes, radio buttons, primary buttons and of
     /// toggle buttons, segments and switches that are off, while they are not available (disabled, D-071): a
-    /// pale gray, on which muted text keeps 6.5 : 1 in light mode and 7.6 : 1 in dark mode, although WCAG
-    /// exempts disabled controls. Read-only fields have no surface; they look like text.
+    /// pale gray, on which `text-disabled` keeps 6.5 : 1 in light mode and 7.6 : 1 in dark mode, although
+    /// WCAG exempts disabled controls. The emphasis surface sets it to itself, because a pale gray would
+    /// glare there. Read-only fields have no surface; they look like text.
     ///
     /// Token `color.role.surface-disabled`.
     case surfaceDisabled
@@ -290,6 +316,13 @@ public enum DbfColorRole: CaseIterable, Sendable {
 
     /// Token `color.role.text`.
     case text
+
+    /// Words, symbols and marks of a control that is not available (D-071): the gray of `text-muted`. A role
+    /// of its own, because it stays as it is with more contrast, where every other word gets stronger: a
+    /// control that is not available must not look available there (D-088).
+    ///
+    /// Token `color.role.text-disabled`.
+    case textDisabled
 
     /// Token `color.role.text-muted`.
     case textMuted
@@ -311,6 +344,7 @@ extension DbfColorRole {
         case .background: DbfTokens.LightRoles.background
         case .border: DbfTokens.LightRoles.border
         case .borderControl: DbfTokens.LightRoles.borderControl
+        case .borderDisabled: DbfTokens.LightRoles.borderDisabled
         case .calmLink: DbfTokens.LightRoles.calmLink
         case .calmLinkHover: DbfTokens.LightRoles.calmLinkHover
         case .calmLinkVisited: DbfTokens.LightRoles.calmLinkVisited
@@ -321,6 +355,7 @@ extension DbfColorRole {
         case .codeValue: DbfTokens.LightRoles.codeValue
         case .emphasisAction: DbfTokens.LightRoles.emphasisAction
         case .emphasisActionHover: DbfTokens.LightRoles.emphasisActionHover
+        case .emphasisBorder: DbfTokens.LightRoles.emphasisBorder
         case .emphasisFocusInText: DbfTokens.LightRoles.emphasisFocusInText
         case .emphasisLink: DbfTokens.LightRoles.emphasisLink
         case .emphasisMarker: DbfTokens.LightRoles.emphasisMarker
@@ -330,6 +365,7 @@ extension DbfColorRole {
         case .emphasisRing: DbfTokens.LightRoles.emphasisRing
         case .emphasisShadow: DbfTokens.LightRoles.emphasisShadow
         case .emphasisText: DbfTokens.LightRoles.emphasisText
+        case .emphasisTextDisabled: DbfTokens.LightRoles.emphasisTextDisabled
         case .error: DbfTokens.LightRoles.error
         case .errorSurface: DbfTokens.LightRoles.errorSurface
         case .focusInText: DbfTokens.LightRoles.focusInText
@@ -363,6 +399,7 @@ extension DbfColorRole {
         case .surfaceEmphasis: DbfTokens.LightRoles.surfaceEmphasis
         case .surfaceRaised: DbfTokens.LightRoles.surfaceRaised
         case .text: DbfTokens.LightRoles.text
+        case .textDisabled: DbfTokens.LightRoles.textDisabled
         case .textMuted: DbfTokens.LightRoles.textMuted
         case .warning: DbfTokens.LightRoles.warning
         case .warningSurface: DbfTokens.LightRoles.warningSurface
@@ -378,6 +415,7 @@ extension DbfColorRole {
         case .background: DbfTokens.DarkRoles.background
         case .border: DbfTokens.DarkRoles.border
         case .borderControl: DbfTokens.DarkRoles.borderControl
+        case .borderDisabled: DbfTokens.DarkRoles.borderDisabled
         case .calmLink: DbfTokens.DarkRoles.calmLink
         case .calmLinkHover: DbfTokens.DarkRoles.calmLinkHover
         case .calmLinkVisited: DbfTokens.DarkRoles.calmLinkVisited
@@ -388,6 +426,7 @@ extension DbfColorRole {
         case .codeValue: DbfTokens.DarkRoles.codeValue
         case .emphasisAction: DbfTokens.DarkRoles.emphasisAction
         case .emphasisActionHover: DbfTokens.DarkRoles.emphasisActionHover
+        case .emphasisBorder: DbfTokens.DarkRoles.emphasisBorder
         case .emphasisFocusInText: DbfTokens.DarkRoles.emphasisFocusInText
         case .emphasisLink: DbfTokens.DarkRoles.emphasisLink
         case .emphasisMarker: DbfTokens.DarkRoles.emphasisMarker
@@ -397,6 +436,7 @@ extension DbfColorRole {
         case .emphasisRing: DbfTokens.DarkRoles.emphasisRing
         case .emphasisShadow: DbfTokens.DarkRoles.emphasisShadow
         case .emphasisText: DbfTokens.DarkRoles.emphasisText
+        case .emphasisTextDisabled: DbfTokens.DarkRoles.emphasisTextDisabled
         case .error: DbfTokens.DarkRoles.error
         case .errorSurface: DbfTokens.DarkRoles.errorSurface
         case .focusInText: DbfTokens.DarkRoles.focusInText
@@ -430,6 +470,7 @@ extension DbfColorRole {
         case .surfaceEmphasis: DbfTokens.DarkRoles.surfaceEmphasis
         case .surfaceRaised: DbfTokens.DarkRoles.surfaceRaised
         case .text: DbfTokens.DarkRoles.text
+        case .textDisabled: DbfTokens.DarkRoles.textDisabled
         case .textMuted: DbfTokens.DarkRoles.textMuted
         case .warning: DbfTokens.DarkRoles.warning
         case .warningSurface: DbfTokens.DarkRoles.warningSurface
@@ -445,6 +486,7 @@ extension DbfColorRole {
         case .background: DbfTokens.LightRolesMoreContrast.background
         case .border: DbfTokens.LightRolesMoreContrast.border
         case .borderControl: DbfTokens.LightRolesMoreContrast.borderControl
+        case .borderDisabled: DbfTokens.LightRolesMoreContrast.borderDisabled
         case .calmLink: DbfTokens.LightRolesMoreContrast.calmLink
         case .calmLinkHover: DbfTokens.LightRolesMoreContrast.calmLinkHover
         case .calmLinkVisited: DbfTokens.LightRolesMoreContrast.calmLinkVisited
@@ -455,6 +497,7 @@ extension DbfColorRole {
         case .codeValue: DbfTokens.LightRolesMoreContrast.codeValue
         case .emphasisAction: DbfTokens.LightRolesMoreContrast.emphasisAction
         case .emphasisActionHover: DbfTokens.LightRolesMoreContrast.emphasisActionHover
+        case .emphasisBorder: DbfTokens.LightRolesMoreContrast.emphasisBorder
         case .emphasisFocusInText: DbfTokens.LightRolesMoreContrast.emphasisFocusInText
         case .emphasisLink: DbfTokens.LightRolesMoreContrast.emphasisLink
         case .emphasisMarker: DbfTokens.LightRolesMoreContrast.emphasisMarker
@@ -464,6 +507,7 @@ extension DbfColorRole {
         case .emphasisRing: DbfTokens.LightRolesMoreContrast.emphasisRing
         case .emphasisShadow: DbfTokens.LightRolesMoreContrast.emphasisShadow
         case .emphasisText: DbfTokens.LightRolesMoreContrast.emphasisText
+        case .emphasisTextDisabled: DbfTokens.LightRolesMoreContrast.emphasisTextDisabled
         case .error: DbfTokens.LightRolesMoreContrast.error
         case .errorSurface: DbfTokens.LightRolesMoreContrast.errorSurface
         case .focusInText: DbfTokens.LightRolesMoreContrast.focusInText
@@ -497,6 +541,7 @@ extension DbfColorRole {
         case .surfaceEmphasis: DbfTokens.LightRolesMoreContrast.surfaceEmphasis
         case .surfaceRaised: DbfTokens.LightRolesMoreContrast.surfaceRaised
         case .text: DbfTokens.LightRolesMoreContrast.text
+        case .textDisabled: DbfTokens.LightRolesMoreContrast.textDisabled
         case .textMuted: DbfTokens.LightRolesMoreContrast.textMuted
         case .warning: DbfTokens.LightRolesMoreContrast.warning
         case .warningSurface: DbfTokens.LightRolesMoreContrast.warningSurface
@@ -512,6 +557,7 @@ extension DbfColorRole {
         case .background: DbfTokens.DarkRolesMoreContrast.background
         case .border: DbfTokens.DarkRolesMoreContrast.border
         case .borderControl: DbfTokens.DarkRolesMoreContrast.borderControl
+        case .borderDisabled: DbfTokens.DarkRolesMoreContrast.borderDisabled
         case .calmLink: DbfTokens.DarkRolesMoreContrast.calmLink
         case .calmLinkHover: DbfTokens.DarkRolesMoreContrast.calmLinkHover
         case .calmLinkVisited: DbfTokens.DarkRolesMoreContrast.calmLinkVisited
@@ -522,6 +568,7 @@ extension DbfColorRole {
         case .codeValue: DbfTokens.DarkRolesMoreContrast.codeValue
         case .emphasisAction: DbfTokens.DarkRolesMoreContrast.emphasisAction
         case .emphasisActionHover: DbfTokens.DarkRolesMoreContrast.emphasisActionHover
+        case .emphasisBorder: DbfTokens.DarkRolesMoreContrast.emphasisBorder
         case .emphasisFocusInText: DbfTokens.DarkRolesMoreContrast.emphasisFocusInText
         case .emphasisLink: DbfTokens.DarkRolesMoreContrast.emphasisLink
         case .emphasisMarker: DbfTokens.DarkRolesMoreContrast.emphasisMarker
@@ -531,6 +578,7 @@ extension DbfColorRole {
         case .emphasisRing: DbfTokens.DarkRolesMoreContrast.emphasisRing
         case .emphasisShadow: DbfTokens.DarkRolesMoreContrast.emphasisShadow
         case .emphasisText: DbfTokens.DarkRolesMoreContrast.emphasisText
+        case .emphasisTextDisabled: DbfTokens.DarkRolesMoreContrast.emphasisTextDisabled
         case .error: DbfTokens.DarkRolesMoreContrast.error
         case .errorSurface: DbfTokens.DarkRolesMoreContrast.errorSurface
         case .focusInText: DbfTokens.DarkRolesMoreContrast.focusInText
@@ -564,6 +612,7 @@ extension DbfColorRole {
         case .surfaceEmphasis: DbfTokens.DarkRolesMoreContrast.surfaceEmphasis
         case .surfaceRaised: DbfTokens.DarkRolesMoreContrast.surfaceRaised
         case .text: DbfTokens.DarkRolesMoreContrast.text
+        case .textDisabled: DbfTokens.DarkRolesMoreContrast.textDisabled
         case .textMuted: DbfTokens.DarkRolesMoreContrast.textMuted
         case .warning: DbfTokens.DarkRolesMoreContrast.warning
         case .warningSurface: DbfTokens.DarkRolesMoreContrast.warningSurface

@@ -13,6 +13,9 @@ struct SeenColors {
     /// The color of the frame.
     let frame: Color
 
+    /// The color of the second line inside the frame.
+    let innerLine: Color
+
     /// The color of the surface around the control.
     let surroundings: Color
 
@@ -25,6 +28,7 @@ struct SeenColors {
         surroundings = surface.color(of: .background)
         ground = Self.lay(palette.fill, over: surroundings, on: surface)
         frame = Self.lay(palette.frame, over: ground, on: surface)
+        innerLine = Self.lay(palette.innerLine, over: ground, on: surface)
         words = surface.color(of: palette.words)
     }
 
