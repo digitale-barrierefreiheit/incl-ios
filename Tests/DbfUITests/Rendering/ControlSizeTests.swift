@@ -28,6 +28,21 @@ struct ControlSizeTests {
         #expect(largest.width <= 280)
     }
 
+    /// A field keeps its height when people begin to write, so that nothing below it jumps.
+    ///
+    /// With large text, iOS 27 itself makes an empty field up to two points lower than one with letters.
+    ///
+    /// - Parameter textSize: The text size.
+    @Test(arguments: [DynamicTypeSize.large, .accessibility3])
+    func keepsTheHeightOfAField(at textSize: DynamicTypeSize) {
+        let fields = ["", "Lea"].map { DbfTextField("Name", text: .constant($0)) }
+        let areas = ["", "Lea"].map { DbfTextArea("Deine Nachricht", text: .constant($0)) }
+        let fieldHeights = fields.map { Measured($0, at: textSize).size.height }
+        let areaHeights = areas.map { Measured($0, at: textSize).size.height }
+        #expect(abs(fieldHeights[0] - fieldHeights[1]) < 2.1)
+        #expect(areaHeights[0] == areaHeights[1])
+    }
+
     /// Long words move to the next line instead of being cut.
     @Test func wrapsLongWords() {
         let short = Measured(DbfButton("Senden") {}).size

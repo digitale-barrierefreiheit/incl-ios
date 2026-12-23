@@ -129,6 +129,7 @@ What SwiftUI does not tell you:
 - On iOS 27, the `.task` of a view may start before UIKit has the view on the page. `Place.isOnPage()` waits for it. `layoutIfNeeded()` on the window is no help: it changes nothing there, and in one test the app stopped answering after it.
 - On iOS 18, a lazy stack takes the first movement of its page back while it creates more of its parts, but only in a running app, not in a unit test. `NoticeArrival` therefore moves the page several times.
 - A row of a list that nobody sees does not exist: its `.task` does not start, and VoiceOver hears nothing of it. A notice about a setting therefore stands in the row of its control.
+- On iOS 18, an empty `TextField` adds its `lineSpacing` to its height, and gets lower with the first letter. A field for a single line sets it to zero. On iOS 27, an empty field is up to two points lower with large text.
 - `@State` is a macro since Xcode 27: give it its value where you declare it, never through `_name = State(…)`.
 - `.help(_:)` sets the hint of VoiceOver on iOS. A hint of the component follows after it.
 - An `alignmentGuide` is ignored if its view stands in a condition inside an `overlay`. Let the view stay there and become transparent.
