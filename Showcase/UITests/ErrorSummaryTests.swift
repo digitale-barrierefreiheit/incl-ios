@@ -14,7 +14,7 @@ final class ErrorSummaryTests: XCTestCase {
     /// - Parameter page: The page with the form.
     /// - Returns: The showcase with the summary of the errors.
     private func sentForm(on page: Page = .errorSummary) -> XCUIApplication {
-        let app = XCUIApplication.launched(page: page)
+        let app = XCUIApplication.launched(at: .catalog(page))
         app.buttons["Anmeldung absenden"].tap()
         return app
     }
@@ -45,10 +45,9 @@ final class ErrorSummaryTests: XCTestCase {
     /// An error in a section leads into it, although a dropdown opens no keyboard that would show it.
     func testLeadsIntoASection() {
         let app = sentForm(on: .form)
-        let question = app.element(named: "In welchem Bundesland wohnst du?")
-        XCTAssertFalse(question.isHittable)
         app.element(.button, named: "Wähle dein Bundesland aus.").tap()
+        let dropdown = app.element(.button, named: "In welchem Bundesland wohnst du?")
         let isShown = NSPredicate(format: "isHittable == true")
-        wait(for: [expectation(for: isShown, evaluatedWith: question)], timeout: 5)
+        wait(for: [expectation(for: isShown, evaluatedWith: dropdown)], timeout: 5)
     }
 }

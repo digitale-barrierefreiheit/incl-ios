@@ -5,36 +5,16 @@ extension XCUIApplication {
     /// What the names of all examples begin with.
     private static let examplePrefix = "example-"
 
-    /// The names of all examples on the page that is open, of which every page has one at least.
-    var exampleNames: [String] {
-        let examples = descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier BEGINSWITH %@", Self.examplePrefix))
-        XCTAssert(examples.firstMatch.waitForExistence(timeout: 10), "This page has no examples.")
-        return examples.allElementsBoundByIndex.map {
-            String($0.identifier.dropFirst(Self.examplePrefix.count))
-        }
-    }
-
-    /// Prepares the showcase, which speaks German.
+    /// Starts the showcase, which speaks German.
     ///
     /// - Parameters:
-    ///   - page: The page that opens at once.
-    ///   - example: The only example that the test wants to see, if any.
-    convenience init(page: Page, example: String? = nil) {
-        self.init()
-        launchArguments = ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
-        launchEnvironment = ["SHOWCASE_PAGE": page.rawValue]
-        launchEnvironment["SHOWCASE_EXAMPLE"] = example
-    }
-
-    /// Starts the showcase.
-    ///
-    /// - Parameters:
-    ///   - page: The page that opens at once.
-    ///   - example: The only example that the test wants to see, if any.
+    ///   - start: What the showcase shows first.
+    ///   - settings: What is different from an ordinary device, such as the text size.
     /// - Returns: The running showcase.
-    static func launched(page: Page, example: String? = nil) -> XCUIApplication {
-        let app = XCUIApplication(page: page, example: example)
+    static func launched(at start: Start, with settings: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"] + settings
+        app.launchEnvironment = start.environment
         app.launch()
         return app
     }
@@ -45,6 +25,28 @@ extension XCUIApplication {
     /// - Returns: The part of the screen that shows it.
     func example(_ name: String) -> XCUIElement {
         descendants(matching: .any)[Self.examplePrefix + name].firstMatch
+    }
+
+    /// Goes through the exhibition from the first example to the last one.
+    ///
+    /// - Parameter visit: What happens with each example, which it gets by its name.
+    /// - Throws: Whatever a visit throws.
+    func visitExamples(_ visit: (String) throws -> Void) rethrows {
+        let next = buttons["Nächstes Beispiel"]
+        try visit(exampleName)
+        while next.isEnabled {
+            next.tap()
+            try visit(exampleName)
+        }
+    }
+
+    /// The name of the example that is on the screen.
+    private var exampleName: String {
+        let example = descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", Self.examplePrefix))
+            .firstMatch
+        XCTAssert(example.waitForExistence(timeout: 10), "There is no example on the screen.")
+        return String(example.identifier.dropFirst(Self.examplePrefix.count))
     }
 
     /// Shows an example part by part, if it is higher than the screen.
@@ -73,15 +75,5 @@ extension XCUIApplication {
             withVelocity: .slow,
             thenHoldForDuration: 0.2
         )
-    }
-
-    /// Finds whatever VoiceOver calls by a name.
-    ///
-    /// - Parameters:
-    ///   - type: The type of the element.
-    ///   - name: What the name begins with.
-    /// - Returns: The first element of this type with this name.
-    func element(_ type: XCUIElement.ElementType = .any, named name: String) -> XCUIElement {
-        descendants(matching: type).matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
     }
 }

@@ -18,8 +18,8 @@ struct ErrorSummaryPage: View {
     /// The field that VoiceOver reads.
     @AccessibilityFocusState private var voiceOverField: Registration.Field?
 
-    /// The only example that somebody wants to see, if any.
-    @Environment(\.requestedExample) private var requestedExample
+    /// Whether the form has the whole screen for itself.
+    @Environment(\.isExampleAlone) private var isExampleAlone
 
     /// The form with its errors.
     ///
@@ -31,7 +31,7 @@ struct ErrorSummaryPage: View {
         .scrollPosition($position)
         .dbfSurface(.page)
         .exhibited(as: "error-summary-form")
-        .onAppear { if requestedExample != nil { errors = registration.errors } }
+        .onAppear { if isExampleAlone { errors = registration.errors } }
     }
 
     /// The summary, the questions and the button that sends the answers.

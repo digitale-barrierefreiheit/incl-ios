@@ -15,24 +15,46 @@ struct SwitchPage: View {
     /// The list of settings, which scrolls by itself.
     var body: some View {
         List {
-            Section("Einstellungen für Videos") {
-                DbfSwitch("Untertitel", isOn: $showsCaptions)
-                DbfSwitch("Gebärdensprache", isOn: $showsSignLanguage)
-                DbfSwitch(
-                    "Audiodeskription",
-                    isOn: $playsAudioDescription,
-                    hint: "Eine Stimme beschreibt, was im Bild zu sehen ist."
-                )
-            }
-            Section("Nicht verfügbar") {
-                DbfSwitch(
-                    "Audiodeskription",
-                    isOn: .constant(false),
-                    hint: "Für diese Videos gibt es noch keine Audiodeskription."
-                )
-                .disabled(true)
-            }
+            availableSettings
+            unavailableSettings
         }
         .exhibited(as: "switch-settings")
+    }
+
+    /// Settings that people can change.
+    private var availableSettings: some View {
+        Section {
+            DbfSwitch("Untertitel", isOn: $showsCaptions)
+            DbfSwitch("Gebärdensprache", isOn: $showsSignLanguage)
+            DbfSwitch(
+                "Audiodeskription",
+                isOn: $playsAudioDescription,
+                hint: "Eine Stimme beschreibt, was im Bild zu sehen ist."
+            )
+        } header: {
+            heading("Einstellungen für Videos")
+        }
+    }
+
+    /// A setting that people cannot change, with the reason.
+    private var unavailableSettings: some View {
+        Section {
+            DbfSwitch(
+                "Audiodeskription",
+                isOn: .constant(false),
+                hint: "Für diese Videos gibt es noch keine Audiodeskription."
+            )
+            .disabled(true)
+        } header: {
+            heading("Nicht verfügbar")
+        }
+    }
+
+    /// The heading of a group, darker than the gray of the system, which is hard to read.
+    ///
+    /// - Parameter title: What the settings have in common.
+    /// - Returns: The heading.
+    private func heading(_ title: LocalizedStringKey) -> some View {
+        Text(title).dbfTextStyle(.label).foregroundStyle(.dbf(.textMuted))
     }
 }

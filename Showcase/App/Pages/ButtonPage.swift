@@ -7,9 +7,7 @@ struct ButtonPage: View {
     var body: some View {
         ExamplePage {
             Example("Varianten", name: "button-variants") { variants }
-            Example("Auf dem betonten Band", name: "button-on-emphasis") {
-                variants.padding(DbfTokens.Sizes.space6).dbfSurface(.emphasis)
-            }
+            Example("Auf dem betonten Band", name: "button-on-emphasis") { variantsOnEmphasis }
             Example("Richtung", name: "button-directions") { ButtonDirections() }
             Example("Mit Symbol", name: "button-symbols") { ButtonSymbols() }
             Example("Nicht verfügbar", name: "button-disabled") {
@@ -35,5 +33,13 @@ struct ButtonPage: View {
             DbfButton("Entwurf speichern", variant: .secondary) {}
             DbfButton("Eingaben löschen", variant: .quiet) {}
         }
+    }
+
+    /// The same buttons on dark blue, as wide as the page.
+    private var variantsOnEmphasis: some View {
+        variants
+            .padding(DbfTokens.Sizes.space6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .dbfSurface(.emphasis)
     }
 }

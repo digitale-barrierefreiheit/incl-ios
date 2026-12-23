@@ -4,16 +4,15 @@ import SwiftUI
 /// An app that shows every component and every layout of the library, so that people can try them out.
 @main
 struct ShowcaseApp: App {
-    /// What a test or a script wants to see.
-    private let request = LaunchRequest(environment: ProcessInfo.processInfo.environment)
+    /// What people see first.
+    private let start = Start(environment: ProcessInfo.processInfo.environment)
 
-    /// The catalog, or one example alone.
+    /// The catalog, or the exhibition for tests and scripts.
     var body: some Scene {
         WindowGroup {
-            if let page = request.page, let example = request.example {
-                PageView(page: page).environment(\.requestedExample, example)
-            } else {
-                Catalog(firstPage: request.page)
+            switch start {
+            case .catalog(let page): Catalog(firstPage: page)
+            case .exhibition(let page): Exhibition(firstPage: page)
             }
         }
     }

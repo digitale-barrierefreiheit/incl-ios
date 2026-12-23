@@ -12,8 +12,8 @@ struct Example<Content: View>: View {
     /// The components.
     private let content: Content
 
-    /// The only example that somebody wants to see, if any.
-    @Environment(\.requestedExample) private var requestedExample
+    /// Whether the example has the whole screen for itself.
+    @Environment(\.isExampleAlone) private var isAlone
 
     /// Creates an example.
     ///
@@ -29,11 +29,15 @@ struct Example<Content: View>: View {
 
     /// The components below their heading, or alone with some room around them.
     var body: some View {
-        if requestedExample == nil {
+        if isAlone {
+            ScrollView {
+                components.padding(DbfTokens.Sizes.layoutGutterNarrow).exhibited(as: name)
+            }
+            .dbfTextStyle(.body)
+            .dbfSurface(.page)
+        } else {
             DbfHeading(title, level: .h2)
             components.exhibited(as: name)
-        } else if requestedExample == name {
-            components.padding(DbfTokens.Sizes.layoutGutterNarrow).exhibited(as: name)
         }
     }
 

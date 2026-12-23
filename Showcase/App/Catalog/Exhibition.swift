@@ -1,0 +1,35 @@
+import DbfUI
+import SwiftUI
+
+/// Every example of all pages, each of them alone on the screen.
+///
+/// Here the script takes the pictures for the manual, and a test looks for barriers. Both go from one example
+/// to the next without starting the app again.
+struct Exhibition: View {
+    /// The page whose examples come first.
+    let firstPage: Page
+
+    /// How many examples people have already left behind.
+    @State private var position = 0
+
+    /// The example, below the button that leads to the next one.
+    ///
+    /// The button stands outside of the example, so that its picture does not show it.
+    var body: some View {
+        Group(subviews: pages) { examples in
+            VStack(alignment: .leading, spacing: 0) {
+                Button("Nächstes Beispiel") { position += 1 }
+                    .buttonStyle(.dbfQuiet)
+                    .disabled(position + 1 >= examples.count)
+                examples[position]
+            }
+        }
+        .dbfSurface(.page)
+        .environment(\.isExampleAlone, true)
+    }
+
+    /// The first page and all pages after it, which consist of nothing but their examples here.
+    private var pages: some View {
+        ForEach(Page.allCases.drop { $0 != firstPage }) { PageView(page: $0) }
+    }
+}
