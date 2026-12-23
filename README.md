@@ -156,6 +156,7 @@ The online manual may not have the newest pages yet. They are in `docs/` of the 
 - **Settings of your app** can offer more contrast and larger text. Set `.dbfMoreContrast(settings.hasMoreContrast)` and `.dbfLargerText(by: settings.textSteps)` on its root view. Both only add to what people have set on their device, and sheets and menus follow, too.
 - **Modifiers of SwiftUI** work as usual. `.keyboardType(_:)` and `.focused(_:equals:)` reach the text field, and `.disabled(true)` makes a component unavailable.
 - **Your app checks the answers** and passes on what is wrong. The components show it and tell VoiceOver.
+- **The page scrolls by itself** where people expect it: to the error summary after they have sent a form, to a notice that answers an action, and to the field in which they write, so that the keyboard does not cover it.
 - **Mistakes** show early: the compiler finds a field without a label. While you debug, the console warns, for example, about a field that is not available and does not say why. These warnings have the subsystem `org.digitale-barrierefreiheit.ui`.
 - **Words** that components bring themselves, such as „(freiwillig)“ or „Fehler:“, are German. Make German a language of your app, so that the words of the system beside them are German, too.
 - **Nothing leaves the device:** the library sends, loads and stores nothing. It depends on no other package.
