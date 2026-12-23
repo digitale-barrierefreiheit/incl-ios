@@ -30,12 +30,15 @@ final class ErrorSummaryTests: XCTestCase {
         XCTAssert(app.element(named: "Fehler: Deine Anmeldung wurde nicht gesendet.").comesIntoView())
     }
 
-    /// The first error leads into its field, where people can write at once.
+    /// The first error leads into its field, where people can write at once and which the keyboard leaves
+    /// free.
     func testLeadsToATextField() {
         let app = sentForm()
         app.element(.button, named: Self.emailError).tap()
         app.write("lea@example.org")
-        XCTAssertEqual(app.element(.textField, named: "E-Mail-Adresse").value as? String, "lea@example.org")
+        let field = app.element(.textField, named: "E-Mail-Adresse")
+        XCTAssertEqual(field.value as? String, "lea@example.org")
+        XCTAssert(field.comesIntoViewWithItsRing())
     }
 
     /// The second error shows the question to which it belongs.

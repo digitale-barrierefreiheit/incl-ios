@@ -13,7 +13,7 @@ final class Place {
     fileprivate(set) weak var mark: UIView?
 
     /// Everything around the place that scrolls, from the inside to the outside.
-    private var pages: [UIScrollView] {
+    var pages: [UIScrollView] {
         sequence(first: mark) { $0?.superview }.compactMap { $0 as? UIScrollView }
     }
 

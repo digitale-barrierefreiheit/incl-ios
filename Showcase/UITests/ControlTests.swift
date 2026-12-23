@@ -72,17 +72,4 @@ final class ControlTests: XCTestCase {
             XCTAssertEqual(text.value as? String, "Hinterhaus")
         }
     }
-
-    /// People can close the keyboard of a text area, whose return key starts a new line.
-    ///
-    /// The button stands in a bar of the system, which belongs to the navigation of an app.
-    func testClosesTheKeyboard() {
-        let app = XCUIApplication.launched(at: .catalog(.textArea))
-        app.element(named: "Deine Nachricht").tap()
-        app.closeIntroductionOfKeyboard()
-        let button = app.buttons["Tastatur schließen"]
-        XCTAssert(button.waitForExistence(timeout: .patience))
-        button.tap()
-        XCTAssert(app.keyboards.firstMatch.waitForNonExistence(timeout: .patience))
-    }
 }

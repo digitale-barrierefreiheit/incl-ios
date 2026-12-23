@@ -1,10 +1,21 @@
+import DbfDesign
 import SwiftUI
 
 /// Sets a button above the keyboard that puts it away, because the return key starts a new line in a text
 /// area.
 struct KeyboardCloser: ViewModifier {
+    /// The text size up to which all words fit into the bar, also on the narrowest phone.
+    ///
+    /// They are almost twice as large as usual then. The bar holds a single line and does not grow.
+    private static let largestTextSize = DynamicTypeSize.accessibility2
+
     /// Whether people write in the text area now.
     @FocusState.Binding var isFocused: Bool
+
+    /// The text size that people have chosen.
+    ///
+    /// By itself, the bar lets its words grow only a little.
+    @Environment(\.dynamicTypeSize) private var textSize
 
     /// Adds the button to the bar of the system above the keyboard.
     ///
@@ -15,9 +26,20 @@ struct KeyboardCloser: ViewModifier {
             if isFocused {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button(Words.closeKeyboard) { isFocused = false }
+                    Button {
+                        isFocused = false
+                    } label: {
+                        words
+                    }
                 }
             }
         }
+    }
+
+    /// The words of the button.
+    private var words: some View {
+        Text(Words.closeKeyboard)
+            .dbfTextStyle(.body)
+            .dynamicTypeSize(min(textSize, Self.largestTextSize))
     }
 }

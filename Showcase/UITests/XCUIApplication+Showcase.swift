@@ -43,6 +43,9 @@ extension XCUIApplication {
         if introduction.waitForExistence(timeout: 2) { introduction.buttons.firstMatch.tap() }
     }
 
+    /// The button that closes the keyboard of a text area.
+    var keyboardCloser: XCUIElement { buttons["Tastatur schließen"].firstMatch }
+
     /// Finds an example.
     ///
     /// - Parameter name: The name of the example.

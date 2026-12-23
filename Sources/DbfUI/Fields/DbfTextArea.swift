@@ -71,6 +71,7 @@ public struct DbfTextArea: View {
                         .modifier(KeyboardCloser(isFocused: $isFocused))
                     if let limit { CharacterCountText(text: text, limit: limit, isFocused: isFocused) }
                 }
+                .modifier(AboveKeyboard(text: text, isWriting: isFocused))
             }
         }
         .warnsDevelopers(

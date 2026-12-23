@@ -51,7 +51,9 @@ public struct DbfTextField: View {
             if isReadOnly {
                 ReadOnlyText(text: text, question: question)
             } else {
-                TextInput(text: $text, question: question, isFocused: $isFocused).onSubmit(begin)
+                TextInput(text: $text, question: question, isFocused: $isFocused)
+                    .modifier(AboveKeyboard(text: text, isWriting: isFocused))
+                    .onSubmit(begin)
             }
         }
         .warnsDevelopers(

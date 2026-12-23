@@ -21,9 +21,12 @@ struct OpenPage {
 
     /// Opens a page.
     ///
-    /// - Parameter page: The page.
-    init(_ page: some View) {
+    /// - Parameters:
+    ///   - page: The page.
+    ///   - keyboardHeight: How much of its lower end a keyboard covers.
+    init(_ page: some View, keyboardHeight: CGFloat = 0) {
         controller = UIHostingController(rootView: page)
+        controller.additionalSafeAreaInsets.bottom = keyboardHeight
         window.rootViewController = controller
         window.isHidden = false
     }
@@ -50,7 +53,7 @@ struct OpenPage {
     /// Tells whether people see the whole of a part, as exactly as a point.
     ///
     /// - Parameter place: The place of the part.
-    /// - Returns: Whether it stands between the bars.
+    /// - Returns: Whether it stands between the bars and the keyboard.
     /// - Throws: An error if it is not on the page.
     func shows(_ place: Place) throws -> Bool {
         let room = window.bounds.inset(by: controller.view.safeAreaInsets)
