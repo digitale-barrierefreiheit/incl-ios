@@ -171,7 +171,7 @@ You need a Mac with Xcode 26 or later, and the [design system](https://github.co
 | check the style and the format of the code, or correct the format | `Scripts/lint.sh`, `Scripts/lint.sh --fix` |
 | compare the library with the manual, and test the tools | `swift test --package-path Tools` |
 | bring in changed colors, sizes or symbols | `Scripts/import-design-system.sh` |
-| take the pictures for the manual | `Scripts/take-screenshots.sh` |
+| take pictures of all examples: in light and dark mode for the manual, with very large text and from right to left for you | `Scripts/take-screenshots.sh` |
 
 Without a Mac, start the workflows „Tests“ and „Screenshots“ on GitHub. The first also runs on every push and every pull request. The second keeps the pictures as a download.
 

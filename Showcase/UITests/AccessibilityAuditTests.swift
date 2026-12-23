@@ -14,30 +14,42 @@ final class AccessibilityAuditTests: XCTestCase {
     ///
     /// - Throws: An error if the system cannot check the app.
     func testFindsNoBarriersInLightMode() throws {
-        try checkExamples()
+        try checkExamples(in: .light)
     }
 
     /// Dark mode has no barriers.
     ///
     /// - Throws: An error if the system cannot check the app.
     func testFindsNoBarriersInDarkMode() throws {
-        XCUIDevice.shared.appearance = .dark
-        defer { XCUIDevice.shared.appearance = .light }
-        try checkExamples()
+        try checkExamples(in: .dark)
     }
 
     /// Lets the system check every part of every example, because it only looks at what is on the screen.
     ///
+    /// - Parameter mode: Whether the examples are light or dark.
     /// - Throws: An error if the system cannot check the app.
-    private func checkExamples() throws {
+    private func checkExamples(in mode: Start.Mode) throws {
         continueAfterFailure = true
-        let app = XCUIApplication.launched(at: .exhibition())
+        let app = XCUIApplication.launched(at: .exhibition(mode: mode))
         try app.visitExamples { example in
             try XCTContext.runActivity(named: example) { _ in
-                try app.visitParts(ofExample: example) {
-                    try app.performAccessibilityAudit(for: Self.checks)
-                }
+                try app.visitParts { try checkStage(of: app) }
             }
+        }
+    }
+
+    /// Lets the system check what is on the screen.
+    ///
+    /// It also measures the contrast of elements of which only a piece is visible, and then takes the wrong
+    /// colors. They are complete in the part before or behind this one, and count there.
+    ///
+    /// - Parameter app: The showcase with an example.
+    /// - Throws: An error if the system cannot check the app.
+    private func checkStage(of app: XCUIApplication) throws {
+        let stage = app.stage
+        try app.performAccessibilityAudit(for: Self.checks) { issue in
+            guard issue.auditType == .contrast, let element = issue.element else { return false }
+            return !stage.contains(element.frame)
         }
     }
 }

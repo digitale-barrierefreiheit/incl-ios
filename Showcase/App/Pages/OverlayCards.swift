@@ -12,7 +12,7 @@ struct OverlayCards: View {
             DbfCard("Falsches Sicherheitsgefühl", isEmphasized: true) {
                 DbfText(
                     markdown: """
-                        Gesetzliche Vorgaben erfüllen diese Tools nicht. Welche es gibt, steht unter \\
+                        Gesetzliche Vorgaben erfüllen diese Tools nicht. Welche es gibt, steht unter \
                         [Gesetze und Normen](https://digitale-barrierefreiheit.org/wissenswertes).
                         """
                 )

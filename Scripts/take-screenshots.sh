@@ -2,7 +2,8 @@
 # Takes pictures of every example of the showcase: in light and in dark mode for the manual of the design
 # system, with very large text and from right to left to see whether the components stand that.
 # The pictures are in the folders Screenshots/iphone and Screenshots/ipad afterwards, with two pixels per
-# point. Needs a Mac with Xcode 26 or later.
+# point. If the simulator does not start the app in time, the script tries it once more.
+# Needs a Mac with Xcode 26 or later.
 # Usage: Scripts/take-screenshots.sh [iphone | ipad], by default on both devices.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -17,7 +18,8 @@ take_pictures() {
         -project Showcase/Showcase.xcodeproj \
         -scheme Showcase \
         -destination "platform=iOS Simulator,name=$device" \
-        -only-testing:ShowcaseUITests/ScreenshotTests
+        -only-testing:ShowcaseUITests/ScreenshotTests \
+        -retry-tests-on-failure -test-iterations 2
 }
 
 take_pictures_on_iphone() {

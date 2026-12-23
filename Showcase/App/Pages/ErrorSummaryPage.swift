@@ -26,11 +26,11 @@ struct ErrorSummaryPage: View {
     /// They appear after it has been sent, but in its picture at once.
     var body: some View {
         ScrollView {
-            DbfSection { form }
+            DbfSection { form }.exhibited(as: "error-summary-form")
+            EndOfExample()
         }
         .scrollPosition($position)
         .dbfSurface(.page)
-        .exhibited(as: "error-summary-form")
         .onAppear { if isExampleAlone { errors = registration.errors } }
     }
 

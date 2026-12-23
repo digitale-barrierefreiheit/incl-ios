@@ -12,7 +12,7 @@ struct ShowcaseApp: App {
         WindowGroup {
             switch start {
             case .catalog(let page): Catalog(firstPage: page)
-            case .exhibition(let page): Exhibition(firstPage: page)
+            case .exhibition(let page, let mode): Exhibition(firstPage: page, mode: mode)
             }
         }
     }

@@ -9,6 +9,9 @@ struct Exhibition: View {
     /// The page whose examples come first.
     let firstPage: Page
 
+    /// Whether the examples are light or dark.
+    let mode: Start.Mode
+
     /// How many examples people have already left behind.
     @State private var position = 0
 
@@ -26,6 +29,7 @@ struct Exhibition: View {
         }
         .dbfSurface(.page)
         .environment(\.isExampleAlone, true)
+        .preferredColorScheme(mode == .dark ? .dark : .light)
     }
 
     /// The first page and all pages after it, which consist of nothing but their examples here.

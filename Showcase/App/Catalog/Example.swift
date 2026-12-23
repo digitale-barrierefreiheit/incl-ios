@@ -31,7 +31,10 @@ struct Example<Content: View>: View {
     var body: some View {
         if isAlone {
             ScrollView {
-                components.padding(DbfTokens.Sizes.layoutGutterNarrow).exhibited(as: name)
+                VStack(spacing: 0) {
+                    components.padding(DbfTokens.Sizes.layoutGutterNarrow).exhibited(as: name)
+                    EndOfExample()
+                }
             }
             .dbfTextStyle(.body)
             .dbfSurface(.page)

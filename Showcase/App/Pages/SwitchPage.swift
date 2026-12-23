@@ -47,6 +47,8 @@ struct SwitchPage: View {
             .disabled(true)
         } header: {
             heading("Nicht verfügbar")
+        } footer: {
+            EndOfExample().padding(.top, DbfTokens.Sizes.layoutGutterNarrow)
         }
     }
 

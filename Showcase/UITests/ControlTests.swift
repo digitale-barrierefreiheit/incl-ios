@@ -85,7 +85,7 @@ final class ControlTests: XCTestCase {
     /// The button stands in a bar of the system, which belongs to the navigation of an app.
     func testClosesTheKeyboard() {
         let app = XCUIApplication.launched(at: .catalog(.textArea))
-        app.element(.textView, named: "Deine Nachricht").tap()
+        app.element(named: "Deine Nachricht").tap()
         let button = app.buttons["Tastatur schließen"]
         XCTAssert(button.waitForExistence(timeout: 5))
         button.tap()

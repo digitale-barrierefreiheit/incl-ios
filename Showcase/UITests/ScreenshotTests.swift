@@ -12,16 +12,14 @@ final class ScreenshotTests: XCTestCase {
     ///
     /// - Throws: An error if a picture cannot be written, or a skip if no script has asked for pictures.
     func testTakesPicturesInLightMode() throws {
-        try takePictures(of: "light")
+        try takePictures(of: "light", in: .light)
     }
 
     /// Takes the pictures in dark mode.
     ///
     /// - Throws: An error if a picture cannot be written, or a skip if no script has asked for pictures.
     func testTakesPicturesInDarkMode() throws {
-        XCUIDevice.shared.appearance = .dark
-        defer { XCUIDevice.shared.appearance = .light }
-        try takePictures(of: "dark")
+        try takePictures(of: "dark", in: .dark)
     }
 
     /// Takes the pictures with the largest text that people can choose.
@@ -50,20 +48,24 @@ final class ScreenshotTests: XCTestCase {
     ///
     /// - Parameters:
     ///   - appearance: What the names of the pictures end with.
+    ///   - mode: Whether the examples are light or dark.
     ///   - settings: What is different from an ordinary device.
     /// - Throws: An error if a picture cannot be written, or a skip if no script has asked for pictures.
-    private func takePictures(of appearance: String, with settings: [String] = []) throws {
+    private func takePictures(
+        of appearance: String,
+        in mode: Start.Mode = .light,
+        with settings: [String] = []
+    ) throws {
         guard let path = ProcessInfo.processInfo.environment["SCREENSHOTS"] else {
             throw XCTSkip("Only Scripts/take-screenshots.sh takes pictures.")
         }
         let folder = URL(filePath: path, directoryHint: .isDirectory)
-        let app = XCUIApplication.launched(at: .exhibition(), with: settings)
+        let app = XCUIApplication.launched(at: .exhibition(mode: mode), with: settings)
         try app.visitExamples { example in
             var part = 1
-            try app.visitParts(ofExample: example) {
+            try app.visitParts {
                 let name = part == 1 ? example : "\(example)-\(part)"
-                let picture = app.example(example).screenshot().pngRepresentation
-                try picture.write(to: folder.appending(path: "\(name)_\(appearance).png"))
+                try app.pictureOfStage().write(to: folder.appending(path: "\(name)_\(appearance).png"))
                 part += 1
             }
         }
