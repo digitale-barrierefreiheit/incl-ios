@@ -36,7 +36,7 @@ final class ErrorSummaryTests: XCTestCase {
     func testLeadsToATextField() {
         let app = sentForm()
         app.element(.button, named: Self.emailError).tap()
-        app.typeText("lea@example.org")
+        app.write("lea@example.org")
         XCTAssertEqual(app.element(.textField, named: "E-Mail-Adresse").value as? String, "lea@example.org")
     }
 

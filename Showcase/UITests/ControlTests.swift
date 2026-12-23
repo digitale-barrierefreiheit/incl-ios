@@ -75,7 +75,7 @@ final class ControlTests: XCTestCase {
             let app = XCUIApplication.launched(at: .catalog(.textField))
             let text = app.element(.textField, named: "Adresszusatz")
             text.coordinate(withNormalizedOffset: .zero).withOffset(offset).tap()
-            app.typeText("Hinterhaus")
+            app.write("Hinterhaus")
             XCTAssertEqual(text.value as? String, "Hinterhaus")
         }
     }

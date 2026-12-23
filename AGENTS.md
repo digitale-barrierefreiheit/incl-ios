@@ -156,7 +156,7 @@ Everything MUST be tested, and the tests come first:
 - `Tests/` mirrors the folders of `Sources/`. Test rules as values, in all branches. What only a rendered view shows, such as the size of a target or whether its words are whole, stands in `Tests/DbfUITests/Rendering`.
 - `Showcase/UITests` holds what only a running app shows: a tap on a question leads into its field, an error to the place where it is corrected. `AccessibilityAuditTests` runs Apple's audit on every part of every example in light and in dark mode, without its two checks of the text size, which raise false alarms.
 - A test cannot turn on the dark mode of the device: `xcodebuild` ignores `XCUIDevice.appearance` without a word. The `Exhibition` takes its mode from `Start`.
-- On a fresh simulator, the system covers the keyboard and its bar with an introduction. A test that needs them closes it first (`closeIntroductionOfKeyboard()`).
+- On a fresh simulator, the system covers the keyboard and its bar with an introduction, and what a test types gets lost. `write(_:)` closes it first, as does `closeIntroductionOfKeyboard()`.
 - A UI test has to end within 15 minutes, otherwise the system stops it. Starting the app takes the longest: whoever visits all examples starts the `Exhibition` once.
 - Contrasts are tested in light and dark mode: texts and lines on every surface in `ColorTests`, controls in each of their states and on each surface on which they may stand in `PaletteTests`. A new pair of colors gets its place there.
 - Test code follows the same rules as all other code.

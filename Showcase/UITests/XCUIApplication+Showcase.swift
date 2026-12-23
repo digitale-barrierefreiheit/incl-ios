@@ -24,6 +24,14 @@ extension XCUIApplication {
         return app
     }
 
+    /// Writes into the field that has the focus.
+    ///
+    /// - Parameter words: What somebody writes.
+    func write(_ words: String) {
+        closeIntroductionOfKeyboard()
+        typeText(words)
+    }
+
     /// Closes the introduction with which the system covers its keyboard when somebody writes for the first
     /// time on a device.
     func closeIntroductionOfKeyboard() {
