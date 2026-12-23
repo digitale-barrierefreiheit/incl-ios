@@ -10,13 +10,15 @@ extension XCUIApplication {
 
     /// Moves the page up, and stops there.
     ///
+    /// The finger moves at once. If it rested on a text field first, the system would not move the page.
+    ///
     /// - Parameter way: How far the page moves, as a share of the height of the screen.
     func scrollOn(by way: CGFloat = longestWay) {
         let lowerEnd: CGFloat = 0.85
         let lowerPoint = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: lowerEnd))
         let upperPoint = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: lowerEnd - way))
         lowerPoint.press(
-            forDuration: 0.1,
+            forDuration: 0,
             thenDragTo: upperPoint,
             withVelocity: .slow,
             thenHoldForDuration: 0.2

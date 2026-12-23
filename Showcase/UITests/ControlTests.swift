@@ -72,4 +72,17 @@ final class ControlTests: XCTestCase {
             XCTAssertEqual(text.value as? String, "Hinterhaus")
         }
     }
+
+    /// The page follows the first finger that starts on a text area, which fills most of a phone with the
+    /// largest text.
+    func testScrollsWithAFingerOnATextArea() {
+        let app = XCUIApplication.launched(at: .catalog(.textArea), with: XCUIApplication.largestText)
+        let field = app.element(.textField, named: "Deine Nachricht")
+        app.scroll(to: field)
+        let start = field.frame.minY
+        let finger = field.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 60, dy: 40))
+        let goal = finger.withOffset(CGVector(dx: 0, dy: -200))
+        finger.press(forDuration: 0, thenDragTo: goal, withVelocity: .default, thenHoldForDuration: 0)
+        XCTAssertLessThan(field.frame.minY, start - 100)
+    }
 }

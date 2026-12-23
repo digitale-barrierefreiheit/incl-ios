@@ -50,6 +50,16 @@ struct OpenPage {
         return mark.convert(mark.bounds, to: window)
     }
 
+    /// The text view of the system in which people write, if the page has one.
+    var textView: UITextView? {
+        var views: [UIView] = [window]
+        while let view = views.popLast() {
+            if view is UITextView { return view as? UITextView }
+            views += view.subviews
+        }
+        return nil
+    }
+
     /// Tells whether people see the whole of a part, as exactly as a point.
     ///
     /// - Parameter place: The place of the part.

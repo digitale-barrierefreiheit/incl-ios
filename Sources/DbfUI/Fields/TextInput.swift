@@ -46,6 +46,7 @@ struct TextInput: View {
         if let rows {
             TextField(text: $text, prompt: Text(verbatim: ""), axis: .vertical) { Text(question.label) }
                 .lineLimit(rows...)
+                .modifier(PageScrolling())
         } else {
             TextField(text: $text, prompt: Text(verbatim: "")) { Text(question.label) }
                 .lineSpacing(0)
