@@ -37,4 +37,11 @@ struct FormErrorsTests {
         let second = DbfFormErrors(messages)
         #expect(first.check != second.check)
     }
+
+    /// The page scrolls to the field and not to the error in the summary, which stands above it.
+    @Test func setsErrorsApartFromTheirFields() throws {
+        let errors = DbfFormErrors<Field>([(.email, "Gib eine Adresse ein.")])
+        let error = try #require(errors.all.first)
+        #expect(AnyHashable(error.id) != AnyHashable(Field.email))
+    }
 }

@@ -57,8 +57,10 @@ struct ChoiceComposition {
     }
 
     /// The room on both sides.
+    ///
+    /// A symbol alone has as much of it there as above and below.
     var margin: CGFloat {
-        guard !words.isSymbolAlone else { return 0 }
+        guard !words.isSymbolAlone else { return DbfTokens.Sizes.space2 }
         let isCheckMarkAway = words.hasCheckMark && !hasRoomForCheckMark
         return isCheckMarkAway ? smallestMargin + (checkMarkRoom + gap) / 2 : smallestMargin
     }

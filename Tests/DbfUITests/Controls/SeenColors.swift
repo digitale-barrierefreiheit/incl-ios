@@ -39,8 +39,21 @@ struct SeenColors {
         let upper = surface.color(of: paint.role).resolve(in: EnvironmentValues())
         let lower = below.resolve(in: EnvironmentValues())
         let share = paint.opacity * Double(upper.opacity)
-        let parts = [(upper.red, lower.red), (upper.green, lower.green), (upper.blue, lower.blue)]
-            .map { Double($0) * share + Double($1) * (1 - share) }
-        return Color(red: parts[0], green: parts[1], blue: parts[2])
+        return Color(
+            red: mix(upper.red, with: lower.red, share: share),
+            green: mix(upper.green, with: lower.green, share: share),
+            blue: mix(upper.blue, with: lower.blue, share: share)
+        )
+    }
+
+    /// Mixes the amounts of light that two colors have in one of their parts.
+    ///
+    /// - Parameters:
+    ///   - upper: The amount of the upper color.
+    ///   - lower: The amount of the color below it.
+    ///   - share: How much of the upper color people see.
+    /// - Returns: The amount that people see.
+    private static func mix(_ upper: Float, with lower: Float, share: Double) -> Double {
+        Double(upper) * share + Double(lower) * (1 - share)
     }
 }

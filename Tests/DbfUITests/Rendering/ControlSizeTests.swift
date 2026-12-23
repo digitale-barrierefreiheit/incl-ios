@@ -49,6 +49,34 @@ struct ControlSizeTests {
         #expect(long.width <= DbfTokens.Measures.reading * DbfTokens.Sizes.textSizeBody + 1)
     }
 
+    /// Buttons in a row share it as their words need it, and not equally, so that no word breaks.
+    @Test func leavesEachButtonItsWidth() {
+        let row = DbfActions {
+            DbfToggleButton("Fett", isOn: .constant(true))
+            DbfToggleButton("Kursiv", isOn: .constant(false))
+        }
+        let roomy = Measured(row, within: 1000, at: .accessibility4).size
+        let tight = Measured(row, within: roomy.width.rounded(.up), at: .accessibility4).size
+        #expect(roomy.width < 1000)
+        #expect(tight.height == roomy.height)
+    }
+
+    /// Very large words have the whole line, and the switch stands below them.
+    @Test func leavesTheLineToLargeWords() {
+        let words = Measured(Text("Untertitel").dbfTextStyle(.body), at: .accessibility3).size
+        let row = Measured(DbfSwitch("Untertitel", isOn: .constant(true)), at: .accessibility3).size
+        #expect(row.height > words.height + DbfTokens.Sizes.controlChoice)
+    }
+
+    /// A symbol alone stays as wide as it is high.
+    ///
+    /// - Parameter textSize: The text size.
+    @Test(arguments: [DynamicTypeSize.large, .accessibility5])
+    func keepsSymbolsSquare(textSize: DynamicTypeSize) {
+        let symbol = Measured(Control.symbolToggle.view, at: textSize).size
+        #expect(abs(symbol.width - symbol.height) < 1)
+    }
+
     /// A toggle button does not move its neighbors when it switches.
     @Test func keepsItsWidth() {
         let isOn = Measured(DbfToggleButton("Fett", isOn: .constant(true))).size

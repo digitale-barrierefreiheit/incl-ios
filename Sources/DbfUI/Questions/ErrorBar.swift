@@ -12,16 +12,18 @@ struct ErrorBar: ViewModifier {
 
     /// Draws the bar.
     ///
+    /// It is always there and only becomes transparent, because SwiftUI ignores the alignment of a view that
+    /// stands in a condition.
+    ///
     /// - Parameter content: The field or the group.
     /// - Returns: The field or the group with the bar outside of its bounds.
     func body(content: Content) -> some View {
         content.overlay(alignment: .leading) {
-            if isVisible {
-                Rectangle()
-                    .fill(.dbf(.error))
-                    .frame(width: DbfTokens.Sizes.borderAccent)
-                    .alignmentGuide(.leading) { [distance] _ in distance }
-            }
+            Rectangle()
+                .fill(.dbf(.error))
+                .frame(width: DbfTokens.Sizes.borderAccent)
+                .opacity(isVisible ? 1 : 0)
+                .alignmentGuide(.leading) { [distance] _ in distance }
         }
     }
 

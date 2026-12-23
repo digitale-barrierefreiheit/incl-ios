@@ -42,7 +42,7 @@ public struct DbfSwitch: View {
         self.hint = hint
     }
 
-    /// The label at the start of the row and the switch of iOS at its end.
+    /// The label with its hint, and the switch of iOS.
     public var body: some View {
         Toggle(isOn: $isOn) {
             VStack(alignment: .leading, spacing: gap) {
@@ -52,7 +52,7 @@ public struct DbfSwitch: View {
                 if let hint { HintText(hint) }
             }
         }
-        .toggleStyle(.switch)
+        .toggleStyle(SwitchRowStyle())
         .tint(trackColor)
         .accessibilityInputLabels([label])
         .frame(minHeight: DbfTokens.Sizes.targetIos)

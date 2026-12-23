@@ -1,0 +1,40 @@
+import SwiftUI
+import Testing
+
+@testable import DbfUI
+
+/// The bar beside a wrong answer never covers its words.
+@MainActor
+struct ErrorBarTests {
+    /// The width of the field, whose height is the same.
+    private static let size: CGFloat = 40
+
+    /// A place in the margin, in which the bar has to stand.
+    private static let placeInTheMargin = CGPoint(x: -DbfTokens.Sizes.space2 - 2, y: size / 2)
+
+    /// A place in the field, at which its words begin.
+    private static let placeInTheField = CGPoint(x: 1, y: size / 2)
+
+    /// Takes a picture of a field that draws nothing itself.
+    ///
+    /// - Parameter hasError: Whether its answer is wrong.
+    /// - Returns: The picture.
+    private func picture(hasError: Bool) -> Picture? {
+        Picture(
+            of: Color.clear.frame(width: Self.size, height: Self.size).modifier(ErrorBar(isVisible: hasError))
+        )
+    }
+
+    /// The bar stands in the margin before the field.
+    @Test func standsInTheMargin() throws {
+        let picture = try #require(picture(hasError: true))
+        #expect(picture.isDrawn(at: Self.placeInTheMargin))
+        #expect(!picture.isDrawn(at: Self.placeInTheField))
+    }
+
+    /// A right answer has no bar.
+    @Test func appearsOnlyWithAnError() throws {
+        let picture = try #require(picture(hasError: false))
+        #expect(!picture.isDrawn(at: Self.placeInTheMargin))
+    }
+}

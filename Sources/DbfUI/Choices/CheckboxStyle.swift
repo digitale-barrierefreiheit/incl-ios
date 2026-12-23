@@ -65,7 +65,7 @@ private struct CheckboxFace: View {
         .frame(minHeight: DbfTokens.Sizes.targetIos)
         .contentShape(Rectangle())
         .onHover { isUnderPointer = $0 }
-        .animation(.colorChange, value: state)
+        .fadingColors(with: state)
     }
 
     /// The state in this moment.

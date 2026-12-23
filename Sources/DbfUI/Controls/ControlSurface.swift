@@ -23,15 +23,6 @@ struct ControlSurface: ViewModifier {
             .background(palette.fill, in: shape)
             .overlay { shape.strokeBorder(palette.frame, lineWidth: palette.frameWidth) }
             .contentShape(Rectangle())
-            .animation(.colorChange, value: palette)
+            .fadingColors(with: palette)
     }
-}
-
-/// The motion of controls.
-extension Animation {
-    /// How a control moves from the colors of one state to those of another.
-    static let colorChange = Animation.timingCurve(
-        DbfTokens.Motion.standard,
-        duration: DbfTokens.Motion.quick
-    )
 }

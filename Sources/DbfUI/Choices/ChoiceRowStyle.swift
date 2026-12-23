@@ -35,7 +35,7 @@ private struct ChoiceRowFace: View {
             .background(isTouched ? Paint(.text, opacity: DbfTokens.Tint.hover) : .clear, in: Rectangle())
             .contentShape(Rectangle())
             .onHover { isUnderPointer = $0 }
-            .animation(.colorChange, value: isTouched)
+            .fadingColors(with: isTouched)
     }
 
     /// Whether a finger or a pointer is on a row that people can choose.

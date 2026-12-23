@@ -21,6 +21,9 @@ enum Control: CaseIterable {
     /// A segmented button.
     case segmentedButton
 
+    /// A setting with its switch.
+    case settingSwitch
+
     /// A single checkbox.
     case checkbox
 
@@ -52,6 +55,7 @@ enum Control: CaseIterable {
                 options: [.init(1, "S"), .init(2, "L")],
                 isLegendHidden: true
             )
+        case .settingSwitch: DbfSwitch("Ton", isOn: .constant(true))
         case .checkbox: DbfCheckbox("Ja", isOn: .constant(true), legend: "Newsletter")
         case .textField: DbfTextField("Name", text: .constant(""))
         case .dropdown: DbfDropdown("Tag", selection: .constant(1), options: [.init(1, "Montag")])

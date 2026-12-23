@@ -71,7 +71,7 @@ struct ChoiceCompositionTests {
         #expect(!composition(arrangement: .row, room: room).fillsLine)
     }
 
-    /// A symbol alone needs no margins and never takes a whole line.
+    /// A symbol alone has the same small margin on each side, and never takes a whole line.
     @Test func keepsSymbolsSmall() {
         let symbol = ChoiceComposition(
             words: ChoiceWords(title: "Untertitel", icon: .captions, isLabelHidden: true),
@@ -79,7 +79,7 @@ struct ChoiceCompositionTests {
             arrangement: .apart,
             room: .minimal
         )
-        #expect(widthBesideWords(in: symbol) == 0)
+        #expect(widthBesideWords(in: symbol) == 2 * DbfTokens.Sizes.space2)
         #expect(!symbol.fillsLine)
     }
 }

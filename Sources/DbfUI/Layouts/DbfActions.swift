@@ -25,9 +25,11 @@ public struct DbfActions<Content: View>: View {
     }
 
     /// The buttons in a row or in a column.
+    ///
+    /// In a row, each of them is as wide as its words need, also if it would fill a line of its own.
     public var body: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: gap) { content }
+            HStack(alignment: .top, spacing: gap) { content }.fixedSize(horizontal: true, vertical: false)
             VStack(alignment: .leading, spacing: gap) { content }
         }
     }
