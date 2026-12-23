@@ -78,7 +78,7 @@ Sources/
     Generated/          Tokens, color roles and names of symbols, written by the import
     Resources/          Inter, symbols and their licenses
   DbfUI/                Components and layouts, one folder for each domain
-    Actions/            Buttons
+    Actions/            Buttons, and what the library remembers of the last action
     Cards/              Cards and their lists
     Choices/            Checkboxes, radio buttons, toggle buttons, segmented buttons and switches
     Controls/           What all controls share, such as colors, margins and hints
@@ -113,6 +113,7 @@ Tools/                  Package of its own: the import of the design system, the
 - What people have set on their device comes from the environment: text size, bold text, more contrast, reduced motion, light or dark mode, direction. Ask for the room that a component has, never for the kind of device or its orientation.
 - `.disabled(true)`, `.focused(_:equals:)`, `.id(_:)` and the modifiers for keyboards have to work on every component as they do on a control of the system.
 - Types rule out a wrong use wherever they can. Where they cannot and people would be left without help, `Misuse` names it and `warnsDevelopers(about:)` tells the developer. An app for people stays silent.
+- A button is an `ActionButton`, and any other control at which people start something stands in an `ActionStart`. The notice that answers then finds it and brings it into view.
 - Components MUST NOT send requests, load anything or store anything.
 - A new component gets a page in the showcase: a case of `Page`, a view in `App/Pages` and an `Example` for each picture of the manual. The `Exhibition` shows every example alone; there the audit and the pictures find it by themselves. What reaches from one edge of the screen to the other, such as a band, stands alone on a `Stage`. A page that scrolls by itself, such as a list, sets `EndOfExample` at its end, in a list as a section of its own, so that tests know how far to scroll and where to cut the picture.
 
@@ -123,6 +124,11 @@ What SwiftUI does not tell you:
 - `Group(subviews:)` resolves its parts in the environment that it stands in itself. What the parts need goes outside of it.
 - A `scrollTargetLayout()` inside another one is ignored. In a form, every field has one of its own.
 - A `ScrollViewReader` also scrolls the page that it stands in, not only what is in it. That is how an accordion holds the title that people have tapped, without asking anything of the app.
+- In a row of a list, a `ScrollViewReader` scrolls nothing, and of several `scrollTo` in one turn only the last counts. `Place` therefore asks the scroll views of UIKit around a view.
+- Beside the sidebar of an iPad, or the camera of a phone that lies on its side, SwiftUI tells the scroll view of UIKit how wide the content is, but not that it begins further inside. `scrollRectToVisible(_:animated:)` then ignores what stands beyond this width, such as a button at the right edge or the end of a line. `scrollVertically(to:isAnimated:)` therefore tells UIKit only how high something stands.
+- On iOS 27, the `.task` of a view may start before UIKit has the view on the page. `Place.isOnPage()` waits for it. `layoutIfNeeded()` on the window is no help: it changes nothing there, and in one test the app stopped answering after it.
+- On iOS 18, a lazy stack takes the first movement of its page back while it creates more of its parts, but only in a running app, not in a unit test. `NoticeArrival` therefore moves the page several times.
+- A row of a list that nobody sees does not exist: its `.task` does not start, and VoiceOver hears nothing of it. A notice about a setting therefore stands in the row of its control.
 - `@State` is a macro since Xcode 27: give it its value where you declare it, never through `_name = State(…)`.
 - `.help(_:)` sets the hint of VoiceOver on iOS. A hint of the component follows after it.
 - An `alignmentGuide` is ignored if its view stands in a condition inside an `overlay`. Let the view stay there and become transparent.
@@ -162,10 +168,13 @@ Everything MUST be tested, and the tests come first:
 3. Refactor while all tests stay green.
 
 - `Tests/` mirrors the folders of `Sources/`. Test rules as values, in all branches. What only a rendered view shows, such as the size of a target or whether its words are whole, stands in `Tests/DbfUITests/Rendering`.
+- A test keeps a window or a view in a variable, as with `OpenPage`, and never in a property of its suite. If the test waits for nothing, Swift Testing releases the properties on another thread, and UIKit crashes, often in the middle of the next test.
 - `Showcase/UITests` holds what only a running app shows: a tap on a question leads into its field, an error to the place where it is corrected. `AccessibilityAuditTests` runs Apple's audit on every part of every example in light and in dark mode, without its two checks of the text size, which raise false alarms. It overlooks the bars of the system, whose words `contrast()` measures in a picture.
 - A test cannot turn on the dark mode of the device: `xcodebuild` ignores `XCUIDevice.appearance` without a word. The `Exhibition` takes its mode from `Start`.
 - On a fresh simulator, the system covers the keyboard and its bar with an introduction, and what a test types gets lost. `write(_:)` closes it first, as does `closeIntroductionOfKeyboard()`.
 - A busy machine takes seconds for a single look at the app. UI tests wait with `timeout: .patience`, and `Scripts/test.sh` gives a failed test a second try.
+- `isHittable` is true as soon as people see a part of an element, on iOS 18 also behind the keyboard. On iOS 27, a test may stop when it asks an element far away from the screen. `comesIntoView()` waits until people see all of it, `staysOutOfView()` watches only its frame.
+- The showcase only seems to send something. `Connection.slow(seconds:)` lets a test do something while people wait for the answer.
 - A UI test has to end within 15 minutes, otherwise the system stops it. Starting the app takes the longest: whoever visits all examples starts the `Exhibition` once.
 - Contrasts are tested in light and dark mode, each with and without more contrast: texts and lines on every surface in `ColorTests`, controls in each of their states and on each surface on which they may stand in `PaletteTests`. A new pair of colors gets its place there. `Appearance+LeastContrast` holds what the design system demands.
 - Test code follows the same rules as all other code.

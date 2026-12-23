@@ -13,6 +13,19 @@ import SwiftUI
 /// }
 /// ```
 ///
+/// If the app cannot save the setting, it turns the switch back and says so in the same row:
+///
+/// ```swift
+/// VStack(alignment: .leading, spacing: DbfTokens.Sizes.space2) {
+///     DbfSwitch("Untertitel", isOn: $model.showsCaptions)
+///     if model.hasFailed {
+///         DbfNotice(.error, title: "Untertitel sind weiterhin aus.", announcement: .assertive) {
+///             Text("Wir konnten die Änderung nicht speichern. Versuch es noch einmal.")
+///         }
+///     }
+/// }
+/// ```
+///
 /// Outside of lists, a ``DbfToggleButton`` turns something on, and a ``DbfCheckbox`` asks people to agree.
 public struct DbfSwitch: View {
     /// What the switch turns on.
@@ -47,12 +60,14 @@ public struct DbfSwitch: View {
 
     /// The label with its hint, and the switch of iOS.
     public var body: some View {
-        Toggle(isOn: $isOn) {
-            VStack(alignment: .leading, spacing: gap) {
-                Text(label)
-                    .dbfTextStyle(.body)
-                    .foregroundStyle(.dbf(isEnabled ? .text : .textDisabled))
-                if let hint { HintText(hint) }
+        ActionStart { begin in
+            Toggle(isOn: $isOn.onChange(begin)) {
+                VStack(alignment: .leading, spacing: gap) {
+                    Text(label)
+                        .dbfTextStyle(.body)
+                        .foregroundStyle(.dbf(isEnabled ? .text : .textDisabled))
+                    if let hint { HintText(hint) }
+                }
             }
         }
         .toggleStyle(SwitchRowStyle())

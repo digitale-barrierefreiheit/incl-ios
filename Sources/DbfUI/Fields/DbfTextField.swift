@@ -47,11 +47,11 @@ public struct DbfTextField: View {
 
     /// The question, and the field below it.
     public var body: some View {
-        LabeledField(question: question, focus: $isFocused) {
+        LabeledField(question: question, focus: $isFocused) { begin in
             if isReadOnly {
                 ReadOnlyText(text: text, question: question)
             } else {
-                TextInput(text: $text, question: question, isFocused: $isFocused)
+                TextInput(text: $text, question: question, isFocused: $isFocused).onSubmit(begin)
             }
         }
         .warnsDevelopers(

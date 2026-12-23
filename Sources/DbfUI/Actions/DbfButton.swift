@@ -53,7 +53,7 @@ public struct DbfButton: View {
 
     /// The button, and below it the reason why people cannot use it.
     public var body: some View {
-        Button(action: act) {
+        ActionButton(action: act) {
             if isLoading {
                 Label {
                     Text(title)

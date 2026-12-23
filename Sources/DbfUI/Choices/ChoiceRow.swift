@@ -22,9 +22,7 @@ struct ChoiceRow<Value: Hashable>: View {
 
     /// The words at the start of the row and the check mark at its end.
     var body: some View {
-        Button {
-            choose()
-        } label: {
+        ActionButton(action: choose) {
             HStack(spacing: gap) {
                 words.frame(maxWidth: .infinity, alignment: .leading)
                 checkMark

@@ -32,9 +32,7 @@ public struct DbfIconButton: View {
 
     /// The symbol on a surface that is large enough for every finger.
     public var body: some View {
-        Button {
-            action()
-        } label: {
+        ActionButton(action: action) {
             Label {
                 Text(label)
             } icon: {

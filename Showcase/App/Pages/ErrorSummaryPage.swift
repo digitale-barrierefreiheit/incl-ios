@@ -9,6 +9,9 @@ struct ErrorSummaryPage: View {
     /// The errors of the last check.
     @State private var errors = DbfFormErrors<Registration.Field>()
 
+    /// Whether all answers were right when this person sent them.
+    @State private var isSent = false
+
     /// Where the page is scrolled to.
     @State private var position = ScrollPosition(idType: Registration.Field.self)
 
@@ -34,7 +37,7 @@ struct ErrorSummaryPage: View {
         .onAppear { if isExampleAlone { errors = registration.errors } }
     }
 
-    /// The summary, the questions and the button that sends the answers.
+    /// The summary, the questions, the button that sends the answers and what people read then.
     private var form: some View {
         DbfForm {
             DbfErrorSummary(
@@ -50,7 +53,18 @@ struct ErrorSummaryPage: View {
                 focus: $focusedField,
                 voiceOverFocus: $voiceOverField
             )
-            DbfButton("Anmeldung absenden") { errors = registration.errors }
+            DbfButton("Anmeldung absenden") { send() }
+            if isSent {
+                DbfNotice(.success, title: "Deine Anmeldung wäre jetzt gesendet.", announcement: .polite) {
+                    Text("In diesem Beispiel wird nichts gesendet.")
+                }
+            }
         }
+    }
+
+    /// Checks the answers and says what has become of them.
+    private func send() {
+        errors = registration.errors
+        isSent = errors.isEmpty
     }
 }

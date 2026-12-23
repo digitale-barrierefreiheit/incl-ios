@@ -12,17 +12,31 @@ struct SwitchPage: View {
     /// Whether a voice describes what happens in videos.
     @State private var playsAudioDescription = false
 
-    /// The list of settings, which scrolls by itself.
+    /// Whether the app plays sounds.
+    @State private var playsSounds = false
+
+    /// Whether the device vibrates.
+    @State private var vibrates = true
+
+    /// Whether each list has the whole screen for itself.
+    @Environment(\.isExampleAlone) private var isExampleAlone
+
+    /// All settings in one list, which scrolls by itself, or in a list for each picture.
     var body: some View {
-        List {
-            availableSettings
-            unavailableSettings
-            Section {
-            } footer: {
-                EndOfExample()
+        if isExampleAlone {
+            list {
+                availableSettings
+                unavailableSettings
+            }
+            .exhibited(as: "switch-settings")
+            list { unsavedSettings }.exhibited(as: "switch-not-saved")
+        } else {
+            list {
+                availableSettings
+                unavailableSettings
+                unsavedSettings
             }
         }
-        .exhibited(as: "switch-settings")
     }
 
     /// Settings that people can change.
@@ -51,6 +65,32 @@ struct SwitchPage: View {
             .disabled(true)
         } header: {
             heading("Nicht verfügbar")
+        }
+    }
+
+    /// Two settings, of which the first cannot be saved.
+    private var unsavedSettings: some View {
+        Section {
+            UnsavedSetting(value: $playsSounds, title: "Töne sind weiterhin aus.") {
+                DbfSwitch("Töne", isOn: $playsSounds)
+            }
+            DbfSwitch("Vibration", isOn: $vibrates)
+        } header: {
+            heading("Nicht gespeichert")
+        }
+    }
+
+    /// Puts settings into a list.
+    ///
+    /// - Parameter settings: The settings in their groups.
+    /// - Returns: The list, and at its end the line that tells the tests where it ends.
+    private func list(@ViewBuilder of settings: () -> some View) -> some View {
+        List {
+            settings()
+            Section {
+            } footer: {
+                EndOfExample()
+            }
         }
     }
 

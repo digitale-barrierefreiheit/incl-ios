@@ -5,6 +5,9 @@ extension XCUIApplication {
     /// The longest way that a finger moves the page at once, as a share of the height of the screen.
     private static let longestWay: CGFloat = 2 / 3
 
+    /// How often a finger moves the page before a test gives up.
+    private static let mostTurns = 20
+
     /// Moves the page up, and stops there.
     ///
     /// - Parameter way: How far the page moves, as a share of the height of the screen.
@@ -18,6 +21,17 @@ extension XCUIApplication {
             withVelocity: .slow,
             thenHoldForDuration: 0.2
         )
+    }
+
+    /// Moves the page up until people see the whole of an element.
+    ///
+    /// - Parameter element: The part of the page, which a list may create only then.
+    func scrollOn(until element: XCUIElement) {
+        var turns = 0
+        while !element.isInView, turns < Self.mostTurns {
+            scrollOn()
+            turns += 1
+        }
     }
 
     /// Moves the page up until a part of it stands in the upper half of the screen.

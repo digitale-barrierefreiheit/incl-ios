@@ -7,7 +7,7 @@ struct CheckboxStyle: ToggleStyle {
     /// - Parameter configuration: The words of the toggle, and whether it is on.
     /// - Returns: The checkbox.
     func makeBody(configuration: Configuration) -> some View {
-        Button {
+        ActionButton {
             configuration.isOn.toggle()
         } label: {
             configuration.label

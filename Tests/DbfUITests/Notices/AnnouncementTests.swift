@@ -3,24 +3,21 @@ import Testing
 
 @testable import DbfUI
 
-/// VoiceOver says what has happened after an action.
+/// VoiceOver says what has happened when a notice appears.
 struct AnnouncementTests {
-    /// The word for the type comes first.
+    /// The word for the type comes first, as in the heading of the notice.
     @Test func startsWithTheType() {
-        let success = DbfNoticeType.success.announcement(of: "Der Antrag wurde gesendet.", isUrgent: false)
-        #expect(success == Announcement("Erledigt: Der Antrag wurde gesendet.", priority: .low))
+        let title = "Dein Antrag ist angekommen."
+        let words = Announcement("Erledigt: Dein Antrag ist angekommen.", priority: .low)
+        #expect(DbfNoticeAnnouncement.polite.announcement(of: title, as: "Erledigt") == words)
     }
 
     /// Only what is urgent interrupts VoiceOver.
-    ///
-    /// Everything else waits, also an error.
-    ///
-    /// - Parameter type: What the notice is about.
-    @Test(arguments: DbfNoticeType.allCases)
-    func interruptsOnlyForUrgentWords(type: DbfNoticeType) {
-        let words = "\(type.word): Die Verbindung ist abgebrochen."
-        let urgent = type.announcement(of: "Die Verbindung ist abgebrochen.", isUrgent: true)
-        let patient = type.announcement(of: "Die Verbindung ist abgebrochen.", isUrgent: false)
+    @Test func interruptsOnlyForUrgentWords() {
+        let title = "Der Antrag wurde nicht gesendet."
+        let words = "Fehler: Der Antrag wurde nicht gesendet."
+        let urgent = DbfNoticeAnnouncement.assertive.announcement(of: title, as: "Fehler")
+        let patient = DbfNoticeAnnouncement.polite.announcement(of: title, as: "Fehler")
         #expect(urgent == Announcement(words, priority: .high))
         #expect(patient == Announcement(words, priority: .low))
     }

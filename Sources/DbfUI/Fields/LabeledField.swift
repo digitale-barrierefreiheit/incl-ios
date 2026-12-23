@@ -11,8 +11,8 @@ struct LabeledField<Field: View>: View {
     /// Whether people write in the field now, if they can write there at all.
     var focus: FocusState<Bool>.Binding?
 
-    /// The field.
-    @ViewBuilder let field: () -> Field
+    /// Builds the field, which calls the function as soon as people start an action with it.
+    @ViewBuilder let field: (_ begin: @escaping @MainActor () -> Void) -> Field
 
     /// The room between the question and the field.
     @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space2
@@ -21,11 +21,13 @@ struct LabeledField<Field: View>: View {
     ///
     /// A tap on the question also starts to write.
     var body: some View {
-        VStack(alignment: .leading, spacing: gap) {
-            QuestionText(question: question)
-                .onTapGesture { focus?.wrappedValue = true }
-                .accessibilityHidden(true)
-            field()
+        ActionStart { begin in
+            VStack(alignment: .leading, spacing: gap) {
+                QuestionText(question: question)
+                    .onTapGesture { focus?.wrappedValue = true }
+                    .accessibilityHidden(true)
+                field(begin)
+            }
         }
         .takingNeededHeight()
         .dbfReadingWidth()

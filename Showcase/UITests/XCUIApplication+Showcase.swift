@@ -6,9 +6,13 @@ extension XCUIApplication {
     static let examplePrefix = "example-"
 
     /// The settings of a device on which people have chosen the largest text.
-    static let largestText = [
-        "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
-    ]
+    static let largestText = [textSizeKey, "UICTContentSizeCategoryAccessibilityXXXL"]
+
+    /// The settings of a device on which people have chosen the largest of the usual text sizes.
+    static let largeText = [textSizeKey, "UICTContentSizeCategoryXXXL"]
+
+    /// The setting of the device that holds the text size.
+    private static let textSizeKey = "-UIPreferredContentSizeCategoryName"
 
     /// Starts the showcase, which speaks German.
     ///

@@ -30,9 +30,7 @@ struct Segment<Value: Hashable>: View {
     ///
     /// Nothing happens on the chosen one, because nobody can choose it again.
     var body: some View {
-        Button {
-            choose()
-        } label: {
+        ActionButton(action: choose) {
             ChoiceLabel(words: words)
         }
         .buttonStyle(style)

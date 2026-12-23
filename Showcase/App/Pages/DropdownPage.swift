@@ -31,6 +31,7 @@ struct DropdownPage: View {
                 )
                 .disabled(true)
             }
+            Example("Eine Einstellung", name: "dropdown-setting") { ReminderSetting() }
         }
     }
 }

@@ -68,6 +68,7 @@ which component, and how to write its words.
 
 - ``DbfNotice``
 - ``DbfNoticeType``
+- ``DbfNoticeAnnouncement``
 - ``DbfErrorSummary``
 - ``DbfFormErrors``
 
