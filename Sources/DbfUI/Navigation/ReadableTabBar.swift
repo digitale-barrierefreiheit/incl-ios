@@ -1,9 +1,10 @@
 import SwiftUI
 import UIKit
 
-/// Lets the tab bar around it show the names of the other areas in a color that everybody can read.
+/// Lets the tab bar around it show the areas that are not the current one in a color that everybody can read.
 ///
-/// SwiftUI offers no way to choose this color. The view itself shows nothing.
+/// Before iOS 26, the system shows them in a pale gray, and SwiftUI offers no way to change it. The view
+/// itself shows nothing.
 struct ReadableTabBar: UIViewControllerRepresentable {
     /// Creates what finds the bar.
     ///

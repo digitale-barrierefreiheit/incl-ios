@@ -130,7 +130,7 @@ What SwiftUI does not tell you:
 - `.geometryGroup()` rounds the size of what is in it to pixels. Dots then take the place of the last letters of a word that lacks the smallest fraction of a point. `WholePoints`, which is part of `.fadingColors(with:)`, prevents this.
 - A stack with a limited height, as on a page that does not scroll, shares it evenly among its parts and cuts texts off although there is room for all. A component ends with `.takingNeededHeight()`, which prevents this.
 - Whether a shape mirrors by itself depends on the app around the library; tests on iOS 18 do not mirror it. A shape that points somewhere says it with `layoutDirectionBehavior`.
-- Before iOS 26, the tab bar at the lower edge shows the other areas in a gray that is too pale, and SwiftUI cannot change it. `ReadableTabBar` does so with UIKit.
+- Before iOS 26, the tab bar shows the areas that are not the current one in a gray that is too pale, and SwiftUI cannot change it. `ReadableTabBar` does so with UIKit. In a phone that lies on its side, the bar fits every symbol into a square of 20 points.
 - `.background(_:in:)` does not mirror its shape from right to left. A shape that points somewhere is a view of its own: `.background { shape.fill(…) }`.
 - A `ForEach` gives its rows the identity of their elements. If a field has the same one, the page scrolls to whichever comes first.
 
