@@ -30,6 +30,7 @@ public struct DbfHeading: View {
         Text(title)
             .dbfTextStyle(DbfTextStyle(of: level))
             .foregroundStyle(.dbf(.heading))
+            .takingNeededHeight()
             .accessibilityAddTraits(.isHeader)
             .accessibilityHeading(level)
     }

@@ -20,6 +20,23 @@ struct ContainerTests {
         #expect(memory.value == .accordion)
     }
 
+    /// What a section opens does not belong to the accordion itself.
+    ///
+    /// Otherwise a disclosure in it would close the section around it as soon as somebody opens it.
+    @Test func setsContentsApartFromSections() {
+        let place = Witness<DisclosurePlace>.Memory()
+        let openSection = Witness<Binding<OpenSection>?>.Memory()
+        let accordion = DbfAccordion {
+            DbfDisclosure("Untertitel", isExpanded: .constant(true)) {
+                Witness(of: \.disclosurePlace, memory: place)
+                Witness(of: \.openSection, memory: openSection)
+            }
+        }
+        _ = Measured(accordion)
+        #expect(place.value == .text)
+        #expect(openSection.value.map { $0 == nil } == true)
+    }
+
     /// Texts in a card or a notice know the surface below them, whatever is around.
     ///
     /// - Parameter surroundings: The surface on which the card and the notice stand.

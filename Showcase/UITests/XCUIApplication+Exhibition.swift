@@ -68,16 +68,4 @@ extension XCUIApplication {
         let picture = try XCTUnwrap(screen.cropping(to: part.integral))
         return try XCTUnwrap(UIImage(cgImage: picture).pngData())
     }
-
-    /// Moves the page up by two thirds of the screen, and stops there.
-    private func scrollOn() {
-        let lowerPoint = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85))
-        let upperPoint = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.18))
-        lowerPoint.press(
-            forDuration: 0.1,
-            thenDragTo: upperPoint,
-            withVelocity: .slow,
-            thenHoldForDuration: 0.2
-        )
-    }
 }

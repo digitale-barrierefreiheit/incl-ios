@@ -10,6 +10,11 @@ nonisolated struct RoundedEnds: InsettableShape {
     /// How far the shape stays away from its bounds.
     private let inset: CGFloat
 
+    /// The ends change sides with the reading direction.
+    ///
+    /// The app around the library decides this for shapes that do not say it by themselves.
+    var layoutDirectionBehavior: LayoutDirectionBehavior { .mirrors }
+
     /// Creates a shape that fills its bounds.
     ///
     /// - Parameter ends: The sides whose two corners are rounded.

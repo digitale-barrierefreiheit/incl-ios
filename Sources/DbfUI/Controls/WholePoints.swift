@@ -32,14 +32,16 @@ struct WholePoints: Layout {
         Self.size(around: subviews.first?.sizeThatFits(Self.room(within: proposal)) ?? .zero)
     }
 
-    /// Places the view.
+    /// Places the view, in the same room for which it was measured.
+    ///
+    /// In any other room, its words could need one more line, for which there would be no height.
     ///
     /// - Parameters:
     ///   - bounds: The place of the view.
-    ///   - proposal: The room that the view was offered.
+    ///   - proposal: The room that is there.
     ///   - subviews: The view.
     ///   - cache: Nothing.
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+        subviews.first?.place(at: bounds.origin, proposal: Self.room(within: proposal))
     }
 }

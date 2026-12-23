@@ -21,6 +21,7 @@ struct NoticeSurface: ViewModifier {
         content
             .dbfTextStyle(.body)
             .takingColors(of: .calm)
+            .takingNeededHeight()
             .dbfReadingWidth()
             .frame(maxWidth: .infinity, alignment: .leading)
             .modifier(ScaledMargins(room.margins))

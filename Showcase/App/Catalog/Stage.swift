@@ -1,0 +1,23 @@
+import DbfUI
+import SwiftUI
+
+/// The screen for an example that stands alone.
+struct Stage<Content: View>: View {
+    /// The name of the picture in the manual.
+    let name: String
+
+    /// The example, which may reach from one edge of the screen to the other.
+    @ViewBuilder let content: Content
+
+    /// The example, and below it the line that tells the tests where it ends.
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 0) {
+                content.exhibited(as: name)
+                EndOfExample()
+            }
+        }
+        .dbfTextStyle(.body)
+        .dbfSurface(.page)
+    }
+}

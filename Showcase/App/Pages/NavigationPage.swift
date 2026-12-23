@@ -4,7 +4,7 @@ import SwiftUI
 /// The areas of an app.
 struct NavigationPage: View {
     /// The area that people see.
-    @State private var area = Area.home
+    @State private var area = Area.events
 
     /// A small app with three areas.
     var body: some View {
@@ -14,6 +14,7 @@ struct NavigationPage: View {
                     DbfSection {
                         DbfHeading(area.title, level: .h1)
                         Text(area.summary)
+                        if area == .events { EventCards() }
                     }
                 }
                 .dbfSurface(.page)

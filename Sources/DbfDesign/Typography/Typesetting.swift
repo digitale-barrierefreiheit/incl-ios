@@ -26,6 +26,19 @@ struct Typesetting {
     /// Whether the text stands in capital letters.
     var isUppercase = false
 
+    /// Chooses the font size in a wide window for people who have chosen another text size.
+    ///
+    /// Headings are larger there than in a narrow window. With larger text, they only grow as soon as the
+    /// ones in narrow windows have caught up, so that long words still fit into a line.
+    ///
+    /// - Parameters:
+    ///   - narrowSize: The font size in narrow windows, grown with the text size.
+    ///   - wideSize: The font size in wide windows, grown in the same way.
+    /// - Returns: The font size in points.
+    func sizeInWideWindow(narrowSize: CGFloat, wideSize: CGFloat) -> CGFloat {
+        max(narrowSize, min(wideSize, self.wideSize))
+    }
+
     /// The room that a text needs between its lines beyond the one that the font brings.
     ///
     /// - Parameter size: The font size in points.

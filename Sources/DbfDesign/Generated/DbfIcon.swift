@@ -48,6 +48,15 @@ public enum DbfIcon: String, CaseIterable, Sendable {
     /// „Datum“
     case date
 
+    /// „Nachrichten“
+    case news
+
+    /// „Verein“
+    case association
+
+    /// „Einstellungen“
+    case settings
+
     /// „Barrierefreiheit“
     case accessibility
 

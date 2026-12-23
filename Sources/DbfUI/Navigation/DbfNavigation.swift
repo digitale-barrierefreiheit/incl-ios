@@ -53,12 +53,12 @@ public struct DbfNavigation<Value: Hashable, Content: View>: View {
         TabView(selection: $selection[orFirstOf: areas]) {
             ForEach(destinations, id: \.value) { destination in
                 Tab(value: destination.value) {
-                    content(destination.value)
+                    content(destination.value).background { if look == .faint { ReadableTabBar() } }
                 } label: {
                     Label {
                         Text(destination.label)
                     } icon: {
-                        Image(dbf: destination.icon)
+                        Image(dbf: destination.icon, isOnSurface: needsSurface(destination.value))
                     }
                 }
             }
@@ -66,6 +66,28 @@ public struct DbfNavigation<Value: Hashable, Content: View>: View {
         .tabViewStyle(.sidebarAdaptable)
         .tint(DbfColorRole.link.resolve(in: environment))
         .warnsDevelopers(about: Misuse.found([.unknownArea: !areas.contains(selection)]))
+    }
+
+    /// Whether the symbol of an area stands on a surface, because it is the current one in a faint bar.
+    ///
+    /// - Parameter area: What the app calls the area.
+    /// - Returns: Whether the symbol needs a surface.
+    private func needsSurface(_ area: Value) -> Bool {
+        look == .faint && area == selection[orFirstOf: areas]
+    }
+
+    /// How well the system shows the areas in this window.
+    private var look: TabBarLook {
+        TabBarLook(
+            windowWidth: environment.horizontalSizeClass,
+            windowHeight: environment.verticalSizeClass,
+            hasGlass: hasGlass
+        )
+    }
+
+    /// Whether the system draws its bars with Liquid Glass.
+    private var hasGlass: Bool {
+        if #available(iOS 26, *) { true } else { false }
     }
 
     /// What the app calls the areas, in their order.

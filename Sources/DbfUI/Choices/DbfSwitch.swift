@@ -59,6 +59,7 @@ public struct DbfSwitch: View {
         .tint(trackColor)
         .accessibilityInputLabels([label])
         .frame(minHeight: DbfTokens.Sizes.targetIos)
+        .takingNeededHeight()
         .warnsDevelopers(about: Misuse.found([.unexplained: !isEnabled && hint == nil]))
     }
 

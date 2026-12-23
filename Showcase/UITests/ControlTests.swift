@@ -65,8 +65,8 @@ final class ControlTests: XCTestCase {
     /// The words of the navigation lead to another area.
     func testOpensAnArea() {
         let app = XCUIApplication.launched(at: .exhibition(from: .navigation))
-        app.element(.button, named: "Termine").tap()
-        XCTAssert(app.element(.staticText, named: "Unsere Termine").waitForExistence(timeout: 5))
+        app.element(.button, named: "Kontakt").tap()
+        XCTAssert(app.element(.staticText, named: "Schreib uns").waitForExistence(timeout: 5))
     }
 
     /// People can write after a tap on the question, or between the text and its frame.
@@ -86,6 +86,7 @@ final class ControlTests: XCTestCase {
     func testClosesTheKeyboard() {
         let app = XCUIApplication.launched(at: .catalog(.textArea))
         app.element(named: "Deine Nachricht").tap()
+        app.closeIntroductionOfKeyboard()
         let button = app.buttons["Tastatur schließen"]
         XCTAssert(button.waitForExistence(timeout: 5))
         button.tap()

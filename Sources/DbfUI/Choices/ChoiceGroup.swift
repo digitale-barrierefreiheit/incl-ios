@@ -24,6 +24,7 @@ struct ChoiceGroup<Choices: View>: View {
             QuestionText(question: question)
             choices
         }
+        .takingNeededHeight()
         .dbfReadingWidth()
         .modifier(ErrorBar(isVisible: question.error != nil))
         .accessibilityElement(children: .contain)

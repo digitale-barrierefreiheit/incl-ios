@@ -28,6 +28,7 @@ struct DisclosureStyle: DisclosureGroupStyle {
                 }
                 .disclosureGroupStyle(.automatic)
             }
+            .modifier(SectionOpening(isOpen: configuration.$isExpanded))
             if configuration.isExpanded { configuration.content }
         }
     }

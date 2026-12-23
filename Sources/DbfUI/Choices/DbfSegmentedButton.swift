@@ -110,6 +110,7 @@ public struct DbfSegmentedButton<Value: Hashable>: View {
             }
             ChoiceHints([question.hint] + choices.map(\.hint))
         }
+        .takingNeededHeight()
         .accessibilityElement(children: .contain)
         .accessibilityLabel(question.name)
         .warnsDevelopers(about: misuses)

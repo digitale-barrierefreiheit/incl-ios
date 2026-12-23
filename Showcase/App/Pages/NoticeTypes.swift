@@ -26,7 +26,7 @@ struct NoticeTypes: View {
             Text("Der Vorstand entscheidet darüber.")
         }
         DbfNotice(.important, title: "Die Mitgliederversammlung ist verlegt.") {
-            Text("Sie findet am 18. März um 18 Uhr statt.")
+            Text("Sie findet am 18.\u{00A0}März um 18\u{00A0}Uhr statt.")
         }
     }
 }

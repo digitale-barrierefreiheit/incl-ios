@@ -50,6 +50,7 @@ public struct DbfFormSection<Content: View>: View {
         Text(title)
             .dbfTextStyle(.heading3)
             .foregroundStyle(.dbf(.heading))
+            .takingNeededHeight()
             .accessibilityAddTraits(.isHeader)
     }
 }

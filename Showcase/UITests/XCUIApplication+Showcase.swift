@@ -5,6 +5,11 @@ extension XCUIApplication {
     /// What the names of all examples begin with.
     static let examplePrefix = "example-"
 
+    /// The settings of a device on which people have chosen the largest text.
+    static let largestText = [
+        "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
+    ]
+
     /// Starts the showcase, which speaks German.
     ///
     /// - Parameters:
@@ -17,6 +22,13 @@ extension XCUIApplication {
         app.launchEnvironment = start.environment
         app.launch()
         return app
+    }
+
+    /// Closes the introduction with which the system covers its keyboard when somebody writes for the first
+    /// time on a device.
+    func closeIntroductionOfKeyboard() {
+        let introduction = descendants(matching: .any)["UIContinuousPathIntroductionView"].firstMatch
+        if introduction.waitForExistence(timeout: 2) { introduction.buttons.firstMatch.tap() }
     }
 
     /// Finds an example.

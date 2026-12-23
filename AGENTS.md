@@ -105,7 +105,7 @@ Tools/                  Package of its own: the import of the design system, the
 ## Building a component
 
 - A public type is called `Dbf<Name>`, has a file of its own in the folder of its domain and stands in `Sources/DbfUI/DbfUI.docc/DbfUI.md`. Everything else is internal and has no prefix.
-- Interfaces follow the API Design Guidelines of Swift: the title comes first and without a label, as `LocalizedStringKey`; Boolean parameters begin with `is`; content comes last, as a `@ViewBuilder`. Error messages are a `String`, because apps find them at runtime.
+- Interfaces follow the API Design Guidelines of Swift: the title comes first and without a label, as `LocalizedStringKey`; Boolean parameters read like a statement, such as `isLoading` or `allowsMultiple`; content comes last, as a `@ViewBuilder`. Error messages are a `String`, because apps find them at runtime.
 - Build on the control of the system and style it (`ButtonStyle`, `ToggleStyle`), instead of drawing a control with gestures.
 - **Rules are plain values, views only show them.** Which color belongs to which state, how a row wraps, what VoiceOver says: each is a small `struct` or `enum` that a unit test can check without a view.
 - Colors are roles: `.foregroundStyle(.dbf(.text))`. A surface sets the roles for everything on it (`.dbfSurface(_:)`). Texts take their style from `.dbfTextStyle(_:)`.
@@ -114,7 +114,7 @@ Tools/                  Package of its own: the import of the design system, the
 - `.disabled(true)`, `.focused(_:equals:)`, `.id(_:)` and the modifiers for keyboards have to work on every component as they do on a control of the system.
 - Types rule out a wrong use wherever they can. Where they cannot and people would be left without help, `Misuse` names it and `warnsDevelopers(about:)` tells the developer. An app for people stays silent.
 - Components MUST NOT send requests, load anything or store anything.
-- A new component gets a page in the showcase: a case of `Page`, a view in `App/Pages` and an `Example` for each picture of the manual. The `Exhibition` shows every example alone; there the audit and the pictures find it by themselves. A page that scrolls by itself, such as a list, sets `EndOfExample` at its end, so that tests know how far to scroll and where to cut the picture.
+- A new component gets a page in the showcase: a case of `Page`, a view in `App/Pages` and an `Example` for each picture of the manual. The `Exhibition` shows every example alone; there the audit and the pictures find it by themselves. What reaches from one edge of the screen to the other, such as a band, stands alone on a `Stage`. A page that scrolls by itself, such as a list, sets `EndOfExample` at its end, so that tests know how far to scroll and where to cut the picture.
 
 Good examples: `DbfToggleButton` (a control with a style), `DbfTextField` (a field), `DbfRadioGroup` (a group), `DbfSplit` (a layout).
 
@@ -122,11 +122,15 @@ What SwiftUI does not tell you:
 
 - `Group(subviews:)` resolves its parts in the environment that it stands in itself. What the parts need goes outside of it.
 - A `scrollTargetLayout()` inside another one is ignored. In a form, every field has one of its own.
+- A `ScrollViewReader` also scrolls the page that it stands in, not only what is in it. That is how an accordion holds the title that people have tapped, without asking anything of the app.
 - `@State` is a macro since Xcode 27: give it its value where you declare it, never through `_name = State(…)`.
 - `.help(_:)` sets the hint of VoiceOver on iOS. A hint of the component follows after it.
 - An `alignmentGuide` is ignored if its view stands in a condition inside an `overlay`. Let the view stay there and become transparent.
 - `.animation(_:value:)` also moves a control that gets another place at the same time. `.fadingColors(with:)` lets only its colors move.
 - `.geometryGroup()` rounds the size of what is in it to pixels. Dots then take the place of the last letters of a word that lacks the smallest fraction of a point. `WholePoints`, which is part of `.fadingColors(with:)`, prevents this.
+- A stack with a limited height, as on a page that does not scroll, shares it evenly among its parts and cuts texts off although there is room for all. A component ends with `.takingNeededHeight()`, which prevents this.
+- Whether a shape mirrors by itself depends on the app around the library; tests on iOS 18 do not mirror it. A shape that points somewhere says it with `layoutDirectionBehavior`.
+- Before iOS 26, the tab bar at the lower edge shows the other areas in a gray that is too pale, and SwiftUI cannot change it. `ReadableTabBar` does so with UIKit.
 - `.background(_:in:)` does not mirror its shape from right to left. A shape that points somewhere is a view of its own: `.background { shape.fill(…) }`.
 - A `ForEach` gives its rows the identity of their elements. If a field has the same one, the page scrolls to whichever comes first.
 
@@ -152,6 +156,7 @@ Everything MUST be tested, and the tests come first:
 - `Tests/` mirrors the folders of `Sources/`. Test rules as values, in all branches. What only a rendered view shows, such as the size of a target or whether its words are whole, stands in `Tests/DbfUITests/Rendering`.
 - `Showcase/UITests` holds what only a running app shows: a tap on a question leads into its field, an error to the place where it is corrected. `AccessibilityAuditTests` runs Apple's audit on every part of every example in light and in dark mode, without its two checks of the text size, which raise false alarms.
 - A test cannot turn on the dark mode of the device: `xcodebuild` ignores `XCUIDevice.appearance` without a word. The `Exhibition` takes its mode from `Start`.
+- On a fresh simulator, the system covers the keyboard and its bar with an introduction. A test that needs them closes it first (`closeIntroductionOfKeyboard()`).
 - A UI test has to end within 15 minutes, otherwise the system stops it. Starting the app takes the longest: whoever visits all examples starts the `Exhibition` once.
 - Contrasts are tested in light and dark mode: texts and lines on every surface in `ColorTests`, controls in each of their states and on each surface on which they may stand in `PaletteTests`. A new pair of colors gets its place there.
 - Test code follows the same rules as all other code.

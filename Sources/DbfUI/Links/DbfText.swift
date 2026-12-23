@@ -32,6 +32,7 @@ public struct DbfText: View {
             .dbfTextStyle(.body)
             .foregroundStyle(.dbf(.text))
             .tint(linkColor)
+            .takingNeededHeight()
             .dbfReadingWidth()
     }
 

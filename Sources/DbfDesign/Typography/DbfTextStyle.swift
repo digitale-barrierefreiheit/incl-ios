@@ -99,7 +99,7 @@ public enum DbfTextStyle: CaseIterable, Sendable {
                 wideSize: Sizes.textSizeLead,
                 weight: .semibold,
                 lineHeight: LineHeights.lead,
-                reference: .title3
+                reference: .title2
             )
         case .heading3:
             Typesetting(

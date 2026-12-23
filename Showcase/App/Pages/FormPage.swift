@@ -1,7 +1,7 @@
 import DbfUI
 import SwiftUI
 
-/// A longer form with a section and two buttons.
+/// A short form, and a longer one with an error summary and two buttons.
 struct FormPage: View {
     /// What this person has filled in.
     @State private var attendance = Attendance()
@@ -21,13 +21,14 @@ struct FormPage: View {
     /// The examples.
     var body: some View {
         ExamplePage {
-            Example("Abschnitte und Aktionen", name: "form-sections") { form }
+            Example("Ein Abschnitt", name: "form-address") { AddressForm() }
+            Example("Fragen und Aktionen", name: "form-sections") { longForm }
         }
         .scrollPosition($position)
     }
 
     /// The questions, and what people can do with their answers.
-    private var form: some View {
+    private var longForm: some View {
         DbfForm {
             DbfErrorSummary(
                 "Deine Anmeldung wurde nicht gesendet.",

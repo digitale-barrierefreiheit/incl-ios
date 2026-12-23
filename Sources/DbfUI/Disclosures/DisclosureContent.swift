@@ -12,8 +12,13 @@ struct DisclosureContent<Content: View>: View {
     @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space4
 
     /// The paragraphs below each other.
+    ///
+    /// They do not belong to the accordion in which the disclosure may stand. Another disclosure among them
+    /// would otherwise close the one around it.
     var body: some View {
         VStack(alignment: .leading, spacing: gap, content: content)
+            .environment(\.disclosurePlace, .text)
+            .environment(\.openSection, nil)
             .dbfTextStyle(.body)
             .foregroundStyle(.dbf(.text))
             .frame(maxWidth: .infinity, alignment: .leading)

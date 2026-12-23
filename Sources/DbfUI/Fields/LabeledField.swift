@@ -27,6 +27,7 @@ struct LabeledField<Field: View>: View {
                 .accessibilityHidden(true)
             field()
         }
+        .takingNeededHeight()
         .dbfReadingWidth()
         .modifier(ErrorBar(isVisible: question.error != nil))
     }

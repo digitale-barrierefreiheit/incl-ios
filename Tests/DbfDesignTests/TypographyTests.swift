@@ -45,6 +45,40 @@ struct TypographyTests {
         }
     }
 
+    /// Headings of two levels that are equally large in narrow windows also grow in the same way.
+    ///
+    /// Otherwise the lower one would become larger than the higher one.
+    @Test func keepsTheRankInLargeText() {
+        let (higher, lower) = (DbfTextStyle.heading3.typesetting, DbfTextStyle.heading4.typesetting)
+        #expect(higher.narrowSize == lower.narrowSize)
+        #expect(higher.reference == lower.reference)
+    }
+
+    /// In wide windows, the heading of a page is larger, but only grows as soon as the one in narrow windows
+    /// has caught up.
+    ///
+    /// - Parameters:
+    ///   - scale: How many times larger than usual people read.
+    ///   - expected: The font size of the heading.
+    @Test(arguments: [(0.5, 32), (1, 64), (1.5, 64), (2, 76)])
+    func leavesLongWordsTheirRoom(scale: CGFloat, expected: CGFloat) {
+        let heading = DbfTextStyle.heading1.typesetting
+        let size = heading.sizeInWideWindow(
+            narrowSize: heading.narrowSize * scale,
+            wideSize: heading.wideSize * scale
+        )
+        #expect(size == expected)
+    }
+
+    /// Running text grows in wide windows as much as in narrow ones.
+    ///
+    /// - Parameter scale: How many times larger than usual people read.
+    @Test(arguments: [0.5, 1, 2])
+    func growsRunningTextEverywhere(scale: CGFloat) {
+        let size = DbfTokens.Sizes.textSizeBody * scale
+        #expect(DbfTextStyle.body.typesetting.sizeInWideWindow(narrowSize: size, wideSize: size) == size)
+    }
+
     /// Lines keep the distance of the design system.
     ///
     /// Where the font brings more by itself, nothing is added.

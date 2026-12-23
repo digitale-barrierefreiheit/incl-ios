@@ -26,10 +26,7 @@ final class ScreenshotTests: XCTestCase {
     ///
     /// - Throws: An error if a picture cannot be written, or a skip if no script has asked for pictures.
     func testTakesPicturesWithLargeText() throws {
-        try takePictures(
-            of: "large-text",
-            with: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
-        )
+        try takePictures(of: "large-text", with: XCUIApplication.largestText)
     }
 
     /// Takes the pictures from right to left, as people read Arabic and Hebrew.

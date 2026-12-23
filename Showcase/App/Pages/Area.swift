@@ -3,7 +3,7 @@ import SwiftUI
 
 /// An area of an app for members.
 enum Area: CaseIterable {
-    /// The first area that people see.
+    /// A welcome, where most apps begin.
     case home
 
     /// The next events.

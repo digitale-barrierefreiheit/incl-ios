@@ -37,7 +37,9 @@ package struct StyledFont: DynamicProperty {
 
     /// The font size in this window.
     var size: CGFloat {
-        windowWidth == .regular ? wideSize : narrowSize
+        windowWidth == .regular
+            ? typesetting.sizeInWideWindow(narrowSize: narrowSize, wideSize: wideSize)
+            : narrowSize
     }
 
     /// How strong the letters are for this person.

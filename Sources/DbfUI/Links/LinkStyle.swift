@@ -26,6 +26,7 @@ private struct LinkFace: View {
             .multilineTextAlignment(.leading)
             .foregroundStyle(.dbf(isUnderPointer || configuration.isPressed ? .linkHover : .link))
             .frame(maxWidth: .infinity, minHeight: DbfTokens.Sizes.targetIos, alignment: .leading)
+            .takingNeededHeight()
             .contentShape(Rectangle())
             .onHover { isUnderPointer = $0 }
     }

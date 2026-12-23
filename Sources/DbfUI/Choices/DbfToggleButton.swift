@@ -61,6 +61,7 @@ public struct DbfToggleButton: View {
             ToggleButton(words: words, isOn: $isOn, spokenLabel: Text(words.title), hint: hint)
             if let hint, !isHintHidden { HintText(hint, color: .text) }
         }
+        .takingNeededHeight()
         .warnsDevelopers(about: Misuse.found([.unexplained: !isEnabled && hint == nil]))
     }
 }

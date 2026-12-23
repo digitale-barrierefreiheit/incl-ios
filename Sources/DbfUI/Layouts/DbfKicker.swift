@@ -40,6 +40,7 @@ public struct DbfKicker: View {
         Text(topic)
             .dbfTextStyle(.kicker)
             .foregroundStyle(.dbf(.text))
+            .takingNeededHeight()
             .accessibilityLabel(topic)
     }
 }

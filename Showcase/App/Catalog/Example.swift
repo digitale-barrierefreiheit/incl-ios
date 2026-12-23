@@ -30,14 +30,7 @@ struct Example<Content: View>: View {
     /// The components below their heading, or alone with some room around them.
     var body: some View {
         if isAlone {
-            ScrollView {
-                VStack(spacing: 0) {
-                    components.padding(DbfTokens.Sizes.layoutGutterNarrow).exhibited(as: name)
-                    EndOfExample()
-                }
-            }
-            .dbfTextStyle(.body)
-            .dbfSurface(.page)
+            Stage(name: name) { components.padding(DbfTokens.Sizes.layoutGutterNarrow) }
         } else {
             DbfHeading(title, level: .h2)
             components.exhibited(as: name)

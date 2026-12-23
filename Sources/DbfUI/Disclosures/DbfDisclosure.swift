@@ -52,6 +52,7 @@ public struct DbfDisclosure<Content: View>: View {
             DisclosureTitle(title: title)
         }
         .disclosureGroupStyle(DisclosureStyle())
+        .takingNeededHeight()
         .dbfReadingWidth()
     }
 }

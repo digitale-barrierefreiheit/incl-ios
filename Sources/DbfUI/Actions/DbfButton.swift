@@ -74,6 +74,7 @@ public struct DbfButton: View {
             .accessibilityValue(isLoading ? Words.loading : "")
             if let disabledReason { HintText(disabledReason, color: .text) }
         }
+        .takingNeededHeight()
     }
 
     /// Starts the action, unless it goes on already.
