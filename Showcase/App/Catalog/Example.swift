@@ -15,6 +15,9 @@ struct Example<Content: View>: View {
     /// Whether the example has the whole screen for itself.
     @Environment(\.isExampleAlone) private var isAlone
 
+    /// The room between two components.
+    @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space6
+
     /// Creates an example.
     ///
     /// - Parameters:
@@ -39,7 +42,7 @@ struct Example<Content: View>: View {
 
     /// The components below each other.
     private var components: some View {
-        VStack(alignment: .leading, spacing: DbfTokens.Sizes.space6) { content }
+        VStack(alignment: .leading, spacing: gap) { content }
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
