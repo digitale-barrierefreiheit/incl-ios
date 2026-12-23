@@ -87,6 +87,13 @@ struct TypographyTests {
         #expect(DbfTextStyle.heading1.typesetting.lineSpacing(at: 100) == 0)
     }
 
+    /// Several lines need their own height and the room between them, but none below the last one.
+    @Test func measuresLines() {
+        let typesetting = DbfTextStyle.body.typesetting
+        #expect(abs(typesetting.height(ofLines: 1, at: 100) - 121) < 0.001)
+        #expect(abs(typesetting.height(ofLines: 5, at: 100) - 741) < 0.001)
+    }
+
     /// Only short labels stand in capital letters.
     @Test func capitalizesKickersOnly() {
         #expect(DbfTextStyle.allCases.filter(\.typesetting.isUppercase) == [.kicker])

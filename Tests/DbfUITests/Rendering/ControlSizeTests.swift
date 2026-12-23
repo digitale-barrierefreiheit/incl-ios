@@ -43,6 +43,20 @@ struct ControlSizeTests {
         #expect(areaHeights[0] == areaHeights[1])
     }
 
+    /// A text area has room for as many lines as an app asks for, and grows only with the next one.
+    ///
+    /// - Parameters:
+    ///   - rows: How many lines the app asks for.
+    ///   - textSize: The text size.
+    @Test(arguments: [3, 5], [DynamicTypeSize.large, .accessibility3])
+    func hasRoomForItsRows(rows: Int, textSize: DynamicTypeSize) {
+        let texts = [0, rows, rows + 1].map { Array(repeating: "Ja", count: $0).joined(separator: "\n") }
+        let areas = texts.map { DbfTextArea("Deine Nachricht", text: .constant($0), rows: rows) }
+        let heights = areas.map { Measured($0, at: textSize).size.height }
+        #expect(abs(heights[0] - heights[1]) < 1)
+        #expect(heights[1] < heights[2] - 10)
+    }
+
     /// Long words move to the next line instead of being cut.
     @Test func wrapsLongWords() {
         let short = Measured(DbfButton("Senden") {}).size

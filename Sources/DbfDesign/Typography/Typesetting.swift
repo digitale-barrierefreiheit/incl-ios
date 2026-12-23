@@ -46,4 +46,14 @@ struct Typesetting {
     func lineSpacing(at size: CGFloat) -> CGFloat {
         max(0, (lineHeight - Self.naturalLineHeight) * size)
     }
+
+    /// The height of a text with several lines.
+    ///
+    /// - Parameters:
+    ///   - lines: How many lines the text has.
+    ///   - size: The font size in points.
+    /// - Returns: The height in points, with the room between the lines.
+    func height(ofLines lines: Int, at size: CGFloat) -> CGFloat {
+        CGFloat(lines) * Self.naturalLineHeight * size + CGFloat(lines - 1) * lineSpacing(at: size)
+    }
 }
