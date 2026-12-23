@@ -43,7 +43,7 @@ struct TabBarTests {
         if #available(iOS 26, *) {
             #expect(color == nil)
         } else {
-            #expect(color == UIColor.otherArea.resolvedColor(with: light))
+            #expect(color == UIColor(.textMuted).resolvedColor(with: light))
         }
     }
 

@@ -14,11 +14,8 @@ struct InformingCard<Content: View>: View {
     /// What the list around the card has decided for it.
     @Environment(\.cardSetting) private var setting
 
-    /// Light or dark mode.
-    @Environment(\.colorScheme) private var colorScheme
-
-    /// Whether people have asked their device for more contrast.
-    @Environment(\.colorSchemeContrast) private var contrast
+    /// How people look at the colors.
+    @Environment(\.appearance) private var appearance
 
     /// The card.
     ///
@@ -37,9 +34,7 @@ struct InformingCard<Content: View>: View {
     ///
     /// In light mode, dark blue already stands out from the page.
     private var look: CardLook {
-        let hasMoreContrast = contrast == .increased
-        return isEmphasized
-            ? .emphasis(isJoined: setting.isJoined, needsFrame: hasMoreContrast && colorScheme == .dark)
-            : .plain(hasMoreContrast: hasMoreContrast)
+        let needsFrame = appearance == Appearance(isDark: true, hasMoreContrast: true)
+        return isEmphasized ? .emphasis(isJoined: setting.isJoined, needsFrame: needsFrame) : .plain
     }
 }

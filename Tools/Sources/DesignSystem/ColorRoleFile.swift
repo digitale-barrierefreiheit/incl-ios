@@ -1,4 +1,4 @@
-/// The enumeration of all color roles, which knows the color of each role in both modes.
+/// The enumeration of all color roles, which knows the color of each role in every set.
 struct ColorRoleFile {
     /// The roles as the design system describes them for light mode.
     private let roles: [DesignToken]
@@ -18,23 +18,12 @@ struct ColorRoleFile {
         /// What a color is for, such as text or the frame of a control.
         ///
         /// A role is a style like a color, for example in `foregroundStyle(_:)`. It takes the right color for
-        /// light and dark mode and for the surface on which it is drawn.
+        /// light and dark mode, for more contrast and for the surface on which it is drawn.
         public enum DbfColorRole: CaseIterable, Sendable {
         \(roles.map(declaration).joined(separator: "\n"))}
 
         extension DbfColorRole {
-            /// The color of the role in light mode.
-            var light: Color {
-                switch self {
-        \(roles.map { mapping(of: $0, to: "LightRoles") }.joined())        }
-            }
-
-            /// The color of the role in dark mode.
-            var dark: Color {
-                switch self {
-        \(roles.map { mapping(of: $0, to: "DarkRoles") }.joined())        }
-            }
-        }
+        \(RoleSet.all.map(property).joined(separator: "\n"))}
 
         """
     }
@@ -48,11 +37,26 @@ struct ColorRoleFile {
             + "    case \(name(of: role))\n"
     }
 
-    /// Writes which color a role has in a mode.
+    /// Writes the property that holds the color of each role in a set.
+    ///
+    /// - Parameter set: The set.
+    /// - Returns: The property with its doc comment.
+    private func property(for set: RoleSet) -> String {
+        """
+            /// The color of the role \(set.occasion).
+            var \(set.property): Color {
+                switch self {
+        \(roles.map { mapping(of: $0, to: set.family.name) }.joined())        }
+            }
+
+        """
+    }
+
+    /// Writes which color a role has in a set.
     ///
     /// - Parameters:
     ///   - role: The token of the role.
-    ///   - family: The enumeration with the colors of the mode.
+    ///   - family: The enumeration with the colors of the set.
     /// - Returns: A line of a `switch`.
     private func mapping(of role: DesignToken, to family: String) -> String {
         "        case .\(name(of: role)): DbfTokens.\(family).\(name(of: role))\n"

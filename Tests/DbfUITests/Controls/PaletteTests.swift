@@ -34,10 +34,10 @@ struct PaletteTests {
         [false, true].map { FieldState(hasError: hasError, isTouched: $0).palette }
     }
 
-    /// The background of a page in both modes, the only one on which forms stand.
+    /// The background of a page in all appearances, the only one on which forms stand.
     private static let page = Ground.all.filter { $0.surface == .page }
 
-    /// Words reach 7 : 1, more than WCAG asks for on level AA.
+    /// Words reach more than WCAG asks for on level AA.
     ///
     /// - Parameters:
     ///   - palette: The colors of a control that people can use.
@@ -45,7 +45,8 @@ struct PaletteTests {
     @Test(arguments: usable + titles, Ground.all)
     func makesWordsEasyToRead(palette: ControlPalette, ground: Ground) {
         let colors = SeenColors(of: palette, on: ground)
-        #expect(Contrast(of: colors.words, on: colors.ground).ratio >= 7)
+        let contrast = Contrast(of: colors.words, on: colors.ground)
+        #expect(contrast.ratio >= ground.appearance.leastContrastOfWords)
     }
 
     /// Words of a control that people cannot use still reach 4.5 : 1, although WCAG asks for nothing there.
@@ -59,7 +60,7 @@ struct PaletteTests {
         #expect(Contrast(of: colors.words, on: colors.ground).ratio >= 4.5)
     }
 
-    /// The frame or the fill of a control reaches 3 : 1.
+    /// The frame or the fill of a control is easy to see.
     ///
     /// A quiet button shows its words only, like a link.
     ///
@@ -70,10 +71,10 @@ struct PaletteTests {
     func makesControlsEasyToFind(palette: ControlPalette, ground: Ground) {
         let colors = SeenColors(of: palette, on: ground)
         let ratios = [colors.ground, colors.frame].map { Contrast(of: $0, on: colors.surroundings).ratio }
-        #expect(ratios.contains { $0 >= 3 })
+        #expect(ratios.contains { $0 >= ground.appearance.leastContrastOfShapes })
     }
 
-    /// The words in a field reach 7 : 1 and its frame 3 : 1, also if the answer is wrong.
+    /// The words in a field are easy to read and its frame is easy to see, also if the answer is wrong.
     ///
     /// - Parameters:
     ///   - palette: The colors of a field that people can use.
@@ -81,8 +82,10 @@ struct PaletteTests {
     @Test(arguments: fields, page)
     func makesFieldsEasyToUse(palette: ControlPalette, ground: Ground) {
         let colors = SeenColors(of: palette, on: ground)
-        #expect(Contrast(of: colors.words, on: colors.ground).ratio >= 7)
-        #expect(Contrast(of: colors.frame, on: colors.surroundings).ratio >= 3)
+        let words = Contrast(of: colors.words, on: colors.ground)
+        let frame = Contrast(of: colors.frame, on: colors.surroundings)
+        #expect(words.ratio >= ground.appearance.leastContrastOfWords)
+        #expect(frame.ratio >= ground.appearance.leastContrastOfShapes)
     }
 
     /// A paint takes the color of its role from the surroundings, and as much of it as it should.
@@ -90,7 +93,7 @@ struct PaletteTests {
         var environment = EnvironmentValues()
         environment.colorScheme = .dark
         let paint = Paint(.action, opacity: 0.5).resolve(in: environment).resolve(in: environment)
-        let action = DbfColorRole.action.color(on: .page, in: .dark).resolve(in: environment)
+        let action = DbfColorRole.action.color(on: .page, in: environment.appearance).resolve(in: environment)
         #expect(paint.red == action.red)
         #expect(abs(paint.opacity - 0.5) < 0.001)
     }

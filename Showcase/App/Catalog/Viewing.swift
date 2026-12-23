@@ -1,9 +1,13 @@
+import DbfUI
 import SwiftUI
 
 /// How people look at the components, as if they had changed the settings of their device.
 struct Viewing: ViewModifier {
     /// Whether the app is dark.
     var isDark = false
+
+    /// Whether people have asked the app for more contrast.
+    var hasMoreContrast = false
 
     /// Whether letters are much larger than usual.
     var isTextLarge = false
@@ -18,9 +22,8 @@ struct Viewing: ViewModifier {
     func body(content: Content) -> some View {
         content
             .preferredColorScheme(isDark ? .dark : nil)
-            .transformEnvironment(\.dynamicTypeSize) { textSize in
-                if isTextLarge { textSize = .accessibility3 }
-            }
+            .dbfMoreContrast(hasMoreContrast)
+            .dbfLargerText(by: isTextLarge ? 6 : 0)
             .transformEnvironment(\.layoutDirection) { direction in
                 if isRightToLeft { direction = .rightToLeft }
             }

@@ -14,15 +14,12 @@ struct ToggleButtonRow<Value: Hashable>: View {
     /// Whether the buttons show no check mark when they are on.
     let isCheckMarkHidden: Bool
 
-    /// The room between two buttons.
+    /// The room between two buttons, and between them and their hints.
     @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space4
-
-    /// The room between the buttons and the hints below them.
-    @ScaledMetric(relativeTo: .body) private var hintGap = DbfTokens.Sizes.space2
 
     /// The buttons, and their hints below them.
     var body: some View {
-        VStack(alignment: .leading, spacing: hintGap) {
+        VStack(alignment: .leading, spacing: gap) {
             WrappingRow(gap: gap) {
                 ForEach(choices, id: \.value) { choice in
                     ToggleButton(
@@ -34,7 +31,7 @@ struct ToggleButtonRow<Value: Hashable>: View {
                     .disabled(choice.isDisabled)
                 }
             }
-            ChoiceHints(choices.map(\.hint))
+            HintList(choices.map(\.hint), gap: DbfTokens.Sizes.space4)
         }
     }
 

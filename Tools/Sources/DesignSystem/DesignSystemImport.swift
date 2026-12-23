@@ -53,19 +53,31 @@ public struct DesignSystemImport {
     private func sources(with symbols: SymbolManifest) throws -> [String: String] {
         let primitives = try ["color", "icon", "motion", "shape", "space", "typography"]
             .flatMap { name in try tokens("primitive/\(name)") }
-        let light = try tokens("semantic/light")
         var files = [
-            "DbfColorRole.swift": ColorRoleFile(tokens: light).source,
+            "DbfColorRole.swift": ColorRoleFile(tokens: try tokens("semantic/light")).source,
             "DbfIcon.swift": symbols.source,
-            "Colors.swift": TokenFamily.colors.source(from: primitives),
-            "LightRoles.swift": TokenFamily.lightRoles.source(from: light),
-            "DarkRoles.swift": TokenFamily.darkRoles.source(from: try tokens("semantic/dark")),
             ".swift-format-ignore": "*\n",
         ]
-        for family in TokenFamily.measures {
+        for family in [.colors] + TokenFamily.measures {
             files["\(family.name).swift"] = family.source(from: primitives)
         }
+        for set in RoleSet.all {
+            files["\(set.family.name).swift"] = set.family.source(from: try roles(of: set))
+        }
         return files
+    }
+
+    /// Reads the roles of a set.
+    ///
+    /// For more contrast, the design system names only those that change.
+    ///
+    /// - Parameter set: The set.
+    /// - Returns: The tokens of all roles.
+    /// - Throws: An error if a file with tokens is missing.
+    private func roles(of set: RoleSet) throws -> [DesignToken] {
+        let roles = try tokens("semantic/\(set.mode)")
+        guard set.hasMoreContrast else { return roles }
+        return roles.changed(by: try tokens("semantic/\(set.mode)-more-contrast"))
     }
 
     /// Reads a file with tokens.

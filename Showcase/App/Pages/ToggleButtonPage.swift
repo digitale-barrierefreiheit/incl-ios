@@ -22,15 +22,7 @@ struct ToggleButtonPage: View {
             Example("Nur Symbol", name: "toggle-button-symbol-only") {
                 DbfToggleButton("Untertitel", icon: .captions, isOn: $isBold, isLabelHidden: true)
             }
-            Example("Nicht verfügbar", name: "toggle-button-disabled") {
-                DbfToggleButton(
-                    "Audiodeskription",
-                    icon: .audioDescription,
-                    isOn: .constant(false),
-                    hint: "Die Audiodeskription zu diesem Video entsteht noch."
-                )
-                .disabled(true)
-            }
+            Example("Nicht verfügbar", name: "toggle-button-disabled") { UnavailableToggleButtons() }
             Example("In einem Formular", name: "toggle-button-group") { WeekdayQuestion() }
         }
     }

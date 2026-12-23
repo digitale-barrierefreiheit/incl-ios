@@ -23,11 +23,19 @@ struct ColorTests {
         #expect(color.opacity == 1)
     }
 
-    /// A role has another color in dark mode.
-    @Test func followsTheMode() {
-        let action = DbfColorRole.action
-        #expect(light(of: action.color(on: .page, in: .light)) == light(of: DbfTokens.Colors.blue700))
-        #expect(light(of: action.color(on: .page, in: .dark)) == light(of: DbfTokens.Colors.blue300))
+    /// A role has another color in dark mode, and a stronger one for people who have asked for more contrast.
+    ///
+    /// - Parameters:
+    ///   - appearance: How people look at the colors.
+    ///   - expected: The color of buttons.
+    @Test(arguments: [
+        (Appearance(), DbfTokens.Colors.blue700),
+        (Appearance(isDark: true), DbfTokens.Colors.blue300),
+        (Appearance(hasMoreContrast: true), DbfTokens.Colors.blue800),
+        (Appearance(isDark: true, hasMoreContrast: true), DbfTokens.Colors.blue200),
+    ])
+    func followsTheAppearance(appearance: Appearance, expected: Color) {
+        #expect(light(of: DbfColorRole.action.color(on: .page, in: appearance)) == light(of: expected))
     }
 
     /// A role takes its color from the mode and the surface around a view.
@@ -55,40 +63,52 @@ struct ColorTests {
         #expect(surface.replacement(for: .background) == expected)
     }
 
-    /// Separators only shine through an emphasis surface.
+    /// Separators only shine through an emphasis surface, unless people have asked for more contrast.
     @Test func softensSeparatorsOnEmphasis() {
-        let separator = light(of: DbfColorRole.border.color(on: .emphasis, in: .light))
+        let separator = light(of: DbfColorRole.border.color(on: .emphasis, in: Appearance()))
         #expect(abs(separator.opacity - 0.35) < 0.001)
-        #expect(light(of: DbfColorRole.border.color(on: .page, in: .light)).opacity == 1)
+        let clearSeparator = DbfColorRole.border.color(on: .emphasis, in: Appearance(hasMoreContrast: true))
+        #expect(light(of: clearSeparator).opacity == 1)
+        #expect(light(of: DbfColorRole.border.color(on: .page, in: Appearance())).opacity == 1)
     }
 
-    /// Texts reach 7 : 1 on every surface in both modes, more than WCAG asks for on level AA.
+    /// Texts are easy to read on every surface, however people look at the colors.
     ///
     /// - Parameters:
     ///   - surface: The surface.
-    ///   - colorScheme: Light or dark mode.
-    @Test(arguments: DbfSurface.allCases, ColorScheme.allCases)
-    func makesTextsEasyToRead(surface: DbfSurface, colorScheme: ColorScheme) {
-        for role in [DbfColorRole.text, .textMuted, .heading, .link] {
-            let contrast = Contrast(of: role, on: .background, surface: surface, colorScheme: colorScheme)
-            #expect(contrast.ratio >= 7, "\(role)")
+    ///   - appearance: Light or dark mode, with or without more contrast.
+    @Test(arguments: DbfSurface.allCases, Appearance.allCases)
+    func makesTextsEasyToRead(surface: DbfSurface, appearance: Appearance) {
+        let text = Contrast(of: .text, on: .background, surface: surface, in: appearance)
+        #expect(text.ratio >= appearance.leastContrastOfRunningText)
+        for role in [DbfColorRole.textMuted, .heading, .link] {
+            let contrast = Contrast(of: role, on: .background, surface: surface, in: appearance)
+            #expect(contrast.ratio >= appearance.leastContrastOfWords, "\(role)")
         }
-        #expect(Contrast(of: .onAction, on: .action, surface: surface, colorScheme: colorScheme).ratio >= 7)
+        let button = Contrast(of: .onAction, on: .action, surface: surface, in: appearance)
+        #expect(button.ratio >= appearance.leastContrastOfWords)
     }
 
-    /// The frames of controls reach 3 : 1 on every surface in both modes.
+    /// The frames of controls are easy to see on every surface, however people look at the colors.
     ///
     /// - Parameters:
     ///   - surface: The surface.
-    ///   - colorScheme: Light or dark mode.
-    @Test(arguments: DbfSurface.allCases, ColorScheme.allCases)
-    func makesControlsEasyToSee(surface: DbfSurface, colorScheme: ColorScheme) {
-        let contrast = Contrast(
-            of: .borderControl,
-            on: .background,
-            surface: surface,
-            colorScheme: colorScheme
-        )
-        #expect(contrast.ratio >= 3)
+    ///   - appearance: Light or dark mode, with or without more contrast.
+    @Test(arguments: DbfSurface.allCases, Appearance.allCases)
+    func makesControlsEasyToSee(surface: DbfSurface, appearance: Appearance) {
+        let contrast = Contrast(of: .borderControl, on: .background, surface: surface, in: appearance)
+        #expect(contrast.ratio >= appearance.leastContrastOfShapes)
+    }
+
+    /// Whoever has asked for more contrast sees even the lines that only separate something.
+    ///
+    /// - Parameters:
+    ///   - surface: The surface.
+    ///   - isDark: Whether the mode is dark.
+    @Test(arguments: DbfSurface.allCases, [true, false])
+    func strengthensSeparators(surface: DbfSurface, isDark: Bool) {
+        let appearance = Appearance(isDark: isDark, hasMoreContrast: true)
+        let contrast = Contrast(of: .border, on: .background, surface: surface, in: appearance)
+        #expect(contrast.ratio >= appearance.leastContrastOfShapes)
     }
 }

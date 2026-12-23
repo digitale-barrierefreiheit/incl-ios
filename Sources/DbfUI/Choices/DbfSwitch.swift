@@ -27,8 +27,8 @@ public struct DbfSwitch: View {
     /// Whether people can use the switch.
     @Environment(\.isEnabled) private var isEnabled
 
-    /// Light or dark mode.
-    @Environment(\.colorScheme) private var colorScheme
+    /// How people look at the colors.
+    @Environment(\.appearance) private var appearance
 
     /// The room between the label and the hint.
     @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space1
@@ -67,6 +67,6 @@ public struct DbfSwitch: View {
     ///
     /// The knob of iOS is white in both modes, so the track is dark enough for it in both.
     private var trackColor: Color {
-        colorScheme == .dark ? DbfTokens.Colors.blue500 : DbfTokens.LightRoles.selected
+        appearance.isDark ? DbfTokens.Colors.blue500 : DbfColorRole.selected.color(on: .page, in: appearance)
     }
 }

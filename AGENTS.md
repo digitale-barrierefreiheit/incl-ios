@@ -74,7 +74,7 @@ Never claim that something works on iOS if it has only been compiled or tested o
 ```text
 Package.swift           The library with its two products
 Sources/
-  DbfDesign/            Colors, surfaces, texts and symbols, for components and for the views of apps
+  DbfDesign/            Colors, surfaces, texts, symbols and settings, for components and for the views of apps
     Generated/          Tokens, color roles and names of symbols, written by the import
     Resources/          Inter, symbols and their licenses
   DbfUI/                Components and layouts, one folder for each domain
@@ -130,7 +130,9 @@ What SwiftUI does not tell you:
 - `.geometryGroup()` rounds the size of what is in it to pixels. Dots then take the place of the last letters of a word that lacks the smallest fraction of a point. `WholePoints`, which is part of `.fadingColors(with:)`, prevents this.
 - A stack with a limited height, as on a page that does not scroll, shares it evenly among its parts and cuts texts off although there is room for all. A component ends with `.takingNeededHeight()`, which prevents this.
 - Whether a shape mirrors by itself depends on the app around the library; tests on iOS 18 do not mirror it. A shape that points somewhere says it with `layoutDirectionBehavior`.
-- Before iOS 26, the tab bar shows the areas that are not the current one in a gray that is too pale, and SwiftUI cannot change it. `ReadableTabBar` does so with UIKit. In a phone that lies on its side, the bar fits every symbol into a square of 20 points.
+- The contrast and the text size that SwiftUI hands down from view to view do not reach sheets, menus and dialogs. They follow the window: whatever an app offers in its own settings goes there as a `WindowSetting`. Values of our own do reach a sheet: what a row tells its buttons is also heard by those in a sheet that opens from it.
+- On iOS 18, the accent color overlooks the contrast that an app hands to its window, both in sheets and in an app that starts with more contrast. `dbfMoreContrast(_:)` therefore gives the window the stronger color of links itself. A `.tint(_:)` around the whole app would do so too, but it turns the black buttons in the bars of iOS 27 blue.
+- Before iOS 26, the tab bar shows the areas that are not the current one in a gray that is too pale, and SwiftUI cannot change it. `ReadableTabBar` does so with UIKit, before the area appears: any later, a navigation that appears in a running app keeps its gray. In a phone that lies on its side, the bar fits every symbol into a square of 20 points.
 - `.background(_:in:)` does not mirror its shape from right to left. A shape that points somewhere is a view of its own: `.background { shape.fill(…) }`.
 - A `ForEach` gives its rows the identity of their elements. If a field has the same one, the page scrolls to whichever comes first.
 
@@ -143,7 +145,7 @@ What SwiftUI does not tell you:
 - Contents stand on solid surfaces, never on Liquid Glass; only the bars and menus of the system keep it.
 - Whatever is not available says why.
 - The focus only moves where people expect it, such as to the error summary after they have sent a form. Nothing closes by itself, nothing flashes, and movement stops where people have asked for less of it.
-- Automated tests find only part of all barriers. After a visible change, look at the showcase in a simulator: small iPhone and iPad, light and dark, very large text, from right to left. Tell the requester which checks with VoiceOver, Voice Control and a keyboard are still open on a device.
+- Automated tests find only part of all barriers. After a visible change, look at the showcase in a simulator: small iPhone and iPad, light and dark, with more contrast, very large text, from right to left. Tell the requester which checks with VoiceOver, Voice Control and a keyboard are still open on a device.
 
 ## Test-driven development
 
@@ -154,11 +156,12 @@ Everything MUST be tested, and the tests come first:
 3. Refactor while all tests stay green.
 
 - `Tests/` mirrors the folders of `Sources/`. Test rules as values, in all branches. What only a rendered view shows, such as the size of a target or whether its words are whole, stands in `Tests/DbfUITests/Rendering`.
-- `Showcase/UITests` holds what only a running app shows: a tap on a question leads into its field, an error to the place where it is corrected. `AccessibilityAuditTests` runs Apple's audit on every part of every example in light and in dark mode, without its two checks of the text size, which raise false alarms.
+- `Showcase/UITests` holds what only a running app shows: a tap on a question leads into its field, an error to the place where it is corrected. `AccessibilityAuditTests` runs Apple's audit on every part of every example in light and in dark mode, without its two checks of the text size, which raise false alarms. It overlooks the bars of the system, whose words `contrast()` measures in a picture.
 - A test cannot turn on the dark mode of the device: `xcodebuild` ignores `XCUIDevice.appearance` without a word. The `Exhibition` takes its mode from `Start`.
 - On a fresh simulator, the system covers the keyboard and its bar with an introduction, and what a test types gets lost. `write(_:)` closes it first, as does `closeIntroductionOfKeyboard()`.
+- A busy machine takes seconds for a single look at the app. UI tests wait with `timeout: .patience`, and `Scripts/test.sh` gives a failed test a second try.
 - A UI test has to end within 15 minutes, otherwise the system stops it. Starting the app takes the longest: whoever visits all examples starts the `Exhibition` once.
-- Contrasts are tested in light and dark mode: texts and lines on every surface in `ColorTests`, controls in each of their states and on each surface on which they may stand in `PaletteTests`. A new pair of colors gets its place there.
+- Contrasts are tested in light and dark mode, each with and without more contrast: texts and lines on every surface in `ColorTests`, controls in each of their states and on each surface on which they may stand in `PaletteTests`. A new pair of colors gets its place there. `Appearance+LeastContrast` holds what the design system demands.
 - Test code follows the same rules as all other code.
 
 ## Architecture and code

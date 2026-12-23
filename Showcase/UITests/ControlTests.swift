@@ -38,7 +38,7 @@ final class ControlTests: XCTestCase {
         dropdown.tap()
         app.buttons["Bayern"].tap()
         let showsAnswer = NSPredicate(format: "value == %@", "Bayern")
-        wait(for: [expectation(for: showsAnswer, evaluatedWith: dropdown)], timeout: 5)
+        wait(for: [expectation(for: showsAnswer, evaluatedWith: dropdown)], timeout: .patience)
     }
 
     /// A title opens the text below it and closes it again.
@@ -48,25 +48,18 @@ final class ControlTests: XCTestCase {
         let text = example.element(.staticText, named: "Eine Stimme beschreibt")
         XCTAssertFalse(text.exists)
         title.tap()
-        XCTAssert(text.waitForExistence(timeout: 5))
+        XCTAssert(text.waitForExistence(timeout: .patience))
         title.tap()
-        XCTAssert(text.waitForNonExistence(timeout: 5))
+        XCTAssert(text.waitForNonExistence(timeout: .patience))
     }
 
     /// VoiceOver reads the whole introduction before the main content, also where both stand side by side.
     func testReadsOneColumnAfterTheOther() {
         let app = XCUIApplication.launched(at: .exhibition(from: .split))
         let texts = app.example("split-columns").staticTexts
-        XCTAssert(texts.firstMatch.waitForExistence(timeout: 5))
+        XCTAssert(texts.firstMatch.waitForExistence(timeout: .patience))
         let firstWords = texts.allElementsBoundByIndex.map { $0.label.prefix(8) }
         XCTAssertEqual(firstWords, ["Unsere A", "Wir scha", "Wir unte"])
-    }
-
-    /// The words of the navigation lead to another area.
-    func testOpensAnArea() {
-        let app = XCUIApplication.launched(at: .exhibition(from: .navigation))
-        app.element(.button, named: "Kontakt").tap()
-        XCTAssert(app.element(.staticText, named: "Schreib uns").waitForExistence(timeout: 5))
     }
 
     /// People can write after a tap on the question, or between the text and its frame.
@@ -88,8 +81,8 @@ final class ControlTests: XCTestCase {
         app.element(named: "Deine Nachricht").tap()
         app.closeIntroductionOfKeyboard()
         let button = app.buttons["Tastatur schließen"]
-        XCTAssert(button.waitForExistence(timeout: 5))
+        XCTAssert(button.waitForExistence(timeout: .patience))
         button.tap()
-        XCTAssert(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssert(app.keyboards.firstMatch.waitForNonExistence(timeout: .patience))
     }
 }

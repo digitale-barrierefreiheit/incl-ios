@@ -1,4 +1,4 @@
-/// The families that the library has.
+/// The families that the library has beside those of the color roles.
 extension TokenFamily {
     /// The colors of the brand and the steps between light and dark, without a purpose.
     static let colors = TokenFamily(
@@ -6,22 +6,6 @@ extension TokenFamily {
         purpose: "The colors from which the roles are made. Take a role instead wherever there is one.",
         type: nil,
         groups: [.unnamed("color")]
-    )
-
-    /// The roles of the colors in light mode.
-    static let lightRoles = TokenFamily(
-        name: "LightRoles",
-        purpose: "The colors in light mode, named after what they are for.",
-        type: nil,
-        groups: [.unnamed("color", "role")]
-    )
-
-    /// The roles of the colors in dark mode.
-    static let darkRoles = TokenFamily(
-        name: "DarkRoles",
-        purpose: "The colors in dark mode, named after what they are for.",
-        type: nil,
-        groups: [.unnamed("color", "role")]
     )
 
     /// All families except those of the colors.

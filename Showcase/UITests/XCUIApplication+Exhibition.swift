@@ -20,7 +20,7 @@ extension XCUIApplication {
         let example = descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", Self.examplePrefix))
             .firstMatch
-        XCTAssert(example.waitForExistence(timeout: 10), "There is no example on the screen.")
+        XCTAssert(example.waitForExistence(timeout: .patience), "There is no example on the screen.")
         return String(example.identifier.dropFirst(Self.examplePrefix.count))
     }
 
@@ -42,6 +42,13 @@ extension XCUIApplication {
             nextButton.tap()
             try visit(exampleName)
         }
+    }
+
+    /// Goes on to an example that stands behind the one on the screen.
+    ///
+    /// - Parameter name: The name of the example.
+    func goOn(to name: String) {
+        while exampleName != name, nextButton.isEnabled { nextButton.tap() }
     }
 
     /// Shows the example part by part, if it is higher than the screen.

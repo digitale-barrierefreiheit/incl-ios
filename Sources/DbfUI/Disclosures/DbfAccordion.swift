@@ -43,10 +43,10 @@ public struct DbfAccordion<Content: View>: View {
     /// The sections between lines.
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            AccordionLine()
+            Separator()
             ForEach(subviews: content) { section in
                 section
-                AccordionLine()
+                Separator()
             }
         }
         .environment(\.disclosurePlace, .accordion)

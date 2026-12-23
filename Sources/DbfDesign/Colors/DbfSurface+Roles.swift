@@ -46,11 +46,15 @@ extension DbfSurface {
         }
     }
 
-    /// How strongly a role shows on this surface: separators only shine through an emphasis surface.
+    /// How strongly a role shows on this surface.
     ///
-    /// - Parameter role: The role that a view asks for.
+    /// Separators only shine through an emphasis surface, unless people have asked for more contrast.
+    ///
+    /// - Parameters:
+    ///   - role: The role that a view asks for.
+    ///   - appearance: How people look at it.
     /// - Returns: An opacity from 0 to 1.
-    func opacity(of role: DbfColorRole) -> Double {
-        self == .emphasis && role == .border ? 0.35 : 1
+    func opacity(of role: DbfColorRole, in appearance: Appearance) -> Double {
+        self == .emphasis && role == .border && !appearance.hasMoreContrast ? 0.35 : 1
     }
 }

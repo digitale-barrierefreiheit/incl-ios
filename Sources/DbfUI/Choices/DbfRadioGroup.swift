@@ -102,7 +102,7 @@ public struct DbfRadioGroup<Value: Hashable>: View {
                 ) {
                     selection = $0
                 }
-                ChoiceHints(choices.map(\.hint))
+                HintList(choices.map(\.hint))
             }
         }
     }

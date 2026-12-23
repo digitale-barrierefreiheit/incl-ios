@@ -41,14 +41,23 @@ struct GeneratedSourceTests {
         )
     }
 
-    /// A role knows its color in both modes.
+    /// A role knows its color in both modes, with and without more contrast.
     @Test func writesRoles() {
         let source = ColorRoleFile(tokens: [
             DesignToken(path: ["color", "role", "link-hover"], value: .reference(["color", "blue", "800"]))
         ]).source
         #expect(source.contains("    /// Token `color.role.link-hover`.\n    case linkHover\n"))
-        #expect(source.contains("case .linkHover: DbfTokens.LightRoles.linkHover\n"))
-        #expect(source.contains("case .linkHover: DbfTokens.DarkRoles.linkHover\n"))
+        for family in ["LightRoles", "DarkRoles", "LightRolesMoreContrast", "DarkRolesMoreContrast"] {
+            #expect(source.contains("case .linkHover: DbfTokens.\(family).linkHover\n"), "\(family)")
+        }
+    }
+
+    /// With more contrast, a role that the design system does not name keeps its color.
+    @Test func changesOnlyWhatTheDesignSystemNames() {
+        let blue = DesignToken(path: ["color", "role", "link"], value: .reference(["color", "blue", "700"]))
+        let gray = DesignToken(path: ["color", "role", "text"], value: .reference(["color", "gray", "800"]))
+        let navy = DesignToken(path: ["color", "role", "link"], value: .reference(["color", "blue", "800"]))
+        #expect([blue, gray].changed(by: [navy]) == [navy, gray])
     }
 
     /// A symbol keeps the name of its drawing, and people read what it is called.

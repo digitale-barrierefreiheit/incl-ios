@@ -24,19 +24,19 @@ struct NoticeTypeTests {
         #expect(Set(DbfNoticeType.allCases.map(\.icon)).count == DbfNoticeType.allCases.count)
     }
 
-    /// Texts and links reach 7 : 1 on every notice, and the bar and the symbol 3 : 1.
+    /// Texts and links are easy to read on every notice, and the bar and the symbol are easy to see.
     ///
     /// - Parameters:
     ///   - type: The type.
-    ///   - colorScheme: Light or dark mode.
-    @Test(arguments: DbfNoticeType.allCases, ColorScheme.allCases)
-    func isEasyToRead(type: DbfNoticeType, colorScheme: ColorScheme) {
+    ///   - appearance: Light or dark mode, with or without more contrast.
+    @Test(arguments: DbfNoticeType.allCases, Appearance.allCases)
+    func isEasyToRead(type: DbfNoticeType, appearance: Appearance) {
         for role in [DbfColorRole.text, .link, .linkHover] {
-            #expect(Contrast(of: role, on: type.surface, surface: .calm, colorScheme: colorScheme).ratio >= 7)
+            let contrast = Contrast(of: role, on: type.surface, surface: .calm, in: appearance)
+            #expect(contrast.ratio >= appearance.leastContrastOfWords, "\(role)")
         }
-        #expect(
-            Contrast(of: type.accent, on: type.surface, surface: .calm, colorScheme: colorScheme).ratio >= 3
-        )
+        let accent = Contrast(of: type.accent, on: type.surface, surface: .calm, in: appearance)
+        #expect(accent.ratio >= appearance.leastContrastOfShapes)
     }
 
     /// Words get less room to the edges the larger the text and the narrower the window is.

@@ -6,7 +6,8 @@ The components and layouts of Digitale Barrierefreiheit e.V. for iOS apps that e
 
 The components build on the controls of SwiftUI. They bring the colors, the typeface and the shapes of the design system,
 and what people with disabilities need: names for VoiceOver and Voice Control, targets of at least 44 × 44 points, texts
-that grow with the text size of the device, and clear colors in light and dark mode.
+that grow with the text size of the device, and clear colors in light and dark mode, even stronger ones for people who
+have asked for more contrast.
 
 ```swift
 import DbfUI

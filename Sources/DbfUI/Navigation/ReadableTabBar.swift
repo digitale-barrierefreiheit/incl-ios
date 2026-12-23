@@ -24,20 +24,14 @@ struct ReadableTabBar: UIViewControllerRepresentable {
 
 /// Colors the tab bar in which it appears.
 private final class TabBarPainter: UIViewController {
-    /// Colors the bar as soon as there is one.
+    /// Colors the bar before people see it.
+    ///
+    /// Any later, a navigation that appears in a running app would keep the gray of the system until people
+    /// go to another area.
     ///
     /// - Parameter animated: Whether the area appears with a motion.
-    override func viewIsAppearing(_ animated: Bool) {
-        super.viewIsAppearing(animated)
-        tabBarController?.tabBar.unselectedItemTintColor = .otherArea
-    }
-}
-
-/// The colors of the tab bar.
-extension UIColor {
-    /// The color of the areas that are not the current one, in light and in dark mode.
-    static let otherArea = UIColor { traits in
-        let mode: ColorScheme = traits.userInterfaceStyle == .dark ? .dark : .light
-        return UIColor(DbfColorRole.textMuted.color(on: .page, in: mode))
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        tabBarController?.tabBar.unselectedItemTintColor = UIColor(.textMuted)
     }
 }

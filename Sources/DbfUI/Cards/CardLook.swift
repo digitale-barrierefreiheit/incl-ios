@@ -25,27 +25,22 @@ struct CardLook: Equatable {
 
 /// The looks of all kinds of cards.
 extension CardLook {
-    /// The look of a card that informs.
-    ///
-    /// - Parameter hasMoreContrast: Whether people have asked their device for more contrast.
-    /// - Returns: A raised surface with a thin frame.
-    static func plain(hasMoreContrast: Bool) -> CardLook {
-        CardLook(surface: .surfaceRaised, frame: Paint(hasMoreContrast ? .borderControl : .border))
-    }
+    /// The look of a card that informs: a raised surface with a thin frame.
+    static let plain = CardLook(surface: .surfaceRaised, frame: Paint(.border))
 
     /// The look of a card that leads to another place.
     ///
     /// It rises when it is about to open.
     ///
-    /// Under a pointer, the frame grows only if it is dark already, where a new color alone would hardly
-    /// show.
+    /// Under a pointer, the frame grows only with more contrast. It is strong then in any case, and a new
+    /// color alone would hardly show.
     ///
     /// - Parameters:
     ///   - attention: How close somebody is to opening the card.
-    ///   - hasMoreContrast: Whether people have asked their device for more contrast.
+    ///   - hasMoreContrast: Whether people have asked for more contrast.
     /// - Returns: The look of a plain card, or one with a deeper shadow and a frame in the color of links.
     static func link(_ attention: CardAttention, hasMoreContrast: Bool) -> CardLook {
-        guard attention != .none else { return plain(hasMoreContrast: hasMoreContrast) }
+        guard attention != .none else { return plain }
         return CardLook(
             surface: .surfaceRaised,
             frame: Paint(.link),
@@ -65,7 +60,7 @@ extension CardLook {
     static func emphasis(isJoined: Bool, needsFrame: Bool) -> CardLook {
         CardLook(
             surface: .surfaceEmphasis,
-            frame: needsFrame ? Paint(.borderControl) : .clear,
+            frame: needsFrame ? Paint(.border) : .clear,
             shadow: .emphasisShadow,
             shadowDepth: isJoined ? 0 : DbfTokens.Sizes.shadowOffset
         )

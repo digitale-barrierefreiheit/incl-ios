@@ -28,7 +28,7 @@ final class ErrorSummaryTests: XCTestCase {
     func testNamesTheErrors() {
         let app = sentForm()
         let title = app.element(named: "Fehler: Deine Anmeldung wurde nicht gesendet.")
-        XCTAssert(title.waitForExistence(timeout: 5))
+        XCTAssert(title.waitForExistence(timeout: .patience))
         XCTAssert(title.isHittable)
     }
 
@@ -53,6 +53,6 @@ final class ErrorSummaryTests: XCTestCase {
         app.element(.button, named: "Wähle dein Bundesland aus.").tap()
         let dropdown = app.element(.button, named: "In welchem Bundesland wohnst du?")
         let isShown = NSPredicate(format: "isHittable == true")
-        wait(for: [expectation(for: isShown, evaluatedWith: dropdown)], timeout: 5)
+        wait(for: [expectation(for: isShown, evaluatedWith: dropdown)], timeout: .patience)
     }
 }

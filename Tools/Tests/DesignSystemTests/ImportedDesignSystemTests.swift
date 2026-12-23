@@ -53,16 +53,21 @@ struct ImportedDesignSystemTests {
 
     /// All colors that the design system itself writes for iOS have names here, too.
     ///
+    /// - Parameter family: The enumeration that holds the colors, both here and there.
     /// - Throws: An error if a file is missing.
-    @Test func matchesTheColorsOfTheDesignSystem() throws {
+    @Test(arguments: [
+        "Colors", "LightRoles", "DarkRoles", "LightRolesMoreContrast", "DarkRolesMoreContrast",
+    ])
+    func matchesTheColorsOfTheDesignSystem(family: String) throws {
         let original = try text(
             at: Self.designSystem.appending(path: "packages/tokens/swift/DbfTokens.swift")
         )
-        let generated = try ["Colors", "LightRoles", "DarkRoles"]
-            .map { try text(at: Self.library.appending(path: "Sources/DbfDesign/Generated/\($0).swift")) }
-            .joined()
-        let names = original.matches(of: /static let (\w+) = Color/).map(\.output.1)
-        #expect(names.count > 150)
+        let generated = try text(
+            at: Self.library.appending(path: "Sources/DbfDesign/Generated/\(family).swift")
+        )
+        let colors = original.components(separatedBy: "public enum ").first { $0.hasPrefix("\(family) {") }
+        let names = colors?.matches(of: /static let (\w+) = Color/).map(\.output.1) ?? []
+        #expect(names.count > 50)
         for name in names {
             #expect(generated.contains("public static let \(name) = "), "\(name)")
         }

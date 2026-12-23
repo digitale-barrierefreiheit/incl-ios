@@ -3,7 +3,7 @@ import SwiftUI
 /// What a color is for, such as text or the frame of a control.
 ///
 /// A role is a style like a color, for example in `foregroundStyle(_:)`. It takes the right color for
-/// light and dark mode and for the surface on which it is drawn.
+/// light and dark mode, for more contrast and for the surface on which it is drawn.
 public enum DbfColorRole: CaseIterable, Sendable {
     /// Token `color.role.accent`.
     case accent
@@ -433,6 +433,140 @@ extension DbfColorRole {
         case .textMuted: DbfTokens.DarkRoles.textMuted
         case .warning: DbfTokens.DarkRoles.warning
         case .warningSurface: DbfTokens.DarkRoles.warningSurface
+        }
+    }
+
+    /// The color of the role in light mode with more contrast.
+    var lightWithMoreContrast: Color {
+        switch self {
+        case .accent: DbfTokens.LightRolesMoreContrast.accent
+        case .action: DbfTokens.LightRolesMoreContrast.action
+        case .actionHover: DbfTokens.LightRolesMoreContrast.actionHover
+        case .background: DbfTokens.LightRolesMoreContrast.background
+        case .border: DbfTokens.LightRolesMoreContrast.border
+        case .borderControl: DbfTokens.LightRolesMoreContrast.borderControl
+        case .calmLink: DbfTokens.LightRolesMoreContrast.calmLink
+        case .calmLinkHover: DbfTokens.LightRolesMoreContrast.calmLinkHover
+        case .calmLinkVisited: DbfTokens.LightRolesMoreContrast.calmLinkVisited
+        case .codeAttribute: DbfTokens.LightRolesMoreContrast.codeAttribute
+        case .codeKeyword: DbfTokens.LightRolesMoreContrast.codeKeyword
+        case .codeName: DbfTokens.LightRolesMoreContrast.codeName
+        case .codeOwnName: DbfTokens.LightRolesMoreContrast.codeOwnName
+        case .codeValue: DbfTokens.LightRolesMoreContrast.codeValue
+        case .emphasisAction: DbfTokens.LightRolesMoreContrast.emphasisAction
+        case .emphasisActionHover: DbfTokens.LightRolesMoreContrast.emphasisActionHover
+        case .emphasisFocusInText: DbfTokens.LightRolesMoreContrast.emphasisFocusInText
+        case .emphasisLink: DbfTokens.LightRolesMoreContrast.emphasisLink
+        case .emphasisMarker: DbfTokens.LightRolesMoreContrast.emphasisMarker
+        case .emphasisOnAction: DbfTokens.LightRolesMoreContrast.emphasisOnAction
+        case .emphasisOnFocusInText: DbfTokens.LightRolesMoreContrast.emphasisOnFocusInText
+        case .emphasisOrnament: DbfTokens.LightRolesMoreContrast.emphasisOrnament
+        case .emphasisRing: DbfTokens.LightRolesMoreContrast.emphasisRing
+        case .emphasisShadow: DbfTokens.LightRolesMoreContrast.emphasisShadow
+        case .emphasisText: DbfTokens.LightRolesMoreContrast.emphasisText
+        case .error: DbfTokens.LightRolesMoreContrast.error
+        case .errorSurface: DbfTokens.LightRolesMoreContrast.errorSurface
+        case .focusInText: DbfTokens.LightRolesMoreContrast.focusInText
+        case .focusInner: DbfTokens.LightRolesMoreContrast.focusInner
+        case .focusOuter: DbfTokens.LightRolesMoreContrast.focusOuter
+        case .heading: DbfTokens.LightRolesMoreContrast.heading
+        case .important: DbfTokens.LightRolesMoreContrast.important
+        case .importantSurface: DbfTokens.LightRolesMoreContrast.importantSurface
+        case .info: DbfTokens.LightRolesMoreContrast.info
+        case .infoSurface: DbfTokens.LightRolesMoreContrast.infoSurface
+        case .link: DbfTokens.LightRolesMoreContrast.link
+        case .linkHover: DbfTokens.LightRolesMoreContrast.linkHover
+        case .linkVisited: DbfTokens.LightRolesMoreContrast.linkVisited
+        case .marker: DbfTokens.LightRolesMoreContrast.marker
+        case .onAccent: DbfTokens.LightRolesMoreContrast.onAccent
+        case .onAction: DbfTokens.LightRolesMoreContrast.onAction
+        case .onFocusInText: DbfTokens.LightRolesMoreContrast.onFocusInText
+        case .onSelected: DbfTokens.LightRolesMoreContrast.onSelected
+        case .onSelectedDisabled: DbfTokens.LightRolesMoreContrast.onSelectedDisabled
+        case .ornament: DbfTokens.LightRolesMoreContrast.ornament
+        case .ornamentText: DbfTokens.LightRolesMoreContrast.ornamentText
+        case .selected: DbfTokens.LightRolesMoreContrast.selected
+        case .selectedDisabled: DbfTokens.LightRolesMoreContrast.selectedDisabled
+        case .selectedHover: DbfTokens.LightRolesMoreContrast.selectedHover
+        case .shadow: DbfTokens.LightRolesMoreContrast.shadow
+        case .success: DbfTokens.LightRolesMoreContrast.success
+        case .successSurface: DbfTokens.LightRolesMoreContrast.successSurface
+        case .surfaceCalm: DbfTokens.LightRolesMoreContrast.surfaceCalm
+        case .surfaceCode: DbfTokens.LightRolesMoreContrast.surfaceCode
+        case .surfaceDisabled: DbfTokens.LightRolesMoreContrast.surfaceDisabled
+        case .surfaceEmphasis: DbfTokens.LightRolesMoreContrast.surfaceEmphasis
+        case .surfaceRaised: DbfTokens.LightRolesMoreContrast.surfaceRaised
+        case .text: DbfTokens.LightRolesMoreContrast.text
+        case .textMuted: DbfTokens.LightRolesMoreContrast.textMuted
+        case .warning: DbfTokens.LightRolesMoreContrast.warning
+        case .warningSurface: DbfTokens.LightRolesMoreContrast.warningSurface
+        }
+    }
+
+    /// The color of the role in dark mode with more contrast.
+    var darkWithMoreContrast: Color {
+        switch self {
+        case .accent: DbfTokens.DarkRolesMoreContrast.accent
+        case .action: DbfTokens.DarkRolesMoreContrast.action
+        case .actionHover: DbfTokens.DarkRolesMoreContrast.actionHover
+        case .background: DbfTokens.DarkRolesMoreContrast.background
+        case .border: DbfTokens.DarkRolesMoreContrast.border
+        case .borderControl: DbfTokens.DarkRolesMoreContrast.borderControl
+        case .calmLink: DbfTokens.DarkRolesMoreContrast.calmLink
+        case .calmLinkHover: DbfTokens.DarkRolesMoreContrast.calmLinkHover
+        case .calmLinkVisited: DbfTokens.DarkRolesMoreContrast.calmLinkVisited
+        case .codeAttribute: DbfTokens.DarkRolesMoreContrast.codeAttribute
+        case .codeKeyword: DbfTokens.DarkRolesMoreContrast.codeKeyword
+        case .codeName: DbfTokens.DarkRolesMoreContrast.codeName
+        case .codeOwnName: DbfTokens.DarkRolesMoreContrast.codeOwnName
+        case .codeValue: DbfTokens.DarkRolesMoreContrast.codeValue
+        case .emphasisAction: DbfTokens.DarkRolesMoreContrast.emphasisAction
+        case .emphasisActionHover: DbfTokens.DarkRolesMoreContrast.emphasisActionHover
+        case .emphasisFocusInText: DbfTokens.DarkRolesMoreContrast.emphasisFocusInText
+        case .emphasisLink: DbfTokens.DarkRolesMoreContrast.emphasisLink
+        case .emphasisMarker: DbfTokens.DarkRolesMoreContrast.emphasisMarker
+        case .emphasisOnAction: DbfTokens.DarkRolesMoreContrast.emphasisOnAction
+        case .emphasisOnFocusInText: DbfTokens.DarkRolesMoreContrast.emphasisOnFocusInText
+        case .emphasisOrnament: DbfTokens.DarkRolesMoreContrast.emphasisOrnament
+        case .emphasisRing: DbfTokens.DarkRolesMoreContrast.emphasisRing
+        case .emphasisShadow: DbfTokens.DarkRolesMoreContrast.emphasisShadow
+        case .emphasisText: DbfTokens.DarkRolesMoreContrast.emphasisText
+        case .error: DbfTokens.DarkRolesMoreContrast.error
+        case .errorSurface: DbfTokens.DarkRolesMoreContrast.errorSurface
+        case .focusInText: DbfTokens.DarkRolesMoreContrast.focusInText
+        case .focusInner: DbfTokens.DarkRolesMoreContrast.focusInner
+        case .focusOuter: DbfTokens.DarkRolesMoreContrast.focusOuter
+        case .heading: DbfTokens.DarkRolesMoreContrast.heading
+        case .important: DbfTokens.DarkRolesMoreContrast.important
+        case .importantSurface: DbfTokens.DarkRolesMoreContrast.importantSurface
+        case .info: DbfTokens.DarkRolesMoreContrast.info
+        case .infoSurface: DbfTokens.DarkRolesMoreContrast.infoSurface
+        case .link: DbfTokens.DarkRolesMoreContrast.link
+        case .linkHover: DbfTokens.DarkRolesMoreContrast.linkHover
+        case .linkVisited: DbfTokens.DarkRolesMoreContrast.linkVisited
+        case .marker: DbfTokens.DarkRolesMoreContrast.marker
+        case .onAccent: DbfTokens.DarkRolesMoreContrast.onAccent
+        case .onAction: DbfTokens.DarkRolesMoreContrast.onAction
+        case .onFocusInText: DbfTokens.DarkRolesMoreContrast.onFocusInText
+        case .onSelected: DbfTokens.DarkRolesMoreContrast.onSelected
+        case .onSelectedDisabled: DbfTokens.DarkRolesMoreContrast.onSelectedDisabled
+        case .ornament: DbfTokens.DarkRolesMoreContrast.ornament
+        case .ornamentText: DbfTokens.DarkRolesMoreContrast.ornamentText
+        case .selected: DbfTokens.DarkRolesMoreContrast.selected
+        case .selectedDisabled: DbfTokens.DarkRolesMoreContrast.selectedDisabled
+        case .selectedHover: DbfTokens.DarkRolesMoreContrast.selectedHover
+        case .shadow: DbfTokens.DarkRolesMoreContrast.shadow
+        case .success: DbfTokens.DarkRolesMoreContrast.success
+        case .successSurface: DbfTokens.DarkRolesMoreContrast.successSurface
+        case .surfaceCalm: DbfTokens.DarkRolesMoreContrast.surfaceCalm
+        case .surfaceCode: DbfTokens.DarkRolesMoreContrast.surfaceCode
+        case .surfaceDisabled: DbfTokens.DarkRolesMoreContrast.surfaceDisabled
+        case .surfaceEmphasis: DbfTokens.DarkRolesMoreContrast.surfaceEmphasis
+        case .surfaceRaised: DbfTokens.DarkRolesMoreContrast.surfaceRaised
+        case .text: DbfTokens.DarkRolesMoreContrast.text
+        case .textMuted: DbfTokens.DarkRolesMoreContrast.textMuted
+        case .warning: DbfTokens.DarkRolesMoreContrast.warning
+        case .warningSurface: DbfTokens.DarkRolesMoreContrast.warningSurface
         }
     }
 }

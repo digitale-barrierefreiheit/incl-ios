@@ -10,12 +10,12 @@ import SwiftUI
 ///     DbfButton("Entwurf speichern", variant: .secondary) { model.save() }
 /// }
 /// ```
+///
+/// The hints of toggle buttons stand below the whole row. If several of them have the same one, it stands
+/// there once.
 public struct DbfActions<Content: View>: View {
     /// The buttons.
     private let content: Content
-
-    /// The room between two buttons.
-    @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space4
 
     /// Groups buttons.
     ///
@@ -24,13 +24,11 @@ public struct DbfActions<Content: View>: View {
         self.content = content()
     }
 
-    /// The buttons in a row or in a column.
-    ///
-    /// In a row, each of them is as wide as its words need, also if it would fill a line of its own.
+    /// The buttons in their row, which finds their hints before it shows them.
     public var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: gap) { content }.fixedSize(horizontal: true, vertical: false)
-            VStack(alignment: .leading, spacing: gap) { content }
+        Group(subviews: content) { buttons in
+            ButtonRow { content }
+                .environment(\.hintsBelowRow, buttons.compactMap(\.containerValues.visibleHint))
         }
     }
 }
