@@ -20,7 +20,7 @@ extension XCUIApplication {
         let example = descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", Self.examplePrefix))
             .firstMatch
-        XCTAssert(example.waitForExistence(timeout: 10), "There is no example on the screen.")
+        XCTAssert(example.waitForExistence(timeout: .patience), "There is no example on the screen.")
         return String(example.identifier.dropFirst(Self.examplePrefix.count))
     }
 
@@ -44,17 +44,33 @@ extension XCUIApplication {
         }
     }
 
+    /// Goes on to an example that stands behind the one on the screen.
+    ///
+    /// - Parameter name: The name of the example.
+    func goOn(to name: String) {
+        while exampleName != name, nextButton.isEnabled { nextButton.tap() }
+    }
+
     /// Shows the example part by part, if it is higher than the screen.
     ///
     /// - Parameter visit: What happens with each part while it is on the screen.
     /// - Throws: Whatever a visit throws.
     func visitParts(_ visit: () throws -> Void) rethrows {
-        var end = CGFloat.infinity
-        while endOfExample < end {
-            end = endOfExample
-            try visit()
-            if end > frame.maxY { scrollOn() }
-        }
+        try visit()
+        while endOfExample > frame.maxY, showsNextPart() { try visit() }
+    }
+
+    /// Moves the page up until people see the next part of the example.
+    ///
+    /// On a busy machine, the movement of a finger sometimes gets lost. It is repeated then, and the test
+    /// fails if the page stays where it is. Otherwise nobody would notice that the rest is missing.
+    ///
+    /// - Returns: Whether the page has moved.
+    private func showsNextPart() -> Bool {
+        let end = endOfExample
+        for _ in 0..<3 where endOfExample == end { scrollOn() }
+        XCTAssertLessThan(endOfExample, end, "The end of the example stays below the screen.")
+        return endOfExample < end
     }
 
     /// Takes a picture of the example, or of the part of it that is on the screen.

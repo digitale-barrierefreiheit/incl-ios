@@ -9,6 +9,7 @@ struct ViewingMenu: View {
     var body: some View {
         Menu("Darstellung", systemImage: "textformat.size") {
             Toggle("Dunkler Modus", isOn: $viewing.isDark)
+            Toggle("Mehr Kontrast", isOn: $viewing.hasMoreContrast)
             Toggle("Sehr große Schrift", isOn: $viewing.isTextLarge)
             Toggle("Von rechts nach links", isOn: $viewing.isRightToLeft)
         }

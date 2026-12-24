@@ -7,7 +7,7 @@ import Testing
 struct CardLookTests {
     /// Words on a card take the colors of its own surface, also if the list stands on another one.
     @Test func setsTheColorsOfItsWords() {
-        #expect(CardLook.plain(hasMoreContrast: false).ground == .page)
+        #expect(CardLook.plain.ground == .page)
         #expect(CardLook.link(.held, hasMoreContrast: false).ground == .page)
         #expect(CardLook.emphasis(isJoined: false, needsFrame: false).ground == .emphasis)
     }
@@ -17,9 +17,7 @@ struct CardLookTests {
     /// - Parameter hasMoreContrast: Whether people have asked their device for more contrast.
     @Test(arguments: [true, false])
     func staysCalmWhileNobodyTouchesIt(hasMoreContrast: Bool) {
-        #expect(
-            CardLook.link(.none, hasMoreContrast: hasMoreContrast) == .plain(hasMoreContrast: hasMoreContrast)
-        )
+        #expect(CardLook.link(.none, hasMoreContrast: hasMoreContrast) == .plain)
     }
 
     /// A card that is about to open casts a deeper shadow, and its frame takes the color of links.
@@ -33,11 +31,8 @@ struct CardLookTests {
         #expect(look.frameWidth == (attention == .held ? 2 : 1))
     }
 
-    /// With more contrast, the frame is dark already.
-    ///
-    /// It then grows under a pointer, too.
-    @Test func strengthensFramesForMoreContrast() {
-        #expect(CardLook.plain(hasMoreContrast: true).frame == Paint(.borderControl))
+    /// With more contrast, the frame is strong already and also grows under a pointer.
+    @Test func widensFramesForMoreContrast() {
         #expect(CardLook.link(.pointedAt, hasMoreContrast: true).frameWidth == 2)
     }
 
@@ -50,6 +45,6 @@ struct CardLookTests {
     /// An emphasis card has a frame only where its dark blue hardly stands out.
     @Test func framesEmphasisOnlyWhereNeeded() {
         #expect(CardLook.emphasis(isJoined: false, needsFrame: false).frame == .clear)
-        #expect(CardLook.emphasis(isJoined: false, needsFrame: true).frame == Paint(.borderControl))
+        #expect(CardLook.emphasis(isJoined: false, needsFrame: true).frame == Paint(.border))
     }
 }

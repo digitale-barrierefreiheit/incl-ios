@@ -46,8 +46,8 @@ private struct SurfaceColors: ViewModifier {
     /// The ground.
     let surface: DbfSurface
 
-    /// Light or dark mode.
-    @Environment(\.colorScheme) private var colorScheme
+    /// How people look at the colors.
+    @Environment(\.appearance) private var appearance
 
     /// Sets the colors of texts and of the controls of the system.
     ///
@@ -56,7 +56,7 @@ private struct SurfaceColors: ViewModifier {
     func body(content: Content) -> some View {
         content
             .foregroundStyle(.dbf(.text))
-            .tint(DbfColorRole.link.color(on: surface, in: colorScheme))
+            .tint(DbfColorRole.link.color(on: surface, in: appearance))
             .environment(\.dbfSurface, surface)
     }
 }

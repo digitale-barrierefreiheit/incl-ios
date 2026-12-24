@@ -22,16 +22,16 @@ package struct Contrast {
     ///   - foreground: The role of a text or a line.
     ///   - background: The role behind it.
     ///   - surface: The surface on which both are drawn.
-    ///   - colorScheme: Light or dark mode.
+    ///   - appearance: Light or dark mode, with or without more contrast.
     package init(
         of foreground: DbfColorRole,
         on background: DbfColorRole,
         surface: DbfSurface = .page,
-        colorScheme: ColorScheme
+        in appearance: Appearance
     ) {
         self.init(
-            of: foreground.color(on: surface, in: colorScheme),
-            on: background.color(on: surface, in: colorScheme)
+            of: foreground.color(on: surface, in: appearance),
+            on: background.color(on: surface, in: appearance)
         )
     }
 

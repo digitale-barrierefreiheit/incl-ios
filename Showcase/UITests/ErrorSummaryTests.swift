@@ -27,24 +27,25 @@ final class ErrorSummaryTests: XCTestCase {
     /// The summary appears at once and names what has happened.
     func testNamesTheErrors() {
         let app = sentForm()
-        let title = app.element(named: "Fehler: Deine Anmeldung wurde nicht gesendet.")
-        XCTAssert(title.waitForExistence(timeout: 5))
-        XCTAssert(title.isHittable)
+        XCTAssert(app.element(named: "Fehler: Deine Anmeldung wurde nicht gesendet.").comesIntoView())
     }
 
-    /// The first error leads into its field, where people can write at once.
+    /// The first error leads into its field, where people can write at once and which the keyboard leaves
+    /// free.
     func testLeadsToATextField() {
         let app = sentForm()
         app.element(.button, named: Self.emailError).tap()
         app.write("lea@example.org")
-        XCTAssertEqual(app.element(.textField, named: "E-Mail-Adresse").value as? String, "lea@example.org")
+        let field = app.element(.textField, named: "E-Mail-Adresse")
+        XCTAssertEqual(field.value as? String, "lea@example.org")
+        XCTAssert(field.comesIntoViewWithItsRing())
     }
 
     /// The second error shows the question to which it belongs.
     func testLeadsToAQuestion() {
         let app = sentForm()
         app.element(.button, named: Self.participationError).tap()
-        XCTAssert(app.element(named: "Vor Ort").isHittable)
+        XCTAssert(app.element(named: "Vor Ort").comesIntoView())
     }
 
     /// An error in a section leads into it, although a dropdown opens no keyboard that would show it.
@@ -52,7 +53,19 @@ final class ErrorSummaryTests: XCTestCase {
         let app = sentForm("form-sections", on: .form)
         app.element(.button, named: "Wähle dein Bundesland aus.").tap()
         let dropdown = app.element(.button, named: "In welchem Bundesland wohnst du?")
-        let isShown = NSPredicate(format: "isHittable == true")
-        wait(for: [expectation(for: isShown, evaluatedWith: dropdown)], timeout: 5)
+        XCTAssert(dropdown.comesIntoView())
+    }
+
+    /// Whoever corrects all errors sees at last that the form is sent, although its end moves up when the
+    /// summary disappears.
+    func testShowsThatTheFormIsSent() {
+        let app = sentForm()
+        app.element(.button, named: Self.emailError).tap()
+        app.write("lea@example.org\n")
+        app.element(named: "Vor Ort").tap()
+        let button = app.buttons["Anmeldung absenden"]
+        button.tap()
+        XCTAssert(app.element(named: "Erledigt: Deine Anmeldung wäre jetzt gesendet.").comesIntoView())
+        XCTAssert(button.comesIntoView())
     }
 }

@@ -5,7 +5,8 @@ import XCTest
 /// Those in light and in dark mode are for the manual. Those with very large text and from right to left show
 /// whether the components stand that.
 ///
-/// Each kind has a test of its own, because the system stops a test after a quarter of an hour.
+/// Each kind starts the app anew, and has a test of its own: one that has run for a quarter of an hour could
+/// not start the app again.
 @MainActor
 final class ScreenshotTests: XCTestCase {
     /// Takes the pictures in light mode.

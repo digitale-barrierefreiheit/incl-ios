@@ -62,7 +62,7 @@ public struct DbfTextArea: View {
 
     /// The question, the text area and the count below it.
     public var body: some View {
-        LabeledField(question: question, focus: $isFocused) {
+        LabeledField(question: question, focus: $isFocused) { _ in
             if isReadOnly {
                 ReadOnlyText(text: text, question: question)
             } else {
@@ -71,6 +71,7 @@ public struct DbfTextArea: View {
                         .modifier(KeyboardCloser(isFocused: $isFocused))
                     if let limit { CharacterCountText(text: text, limit: limit, isFocused: isFocused) }
                 }
+                .modifier(AboveKeyboard(text: text, isWriting: isFocused))
             }
         }
         .warnsDevelopers(

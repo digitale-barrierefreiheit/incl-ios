@@ -45,7 +45,12 @@ let package = Package(
 
 ### Accent color
 
-iOS draws some controls by itself, such as a calendar, and gives them the accent color of your app. Take the color of our links: `#11558E` for light and `#8CC4F0` for dark mode, as the color set `AccentColor` in your asset catalog.
+iOS draws some controls by itself, such as a calendar, and gives them the accent color of your app. Take the color of our links as the color set `AccentColor` in your asset catalog. Xcode shows the fields for more contrast as soon as you tick _High Contrast_.
+
+| Contrast | Light mode | Dark mode |
+| --- | --- | --- |
+| Usual | `#11558E` | `#8CC4F0` |
+| More | `#0D3F6B` | `#B8DFFE` |
 
 ### Until the first release
 
@@ -147,9 +152,11 @@ The online manual may not have the newest pages yet. They are in `docs/` of the 
 ## Good to know
 
 - **Pages** are a `ScrollView` with `.dbfSurface(.page)`. Never give a component a fixed height, because its texts grow with the text size of the device.
-- **Your own views** take the colors, texts and symbols of the design system: `.foregroundStyle(.dbf(.textMuted))`, `.dbfTextStyle(.body)`, `DbfSymbol(.captions)`. Colors fit light and dark mode and the surface on which they stand.
+- **Your own views** take the colors, texts and symbols of the design system: `.foregroundStyle(.dbf(.textMuted))`, `.dbfTextStyle(.body)`, `DbfSymbol(.captions)`. Colors adapt to light and dark mode and to the surface on which they stand, and get stronger for people who have asked for more contrast.
+- **Settings of your app** can offer more contrast and larger text. Set `.dbfMoreContrast(settings.hasMoreContrast)` and `.dbfLargerText(by: settings.textSteps)` on its root view. Both only add to what people have set on their device, and sheets and menus follow, too.
 - **Modifiers of SwiftUI** work as usual. `.keyboardType(_:)` and `.focused(_:equals:)` reach the text field, and `.disabled(true)` makes a component unavailable.
 - **Your app checks the answers** and passes on what is wrong. The components show it and tell VoiceOver.
+- **The page scrolls by itself** where people expect it: to the error summary after they have sent a form, to a notice that answers an action, and to the field in which they write, so that the keyboard does not cover it.
 - **Mistakes** show early: the compiler finds a field without a label. While you debug, the console warns, for example, about a field that is not available and does not say why. These warnings have the subsystem `org.digitale-barrierefreiheit.ui`.
 - **Words** that components bring themselves, such as „(freiwillig)“ or „Fehler:“, are German. Make German a language of your app, so that the words of the system beside them are German, too.
 - **Nothing leaves the device:** the library sends, loads and stores nothing. It depends on no other package.
@@ -158,7 +165,7 @@ The online manual may not have the newest pages yet. They are in `docs/` of the 
 
 ### Try it
 
-Open `Showcase/Showcase.xcodeproj` in Xcode and run it in a simulator. The app shows every component and every layout with examples. Its menu „Darstellung“ turns on dark mode, very large text and the direction from right to left.
+Open `Showcase/Showcase.xcodeproj` in Xcode and run it in a simulator. The app shows every component and every layout with examples. Its menu „Darstellung“ turns on dark mode, more contrast, very large text and the direction from right to left.
 
 ### Change it
 

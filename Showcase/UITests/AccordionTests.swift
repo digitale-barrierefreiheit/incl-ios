@@ -16,9 +16,9 @@ final class AccordionTests: XCTestCase {
     func testClosesTheFormerSection() {
         let example = XCUIApplication.launched(at: .catalog(.accordion)).example("accordion-questions")
         let openText = example.element(.staticText, named: Self.formerAnswer)
-        XCTAssert(openText.waitForExistence(timeout: 5))
+        XCTAssert(openText.waitForExistence(timeout: .patience))
         example.element(named: Self.lastQuestion).tap()
-        XCTAssert(example.element(.staticText, named: Self.lastAnswer).waitForExistence(timeout: 5))
+        XCTAssert(example.element(.staticText, named: Self.lastAnswer).waitForExistence(timeout: .patience))
         XCTAssertFalse(openText.exists)
     }
 
@@ -27,7 +27,7 @@ final class AccordionTests: XCTestCase {
         let example = XCUIApplication.launched(at: .catalog(.accordion)).example("accordion-multiple")
         example.element(named: "Transkript").tap()
         for text in ["Alles zum Nachlesen", "Text zum Mitlesen", "Beschreibung zum Hören"] {
-            XCTAssert(example.element(.staticText, named: text).waitForExistence(timeout: 5), text)
+            XCTAssert(example.element(.staticText, named: text).waitForExistence(timeout: .patience), text)
         }
     }
 
@@ -41,7 +41,7 @@ final class AccordionTests: XCTestCase {
         app.scroll(to: title)
         let place = title.frame.minY
         title.tap()
-        XCTAssert(example.element(.staticText, named: Self.lastAnswer).waitForExistence(timeout: 5))
+        XCTAssert(example.element(.staticText, named: Self.lastAnswer).waitForExistence(timeout: .patience))
         XCTAssertEqual(title.frame.minY, place, accuracy: 1)
     }
 }

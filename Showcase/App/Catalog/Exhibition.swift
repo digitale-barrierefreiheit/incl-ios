@@ -17,7 +17,8 @@ struct Exhibition: View {
 
     /// The example, below the button that leads to the next one.
     ///
-    /// The button stands outside of the example, so that its picture does not show it.
+    /// The button stands outside of the example, so that its picture does not show it. Around both is the
+    /// color of a page, but no surface: that would change the buttons which the system draws in its bars.
     var body: some View {
         Group(subviews: pages) { examples in
             VStack(alignment: .leading, spacing: 0) {
@@ -27,7 +28,7 @@ struct Exhibition: View {
                 examples[position]
             }
         }
-        .dbfSurface(.page)
+        .background(.dbf(.background))
         .environment(\.isExampleAlone, true)
         .preferredColorScheme(mode == .dark ? .dark : .light)
     }

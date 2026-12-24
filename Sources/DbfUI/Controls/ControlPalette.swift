@@ -11,6 +11,9 @@ struct ControlPalette: Equatable {
     /// The color of the frame.
     var frame = Paint.clear
 
-    /// The width of the frame, which grows inward.
+    /// The width of the frame.
     var frameWidth = DbfTokens.Sizes.borderControl
+
+    /// The color of a second line inside the frame, which sets the frame apart from the fill.
+    var innerLine = Paint.clear
 }

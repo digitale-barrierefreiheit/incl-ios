@@ -48,14 +48,17 @@ public struct DbfNavigation<Value: Hashable, Content: View>: View {
 
     /// The bar or sidebar of the system, and the chosen area.
     ///
-    /// VoiceOver says which one it is.
+    /// VoiceOver says which one it is. Only its name in the bar takes the color of links. The page keeps the
+    /// accent color of the app, so that the system draws its controls as usual.
     public var body: some View {
         TabView(selection: $selection[orFirstOf: areas]) {
             ForEach(destinations, id: \.value) { destination in
                 Tab(value: destination.value) {
-                    content(destination.value).background {
-                        if #unavailable(iOS 26) { ReadableTabBar() }
-                    }
+                    content(destination.value)
+                        .tint(nil)
+                        .background {
+                            if #unavailable(iOS 26) { ReadableTabBar() }
+                        }
                 } label: {
                     Label {
                         Text(destination.label)

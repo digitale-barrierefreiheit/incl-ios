@@ -22,6 +22,9 @@ extension DbfTokens {
         /// Token `color.role.border-control`.
         public static let borderControl = Colors.neutral400
 
+        /// Token `color.role.border-disabled`.
+        public static let borderDisabled = Colors.neutral700
+
         /// Links on the calm surface (navy in light mode: 7:1 on pale blue).
         ///
         /// Token `color.role.calm-link`.
@@ -57,6 +60,9 @@ extension DbfTokens {
         /// Token `color.role.emphasis-action-hover`.
         public static let emphasisActionHover = Colors.blue200
 
+        /// Token `color.role.emphasis-border`.
+        public static let emphasisBorder = Colors.blueMuted600
+
         /// Token `color.role.emphasis-focus-in-text`.
         public static let emphasisFocusInText = Colors.brandYellow
 
@@ -85,6 +91,9 @@ extension DbfTokens {
 
         /// Token `color.role.emphasis-text`.
         public static let emphasisText = Colors.neutral0
+
+        /// Token `color.role.emphasis-text-disabled`.
+        public static let emphasisTextDisabled = Colors.neutral300
 
         /// Token `color.role.error`.
         public static let error = Colors.red300
@@ -193,6 +202,9 @@ extension DbfTokens {
 
         /// Token `color.role.text`.
         public static let text = Colors.brandGrayLight
+
+        /// Token `color.role.text-disabled`.
+        public static let textDisabled = Colors.neutral300
 
         /// Token `color.role.text-muted`.
         public static let textMuted = Colors.neutral300

@@ -29,7 +29,7 @@ struct FieldStateTests {
     func staysGrayWhileUnavailable(hasError: Bool) {
         let palette = FieldState(isEnabled: false, hasError: hasError).palette
         #expect(palette.fill == Paint(.surfaceDisabled))
-        #expect(palette.frame == Paint(.border))
+        #expect(palette.frame == Paint(.borderDisabled))
         #expect(FieldState(isEnabled: false, hasError: hasError, isTouched: true).palette == palette)
     }
 }

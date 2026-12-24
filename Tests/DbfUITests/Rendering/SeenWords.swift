@@ -7,6 +7,9 @@ struct SeenWords {
     /// Whether there are words, and dots do not take the place of any of them.
     let areWhole: Bool
 
+    /// How many letters each line has, together with the hyphen that the system has set at its end.
+    let lettersInLines: [Int]
+
     /// Looks at the words of a view.
     ///
     /// - Parameters:
@@ -23,6 +26,7 @@ struct SeenWords {
             _ = UIGraphicsImageRenderer(size: CGSize(width: 1, height: 1)).image { draw($0.cgContext) }
         }
         areWhole = !memory.texts.isEmpty && !memory.texts.contains(where: \.layout.isTruncated)
+        lettersInLines = memory.texts.flatMap(\.layout).map { line in line.joined().count }
     }
 }
 

@@ -10,12 +10,11 @@ struct NoticePage: View {
                 DbfNotice(.error, title: "Der Antrag wurde nicht gesendet.") {
                     Text("Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten.")
                 } actions: {
-                    DbfButton("Noch einmal senden", variant: .secondary) {
-                        DbfNoticeType.success.announce("Dein Antrag ist angekommen.")
-                    }
+                    DbfButton("Noch einmal senden", variant: .secondary) {}
                 }
             }
             Example("Alle Arten", name: "notice-types") { NoticeTypes() }
+            Example("Nach einer Aktion", name: "notice-answer") { ApplicationForm() }
         }
     }
 }

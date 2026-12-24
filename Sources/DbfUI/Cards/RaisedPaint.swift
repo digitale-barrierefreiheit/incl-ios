@@ -14,7 +14,7 @@ struct RaisedPaint: ShapeStyle {
     /// How far the shadow reaches out below the surface.
     let depth: CGFloat
 
-    /// Finds the colors for the mode of the device and the surface below a view.
+    /// Finds the colors for the mode and the contrast of the device and for the surface below a view.
     ///
     /// - Parameter environment: What the view knows about its surroundings.
     /// - Returns: The color with its shadow.

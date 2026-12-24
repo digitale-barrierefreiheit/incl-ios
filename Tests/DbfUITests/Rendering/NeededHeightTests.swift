@@ -21,7 +21,11 @@ struct NeededHeightTests {
     /// Controls keep all lines.
     @Test func keepsTheLinesOfControls() {
         expectNeededHeight(of: DbfButton(Self.words) {})
+        expectNeededHeight(of: DbfButton("Ja", disabledReason: Self.words) {})
         expectNeededHeight(of: DbfToggleButton(Self.words, isOn: .constant(true)))
+        expectNeededHeight(
+            of: DbfActions { DbfToggleButton("Fett", isOn: .constant(true), hint: Self.words) }
+        )
         expectNeededHeight(of: DbfSwitch(Self.words, isOn: .constant(true)))
         expectNeededHeight(
             of: DbfSegmentedButton(

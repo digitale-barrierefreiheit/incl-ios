@@ -9,6 +9,9 @@ struct ChoiceState: Equatable {
     /// Whether a finger or a pointer is on the control.
     var isTouched = false
 
+    /// Whether people have asked for more contrast.
+    var hasMoreContrast = false
+
     /// The colors of the control.
     var palette: ControlPalette {
         guard isEnabled else { return unavailablePalette }
@@ -26,13 +29,17 @@ struct ChoiceState: Equatable {
 
     /// The colors below a finger or a pointer.
     ///
-    /// The frame takes the color of texts and doubles.
+    /// The frame takes the color of texts and doubles. With more contrast, it hardly stands out from the
+    /// fill of a control that is on. There a second line in the color of the words shows instead that the
+    /// control answers.
     private var touchedPalette: ControlPalette {
-        ControlPalette(
+        let needsSecondLine = isOn && hasMoreContrast
+        return ControlPalette(
             words: isOn ? .onSelected : .text,
             fill: isOn ? Paint(.selectedHover) : Paint(.text, opacity: DbfTokens.Tint.hover),
             frame: Paint(.text),
-            frameWidth: 2 * DbfTokens.Sizes.borderControl
+            frameWidth: (needsSecondLine ? 1 : 2) * DbfTokens.Sizes.borderControl,
+            innerLine: needsSecondLine ? Paint(.onSelected) : .clear
         )
     }
 
@@ -41,9 +48,9 @@ struct ChoiceState: Equatable {
     /// One that is on stays filled.
     private var unavailablePalette: ControlPalette {
         ControlPalette(
-            words: isOn ? .onSelectedDisabled : .textMuted,
+            words: isOn ? .onSelectedDisabled : .textDisabled,
             fill: Paint(isOn ? .selectedDisabled : .surfaceDisabled),
-            frame: Paint(.border)
+            frame: Paint(.borderDisabled)
         )
     }
 }

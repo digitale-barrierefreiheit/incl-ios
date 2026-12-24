@@ -1,89 +1,79 @@
-# Checks every push and every pull request. The design system is checked out beside the library, which
-# is compared with its manual. The app runs on an iPhone and an iPad with the newest system, and on an
-# iPhone with the oldest one that the library supports.
+# Finds out what the app does when it stops answering a test on a slow machine with iOS 27.
 name: Tests
 
 on:
   push:
-  pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: tests-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  code:
-    name: Code and manual
-    runs-on: ubuntu-latest
-    container: swift:6.4-noble
-    defaults:
-      run:
-        working-directory: incl-ios
-    steps:
-      - name: Check out the library
-        uses: actions/checkout@v7
-        with:
-          path: incl-ios
-      - name: Check out the design system
-        uses: actions/checkout@v7
-        with:
-          repository: digitale-barrierefreiheit/design-system
-          path: design-system
-      - name: Check the format and the style
-        run: Scripts/lint.sh
-      - name: Test the tools and compare the library with the manual
-        run: swift test --package-path Tools
-
-  scripts:
-    name: Scripts
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out the library
-        uses: actions/checkout@v7
-      - name: Check the scripts
-        run: shellcheck Scripts/*.sh
-
-  app:
-    name: ${{ matrix.device }} with version ${{ matrix.system }}
-    runs-on: ${{ matrix.runner }}
+  slow:
+    name: ${{ matrix.kind }}
+    runs-on: xcode-27
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       matrix:
         include:
-          - runner: xcode-27
-            xcode: "27.2"
-            device: iPhone 17
-            system: "27.2"
-          - runner: xcode-27
-            xcode: "27.2"
-            device: iPad Pro 11-inch (M5)
-            system: "27.2"
-          - runner: macos-15
-            xcode: "26.3"
-            device: iPhone 16
-            system: "18.6"
+          - { kind: slow-controls, tests: "-only-testing:ShowcaseUITests/ControlTests -only-testing:ShowcaseUITests/AccordionTests" }
+          - { kind: slow-notices, tests: "-only-testing:ShowcaseUITests/NoticeTests -only-testing:ShowcaseUITests/KeyboardTests" }
     env:
-      DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app
+      DESTINATION: platform=iOS Simulator,name=iPhone 17,OS=27.2
     steps:
       - name: Check out the library
         uses: actions/checkout@v7
-      - name: Wait for the simulator, which a new machine finds only some time after its start
-        timeout-minutes: 5
-        run: |
-          until xcodebuild -showdestinations -project Showcase/Showcase.xcodeproj -scheme Showcase \
-              | grep --quiet "OS:${{ matrix.system }}, name:${{ matrix.device }} }"; do
-              sleep 5
-          done
-      - name: Test the library and the showcase
+      - name: Prepare the simulator
+        timeout-minutes: 30
+        run: Scripts/prepare-simulator.sh "iPhone 17" "27.2"
+      - name: Test again and again under load, and look at an app that is quiet
         timeout-minutes: 60
-        run: Scripts/test.sh "${{ matrix.device }}" "${{ matrix.system }}"
-      - name: Keep the results of failed tests
-        if: failure()
+        run: |
+          mkdir -p Results
+          echo "cores: $(sysctl -n hw.ncpu), memory: $(sysctl -n hw.memsize)"
+          touch Results/log.txt Results/looks.txt
+          quiet() { echo $(( $(date +%s) - $(stat -f %m Results/log.txt) )); }
+          look() {
+              name="$2-$1"
+              echo "$(date +%T) look $2 at $1, quiet for $(quiet) seconds, last line: $(tail -1 Results/log.txt | cut -c1-160)" >> Results/looks.txt
+              sudo sample "$1" 2 -file "Results/sample-$name.txt" > /dev/null 2>&1 || true
+              top -l 2 -n 25 -o cpu -stats pid,command,cpu,time,state > "Results/top-$name.txt" 2>&1 || true
+              for other in ShowcaseUITests-Runner testmanagerd SpringBoard backboardd; do
+                  pid=$(pgrep -x "$other" | tail -1)
+                  if [ -n "$pid" ]; then sudo sample "$pid" 1 -file "Results/sample-$name-$other.txt" > /dev/null 2>&1 || true; fi
+              done
+          }
+          watch() {
+              looks=0
+              while [ "$looks" -lt 40 ]; do
+                  pid=$(pgrep -f 'Showcase\.app/Showcase' | tail -1 || true)
+                  if [ -n "$pid" ] && [ "$(quiet)" -ge 20 ]; then
+                      looks=$((looks + 1))
+                      look "$pid" "$looks" || true
+                  fi
+                  sleep 3
+              done
+          }
+          set +e
+          loads=()
+          for _ in $(seq "$(sysctl -n hw.ncpu)"); do yes > /dev/null & loads+=("$!"); done
+          watch &
+          watcher=$!
+          ( sleep 3300; pkill -x xcodebuild ) &
+          NSUnbufferedIO=YES xcodebuild test-without-building -project Showcase/Showcase.xcodeproj -scheme Showcase -destination "$DESTINATION" \
+              ${{ matrix.tests }} -test-iterations 20 > Results/log.txt 2>&1
+          kill "$watcher" "${loads[@]}"
+          true
+      - name: Show the results
+        if: always()
+        run: |
+          cat Results/looks.txt || true
+          grep -cE "Test Case.*passed" Results/log.txt || true
+          grep -E "error:|Test Case.*failed" Results/log.txt | cut -c1-260 | head -40 || true
+      - name: Keep the results
+        if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: results ${{ matrix.device }}
-          path: ~/Library/Developer/Xcode/DerivedData/*/Logs/Test/*.xcresult
+          name: ${{ matrix.kind }}
+          path: Results

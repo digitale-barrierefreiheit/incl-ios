@@ -39,13 +39,17 @@ struct TextInput: View {
 
     /// The text field of the system.
     ///
-    /// It shows no placeholder, because that would vanish when people start to write.
+    /// It shows no placeholder, because that would vanish when people start to write. A single line needs no
+    /// room to the next one: iOS 18 adds it as long as the field is empty, and the field would get lower with
+    /// the first letter.
     @ViewBuilder private var input: some View {
         if let rows {
             TextField(text: $text, prompt: Text(verbatim: ""), axis: .vertical) { Text(question.label) }
-                .lineLimit(rows...)
+                .modifier(PageScrolling())
+                .modifier(RoomForRows(rows: rows))
         } else {
             TextField(text: $text, prompt: Text(verbatim: "")) { Text(question.label) }
+                .lineSpacing(0)
         }
     }
 }

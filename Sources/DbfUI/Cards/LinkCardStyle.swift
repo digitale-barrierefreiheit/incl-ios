@@ -25,13 +25,13 @@ private struct LinkCardFace: View {
     /// Whether a keyboard has moved the focus to the card.
     @Environment(\.isFocused) private var isFocused
 
-    /// Whether people have asked their device for more contrast.
-    @Environment(\.colorSchemeContrast) private var contrast
+    /// How people look at the colors.
+    @Environment(\.appearance) private var appearance
 
     /// The words on their surface.
     var body: some View {
         configuration.label
-            .modifier(CardSurface(look: .link(attention, hasMoreContrast: contrast == .increased)))
+            .modifier(CardSurface(look: .link(attention, hasMoreContrast: appearance.hasMoreContrast)))
     }
 
     /// How close somebody is to opening the card.

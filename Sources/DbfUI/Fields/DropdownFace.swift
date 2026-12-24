@@ -24,13 +24,19 @@ struct DropdownFace: View {
     var body: some View {
         arrangement {
             (chosen ?? Text(verbatim: Words.pleaseChoose))
-                .foregroundStyle(.dbf(isEnabled && chosen != nil ? .text : .textMuted))
+                .foregroundStyle(.dbf(color))
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
             DbfSymbol(.expand)
         }
         .modifier(FieldMargins())
         .modifier(FieldFrame(hasError: hasError, isTouched: isUnderPointer))
+    }
+
+    /// The color of the words, which step back as long as nothing is chosen.
+    private var color: DbfColorRole {
+        guard isEnabled else { return .textDisabled }
+        return chosen == nil ? .textMuted : .text
     }
 
     /// The symbol beside the words, or below them where a line has little room.

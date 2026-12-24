@@ -35,6 +35,14 @@ package struct StyledFont: DynamicProperty {
         InterFont(size: size, weight: weight).font
     }
 
+    /// The height of a text with several lines in this font.
+    ///
+    /// - Parameter lines: How many lines the text has.
+    /// - Returns: The height in points, with the room between the lines.
+    package func height(ofLines lines: Int) -> CGFloat {
+        typesetting.height(ofLines: lines, at: size)
+    }
+
     /// The font size in this window.
     var size: CGFloat {
         windowWidth == .regular

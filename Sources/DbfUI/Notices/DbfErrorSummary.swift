@@ -79,8 +79,12 @@ public struct DbfErrorSummary<Field: Hashable & Sendable>: View {
     public var body: some View {
         if !errors.isEmpty {
             VStack(alignment: .leading, spacing: gap) {
-                NoticeHeading(type: .error, title: title, titleStyle: isRoomScarce ? .noticeTitle : .heading4)
-                    .accessibilityFocused($isTitleRead)
+                NoticeHeading(
+                    type: .error,
+                    title: Text(title),
+                    titleStyle: isRoomScarce ? .noticeTitle : .heading4
+                )
+                .accessibilityFocused($isTitleRead)
                 ForEach(errors.all) { error in
                     ErrorLink(message: error.message) { lead(to: error.field) }
                 }

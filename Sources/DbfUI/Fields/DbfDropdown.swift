@@ -71,12 +71,12 @@ public struct DbfDropdown<Value: Hashable>: View {
 
     /// The question, and the field with the menu below it.
     public var body: some View {
-        LabeledField(question: question) {
+        LabeledField(question: question) { begin in
             Menu {
                 DropdownMenu(
                     question: question,
                     choices: choices,
-                    selection: $selection,
+                    selection: $selection.onChange(isSetting ? begin : LastAction.shared.forget),
                     hasRowForNothing: !isSetting
                 )
             } label: {

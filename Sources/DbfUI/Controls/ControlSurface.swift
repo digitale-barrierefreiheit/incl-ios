@@ -11,7 +11,9 @@ struct ControlSurface: ViewModifier {
     /// The size below which the control never shrinks.
     var smallestSize = CGSize(width: DbfTokens.Sizes.targetIos, height: DbfTokens.Sizes.targetIos)
 
-    /// Draws the surface behind the words and the frame around them.
+    /// Draws the surface behind the words and the frame around them, which grows inward.
+    ///
+    /// The second line begins below the frame, so that no gap shines through between them.
     ///
     /// - Parameter content: The words, with the room that they need on each side.
     /// - Returns: The control.
@@ -21,6 +23,11 @@ struct ControlSurface: ViewModifier {
             .padding(DbfTokens.Sizes.borderControl)
             .frame(minWidth: smallestSize.width, minHeight: smallestSize.height)
             .background { shape.fill(palette.fill) }
+            .overlay {
+                let hidden = palette.frameWidth / 2
+                shape.inset(by: hidden)
+                    .strokeBorder(palette.innerLine, lineWidth: hidden + DbfTokens.Sizes.borderControl)
+            }
             .overlay { shape.strokeBorder(palette.frame, lineWidth: palette.frameWidth) }
             .contentShape(Rectangle())
             .fadingColors(with: palette)

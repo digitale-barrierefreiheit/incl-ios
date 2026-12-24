@@ -12,6 +12,9 @@ struct HeadingPage: View {
                 DbfHeading("Anmeldung", level: .h3)
                 DbfHeading("Anreise", level: .h4)
             }
+            Example("Langes Wort", name: "heading-long-word") {
+                DbfHeading("Änderung des Behindertengleichstellungsgesetzes", level: .h1)
+            }
             Example("Dachzeile", name: "heading-kicker") {
                 VStack(alignment: .leading, spacing: DbfTokens.Sizes.space3) {
                     DbfKicker("Veranstaltung")

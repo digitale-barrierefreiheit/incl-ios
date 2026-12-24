@@ -108,7 +108,7 @@ public struct DbfSegmentedButton<Value: Hashable>: View {
             ) {
                 selection = $0
             }
-            ChoiceHints([question.hint] + choices.map(\.hint))
+            HintList([question.hint] + choices.map(\.hint))
         }
         .takingNeededHeight()
         .accessibilityElement(children: .contain)

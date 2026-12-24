@@ -8,10 +8,10 @@ struct NoticeHeading: View {
     let type: DbfNoticeType
 
     /// The words that take the place of the word for the type.
-    var label: LocalizedStringKey?
+    var label: Text?
 
     /// What has happened, in one sentence.
-    var title: LocalizedStringKey?
+    var title: Text?
 
     /// How the title is set.
     var titleStyle = DbfTextStyle.noticeTitle
@@ -23,7 +23,7 @@ struct NoticeHeading: View {
     var body: some View {
         VStack(alignment: .leading, spacing: gap) {
             NoticeLabel(type: type, word: word)
-            if let title { Text(title).dbfTextStyle(titleStyle) }
+            if let title { title.dbfTextStyle(titleStyle) }
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(spokenWords)
@@ -32,11 +32,11 @@ struct NoticeHeading: View {
 
     /// The word for the type, or the words that take its place.
     private var word: Text {
-        label.map { Text($0) } ?? Text(verbatim: type.word)
+        label ?? Text(verbatim: type.word)
     }
 
     /// The word and the title in one sentence, as VoiceOver says them when a notice appears.
     private var spokenWords: Text {
-        title.map { Words.remark(word, about: Text($0)) } ?? word
+        title.map { Words.remark(word, about: $0) } ?? word
     }
 }

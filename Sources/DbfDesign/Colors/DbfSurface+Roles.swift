@@ -2,6 +2,8 @@
 extension DbfSurface {
     /// The roles that take the place of others on a calm surface: links are darker there, and secondary text
     /// is as strong as running text.
+    ///
+    /// The words of what people cannot use stay gray, or it would look as if they could.
     private static let rolesOnCalm: [DbfColorRole: DbfColorRole] = [
         .background: .surfaceCalm,
         .link: .calmLink,
@@ -11,13 +13,16 @@ extension DbfSurface {
     ]
 
     /// The roles that take the place of others on an emphasis surface: texts and links are white there,
-    /// buttons are light blue, and what people cannot use has no fill, on which white words would vanish.
+    /// buttons are light blue, and lines are a quiet blue.
+    ///
+    /// What people cannot use has gray words and no fill, whose pale gray would glare there.
     private static let rolesOnEmphasis: [DbfColorRole: DbfColorRole] = [
         .action: .emphasisAction,
         .actionHover: .emphasisActionHover,
         .background: .surfaceEmphasis,
-        .border: .emphasisText,
+        .border: .emphasisBorder,
         .borderControl: .emphasisLink,
+        .borderDisabled: .emphasisBorder,
         .focusInText: .emphasisFocusInText,
         .heading: .emphasisText,
         .link: .emphasisLink,
@@ -31,6 +36,7 @@ extension DbfSurface {
         .shadow: .emphasisShadow,
         .surfaceDisabled: .surfaceEmphasis,
         .text: .emphasisText,
+        .textDisabled: .emphasisTextDisabled,
         .textMuted: .emphasisText,
     ]
 
@@ -44,13 +50,5 @@ extension DbfSurface {
         case .calm: Self.rolesOnCalm[role] ?? role
         case .emphasis: Self.rolesOnEmphasis[role] ?? role
         }
-    }
-
-    /// How strongly a role shows on this surface: separators only shine through an emphasis surface.
-    ///
-    /// - Parameter role: The role that a view asks for.
-    /// - Returns: An opacity from 0 to 1.
-    func opacity(of role: DbfColorRole) -> Double {
-        self == .emphasis && role == .border ? 0.35 : 1
     }
 }

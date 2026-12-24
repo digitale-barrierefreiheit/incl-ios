@@ -18,6 +18,13 @@ struct NoticeSizeTests {
         #expect(withActions.height - plain.height > DbfTokens.Sizes.targetIos)
     }
 
+    /// A notice that appears after an action is as large as one that is a part of the page.
+    @Test func takesNoMoreRoomAfterAnAction() {
+        let part = Measured(DbfNotice(.info, title: "Neu") { Text("Text") }).size
+        let answer = Measured(DbfNotice(.info, title: "Neu", announcement: .polite) { Text("Text") }).size
+        #expect(answer == part)
+    }
+
     /// An error summary without errors takes no room at all.
     @Test func hidesASummaryWithoutErrors() {
         #expect(Measured(EmptySummary()).size.height == 0)

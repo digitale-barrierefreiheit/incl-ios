@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Several possibilities as toggle buttons, side by side as long as they fit.
+/// Several possibilities as toggle buttons, side by side as long as they fit, with their hints.
 struct ToggleButtonRow<Value: Hashable>: View {
     /// The possibilities.
     let choices: [Choice<Value>]
@@ -14,28 +14,29 @@ struct ToggleButtonRow<Value: Hashable>: View {
     /// Whether the buttons show no check mark when they are on.
     let isCheckMarkHidden: Bool
 
-    /// The room between two buttons.
-    @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space4
+    /// How large the person reads.
+    @TextScale private var textScale: CGFloat
 
-    /// The room between the buttons and the hints below them.
-    @ScaledMetric(relativeTo: .body) private var hintGap = DbfTokens.Sizes.space2
-
-    /// The buttons, and their hints below them.
+    /// The buttons, each with its hint, and below them what several of them share.
     var body: some View {
-        VStack(alignment: .leading, spacing: hintGap) {
-            WrappingRow(gap: gap) {
-                ForEach(choices, id: \.value) { choice in
-                    ToggleButton(
-                        words: words(of: choice),
-                        isOn: $selection[contains: choice.value],
-                        spokenLabel: question.spoken(Text(choice.label)),
-                        hint: choice.hint
-                    )
-                    .disabled(choice.isDisabled)
-                }
+        WrappingRow(textScale: textScale) {
+            ForEach(choices, id: \.value) { choice in
+                ToggleButton(
+                    words: words(of: choice),
+                    isOn: $selection[contains: choice.value],
+                    spokenLabel: question.spoken(Text(choice.label)),
+                    hint: choice.hint
+                )
+                .disabled(choice.isDisabled)
+                HintList([choice.hint], except: sharedHints)
             }
-            ChoiceHints(choices.map(\.hint))
+            HintList(sharedHints)
         }
+    }
+
+    /// The hints that several possibilities have.
+    private var sharedHints: [LocalizedStringKey] {
+        HintList.shared(by: choices.map(\.hint))
     }
 
     /// What stands on a button.

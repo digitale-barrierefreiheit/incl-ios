@@ -6,18 +6,17 @@ struct NavigationPage: View {
     /// The area that people see.
     @State private var area = Area.events
 
-    /// A small app with three areas.
+    /// A small app with three areas, one of which has a button in the bar of its page.
     var body: some View {
         VStack {
             DbfNavigation(selection: $area, destinations: Area.allCases.map(\.destination)) { area in
-                ScrollView {
-                    DbfSection {
-                        DbfHeading(area.title, level: .h1)
-                        Text(area.summary)
-                        if area == .events { EventCards() }
+                if area == .contact {
+                    NavigationStack {
+                        AreaPage(area: area).toolbar { Button("Anrufen") {} }
                     }
+                } else {
+                    AreaPage(area: area)
                 }
-                .dbfSurface(.page)
             }
         }
         .exhibited(as: "navigation-areas")

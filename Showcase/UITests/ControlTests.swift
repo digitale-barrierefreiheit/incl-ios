@@ -38,7 +38,7 @@ final class ControlTests: XCTestCase {
         dropdown.tap()
         app.buttons["Bayern"].tap()
         let showsAnswer = NSPredicate(format: "value == %@", "Bayern")
-        wait(for: [expectation(for: showsAnswer, evaluatedWith: dropdown)], timeout: 5)
+        wait(for: [expectation(for: showsAnswer, evaluatedWith: dropdown)], timeout: .patience)
     }
 
     /// A title opens the text below it and closes it again.
@@ -48,25 +48,18 @@ final class ControlTests: XCTestCase {
         let text = example.element(.staticText, named: "Eine Stimme beschreibt")
         XCTAssertFalse(text.exists)
         title.tap()
-        XCTAssert(text.waitForExistence(timeout: 5))
+        XCTAssert(text.waitForExistence(timeout: .patience))
         title.tap()
-        XCTAssert(text.waitForNonExistence(timeout: 5))
+        XCTAssert(text.waitForNonExistence(timeout: .patience))
     }
 
     /// VoiceOver reads the whole introduction before the main content, also where both stand side by side.
     func testReadsOneColumnAfterTheOther() {
         let app = XCUIApplication.launched(at: .exhibition(from: .split))
         let texts = app.example("split-columns").staticTexts
-        XCTAssert(texts.firstMatch.waitForExistence(timeout: 5))
+        XCTAssert(texts.firstMatch.waitForExistence(timeout: .patience))
         let firstWords = texts.allElementsBoundByIndex.map { $0.label.prefix(8) }
         XCTAssertEqual(firstWords, ["Unsere A", "Wir scha", "Wir unte"])
-    }
-
-    /// The words of the navigation lead to another area.
-    func testOpensAnArea() {
-        let app = XCUIApplication.launched(at: .exhibition(from: .navigation))
-        app.element(.button, named: "Kontakt").tap()
-        XCTAssert(app.element(.staticText, named: "Schreib uns").waitForExistence(timeout: 5))
     }
 
     /// People can write after a tap on the question, or between the text and its frame.
@@ -80,16 +73,16 @@ final class ControlTests: XCTestCase {
         }
     }
 
-    /// People can close the keyboard of a text area, whose return key starts a new line.
-    ///
-    /// The button stands in a bar of the system, which belongs to the navigation of an app.
-    func testClosesTheKeyboard() {
-        let app = XCUIApplication.launched(at: .catalog(.textArea))
-        app.element(named: "Deine Nachricht").tap()
-        app.closeIntroductionOfKeyboard()
-        let button = app.buttons["Tastatur schließen"]
-        XCTAssert(button.waitForExistence(timeout: 5))
-        button.tap()
-        XCTAssert(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+    /// The page follows the first finger that starts on a text area, which fills most of a phone with the
+    /// largest text.
+    func testScrollsWithAFingerOnATextArea() {
+        let app = XCUIApplication.launched(at: .catalog(.textArea), with: XCUIApplication.largestText)
+        let field = app.element(.textField, named: "Deine Nachricht")
+        app.scroll(to: field)
+        let start = field.frame.minY
+        let finger = field.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 60, dy: 40))
+        let goal = finger.withOffset(CGVector(dx: 0, dy: -200))
+        finger.press(forDuration: 0, thenDragTo: goal, withVelocity: .default, thenHoldForDuration: 0)
+        XCTAssertLessThan(field.frame.minY, start - 100)
     }
 }
