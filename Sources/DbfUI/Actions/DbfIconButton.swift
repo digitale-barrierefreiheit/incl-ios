@@ -30,7 +30,7 @@ public struct DbfIconButton: View {
         self.action = action
     }
 
-    /// The symbol on a surface that is large enough for every finger.
+    /// The symbol in a circle that is large enough for every finger.
     public var body: some View {
         ActionButton(action: action) {
             Label {
@@ -38,9 +38,8 @@ public struct DbfIconButton: View {
             } icon: {
                 DbfSymbol(symbol.icon)
             }
-            .labelStyle(.iconOnly)
         }
-        .buttonStyle(.dbfQuiet)
+        .buttonStyle(IconButtonStyle())
         .accessibilityLabel(label)
         .help(label)
         .accessibilityHint(ifPresent: nil)

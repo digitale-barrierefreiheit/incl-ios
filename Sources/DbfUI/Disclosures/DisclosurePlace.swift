@@ -45,9 +45,3 @@ enum DisclosurePlace {
         self == .text
     }
 }
-
-/// What a disclosure learns from its surroundings.
-extension EnvironmentValues {
-    /// Where a disclosure stands.
-    @Entry var disclosurePlace: DisclosurePlace = .text
-}

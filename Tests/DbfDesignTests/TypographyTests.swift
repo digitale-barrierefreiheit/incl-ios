@@ -26,6 +26,13 @@ struct TypographyTests {
         #expect(weight.stronger == expected)
     }
 
+    /// A word that stands out has stronger letters than its neighbors, but is as large as they are.
+    @Test func emphasizesWords() {
+        let (word, neighbors) = (DbfTextStyle.small.typesetting.emphasized, DbfTextStyle.small.typesetting)
+        #expect(word.weight == .semibold)
+        #expect(word.narrowSize == neighbors.narrowSize)
+    }
+
     /// Only legal footnotes are smaller than 16 points.
     ///
     /// - Parameter style: The text style.
@@ -43,6 +50,14 @@ struct TypographyTests {
             #expect(smaller.narrowSize < larger.narrowSize)
             #expect(smaller.wideSize < larger.wideSize)
         }
+    }
+
+    /// The number of a goal is larger than the heading of its page.
+    @Test func setsNumbersLargest() {
+        let (number, heading) = (Typesetting.figure, DbfTextStyle.heading1.typesetting)
+        #expect(number.narrowSize > heading.narrowSize)
+        #expect(number.wideSize > heading.wideSize)
+        #expect(number.reference == heading.reference)
     }
 
     /// Headings of two levels that are equally large in narrow windows also grow in the same way.

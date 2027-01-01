@@ -14,6 +14,13 @@ struct Question {
     /// Whether people may leave the answer empty.
     var isOptional = false
 
+    /// The question without what is wrong with its answer.
+    var withoutError: Question {
+        var question = self
+        question.error = nil
+        return question
+    }
+
     /// The label as VoiceOver reads it: with the word for what is optional, and with the error message at the
     /// end.
     var spokenLabel: Text {

@@ -10,6 +10,9 @@ final class AccessibilityAuditTests: XCTestCase {
     /// `ControlSizeTests` measures this instead, and `ScreenshotTests` shows it.
     private static let checks = XCUIAccessibilityAuditType.all.subtracting([.dynamicType, .textClipped])
 
+    /// How far the page moves before the system tries again, as a share of the height of the screen.
+    private static let shortWay: CGFloat = 0.05
+
     /// Light mode has no barriers.
     ///
     /// - Throws: An error if the system cannot check the app.
@@ -24,32 +27,44 @@ final class AccessibilityAuditTests: XCTestCase {
         try checkExamples(in: .dark)
     }
 
-    /// Lets the system check every part of every example, because it only looks at what is on the screen.
+    /// Lets the system check every part of every example and of what opens from it, because it only looks at
+    /// what is on the screen.
     ///
     /// - Parameter mode: Whether the examples are light or dark.
     /// - Throws: An error if the system cannot check the app.
     private func checkExamples(in mode: Start.Mode) throws {
         continueAfterFailure = true
         let app = XCUIApplication.launched(at: .exhibition(mode: mode))
-        try app.visitExamples { example in
-            try XCTContext.runActivity(named: example) { _ in
-                try app.visitParts { try checkStage(of: app) }
+        try app.visitExamples { exhibit in
+            try XCTContext.runActivity(named: exhibit.name) { _ in
+                try exhibit.visitParts { try check(exhibit) }
             }
         }
     }
 
-    /// Lets the system check what is on the screen.
+    /// Lets the system check what is on the screen, if need be a little further down.
     ///
-    /// It also measures the contrast of elements of which only a piece is visible, and then takes the wrong
-    /// colors. They are complete in the part before or behind this one, and count there.
+    /// On iOS 27, the system never comes to an end with some pictures, and gives up after 15 seconds. It
+    /// would do so again as long as the page stands at the same place. What people have opened closes as soon
+    /// as the page moves, so there is no second try for it.
     ///
-    /// - Parameter app: The showcase with an example.
+    /// - Parameter exhibit: What the exhibition shows.
     /// - Throws: An error if the system cannot check the app.
-    private func checkStage(of app: XCUIApplication) throws {
-        let stage = app.stage
-        try app.performAccessibilityAudit(for: Self.checks) { issue in
-            guard issue.auditType == .contrast, let element = issue.element else { return false }
-            return !stage.contains(element.frame)
+    private func check(_ exhibit: Exhibit) throws {
+        do {
+            try findBarriers(in: exhibit)
+        } catch {
+            guard !exhibit.isOpened else { throw error }
+            exhibit.app.scrollOn(by: Self.shortWay)
+            try findBarriers(in: exhibit)
         }
+    }
+
+    /// Lets the system report every barrier that it finds on the screen, except for false alarms.
+    ///
+    /// - Parameter exhibit: What the exhibition shows.
+    /// - Throws: An error if the system cannot check the app.
+    private func findBarriers(in exhibit: Exhibit) throws {
+        try exhibit.app.performAccessibilityAudit(for: Self.checks) { try exhibit.isFalseAlarm($0) }
     }
 }

@@ -1,4 +1,4 @@
-import CoreGraphics
+import UIKit
 
 /// The room that a page has above the keyboard while people write.
 struct RoomAboveKeyboard {
@@ -22,8 +22,28 @@ struct RoomAboveKeyboard {
     /// - Returns: The first part for which there is room, together with what the bar covers below it. Nothing
     ///   if there is no room for any of them.
     func firstFitting(_ parts: [CGRect]) -> CGRect? {
-        parts
-            .map { CGRect(x: $0.minX, y: $0.minY, width: $0.width, height: $0.height + coveredHeight) }
-            .first { $0.height <= frame.height }
+        parts.map(withCoveredRoom).first { $0.height <= frame.height }
+    }
+
+    /// Adds what the bar covers below a part of the page, so that people see all of the part.
+    ///
+    /// - Parameter part: What people need to see.
+    /// - Returns: The part and the covered room.
+    func withCoveredRoom(_ part: CGRect) -> CGRect {
+        CGRect(x: part.minX, y: part.minY, width: part.width, height: part.height + coveredHeight)
+    }
+}
+
+/// The way to the room.
+extension RoomAboveKeyboard {
+    /// Measures the room of a page.
+    ///
+    /// - Parameter page: The page.
+    @MainActor
+    init(of page: UIScrollView) {
+        self.init(
+            frame: page.convert(page.bounds.inset(by: page.adjustedContentInset), to: nil),
+            bar: WrittenText(on: page)?.bar
+        )
     }
 }

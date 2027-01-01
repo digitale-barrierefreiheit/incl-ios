@@ -17,7 +17,18 @@ public enum DbfSurface: CaseIterable, Sendable {
 /// What a view knows about the ground below it.
 extension EnvironmentValues {
     /// The ground on which a view stands.
-    @Entry public var dbfSurface: DbfSurface = .page
+    ///
+    /// A popover or a sheet has a ground of its own, wherever it opens from.
+    public var dbfSurface: DbfSurface {
+        get { self[SurfaceKey.self] }
+        set { self[SurfaceKey.self] = newValue }
+    }
+}
+
+/// Names the ground for whatever stands on it.
+private struct SurfaceKey: PageBoundKey {
+    /// Everything stands on the ground of a page at first.
+    static let defaultValue = DbfSurface.page
 }
 
 /// Grounds for views.

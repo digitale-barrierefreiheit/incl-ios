@@ -17,6 +17,20 @@ struct DocCommentTests {
         )
     }
 
+    /// The numbers of decisions say nothing to people who use the library.
+    @Test func leavesOutDecisions() {
+        let comment = DocComment(
+            "The ring (D-021), a switch (D-081, proposed) and links (13.7 : 1; D-077) (`link`)."
+        )
+        #expect(comment.paragraphs == ["The ring, a switch and links (13.7 : 1) (`link`)."])
+    }
+
+    /// Who has judged something, and when, says nothing to them either.
+    @Test func leavesOutJudgments() {
+        let comment = DocComment("It looked like a plate (somebody, 2026-12-19). It is 2 px (4 px) wide.")
+        #expect(comment.paragraphs == ["It looked like a plate. It is 2 px (4 px) wide."])
+    }
+
     /// No line is longer than the format of the project allows.
     @Test func breaksLongLines() {
         let comment = DocComment(String(repeating: "word ", count: 100)).source(indentation: "    ")

@@ -13,14 +13,14 @@ struct ChoiceState: Equatable {
     var hasMoreContrast = false
 
     /// The colors of the control.
-    var palette: ControlPalette {
+    var palette: Palette {
         guard isEnabled else { return unavailablePalette }
         return isTouched ? touchedPalette : restingPalette
     }
 
     /// The colors while nobody touches the control.
-    private var restingPalette: ControlPalette {
-        ControlPalette(
+    private var restingPalette: Palette {
+        Palette(
             words: isOn ? .onSelected : .text,
             fill: isOn ? Paint(.selected) : .clear,
             frame: Paint(.borderControl)
@@ -32,9 +32,9 @@ struct ChoiceState: Equatable {
     /// The frame takes the color of texts and doubles. With more contrast, it hardly stands out from the
     /// fill of a control that is on. There a second line in the color of the words shows instead that the
     /// control answers.
-    private var touchedPalette: ControlPalette {
+    private var touchedPalette: Palette {
         let needsSecondLine = isOn && hasMoreContrast
-        return ControlPalette(
+        return Palette(
             words: isOn ? .onSelected : .text,
             fill: isOn ? Paint(.selectedHover) : Paint(.text, opacity: DbfTokens.Tint.hover),
             frame: Paint(.text),
@@ -46,8 +46,8 @@ struct ChoiceState: Equatable {
     /// The gray colors of a control that people cannot use.
     ///
     /// One that is on stays filled.
-    private var unavailablePalette: ControlPalette {
-        ControlPalette(
+    private var unavailablePalette: Palette {
+        Palette(
             words: isOn ? .onSelectedDisabled : .textDisabled,
             fill: Paint(isOn ? .selectedDisabled : .surfaceDisabled),
             frame: Paint(.borderDisabled)

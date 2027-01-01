@@ -55,4 +55,11 @@ struct RoundedEndsTests {
         #expect(path.contains(CGPoint(x: 199, y: 30)))
         #expect(!path.contains(CGPoint(x: 199, y: 1)))
     }
+
+    /// A small label is less round than a button, so that its ends do not cut into words on two lines.
+    @Test func takesASmallerRadius() {
+        let path = RoundedEnds(.trailing, radius: 10).path(in: bounds)
+        #expect(path.contains(CGPoint(x: 199, y: 12)))
+        #expect(!path.contains(CGPoint(x: 199, y: 1)))
+    }
 }

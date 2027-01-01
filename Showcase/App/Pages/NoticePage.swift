@@ -14,6 +14,7 @@ struct NoticePage: View {
                 }
             }
             Example("Alle Arten", name: "notice-types") { NoticeTypes() }
+            Example("Nach dem Löschen", name: "notice-deleted") { FileList() }
             Example("Nach einer Aktion", name: "notice-answer") { ApplicationForm() }
         }
     }

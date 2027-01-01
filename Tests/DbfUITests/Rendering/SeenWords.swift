@@ -10,6 +10,9 @@ struct SeenWords {
     /// How many letters each line has, together with the hyphen that the system has set at its end.
     let lettersInLines: [Int]
 
+    /// Where each line begins, from the edge of its text.
+    let startsOfLines: [CGFloat]
+
     /// Looks at the words of a view.
     ///
     /// - Parameters:
@@ -26,7 +29,9 @@ struct SeenWords {
             _ = UIGraphicsImageRenderer(size: CGSize(width: 1, height: 1)).image { draw($0.cgContext) }
         }
         areWhole = !memory.texts.isEmpty && !memory.texts.contains(where: \.layout.isTruncated)
-        lettersInLines = memory.texts.flatMap(\.layout).map { line in line.joined().count }
+        let lines = memory.texts.flatMap(\.layout)
+        lettersInLines = lines.map { line in line.joined().count }
+        startsOfLines = lines.map(\.typographicBounds.rect.minX)
     }
 }
 

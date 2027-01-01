@@ -31,6 +31,15 @@ struct RoomAboveKeyboardTests {
         #expect(shownPart(ofRoom: 199, coveredBy: 40) == CGRect(x: 50, y: 220, width: 2, height: 60))
     }
 
+    /// Whatever comes into view stands above the bar, also a part that is higher than the room.
+    @Test func addsWhatTheBarCovers() {
+        let room = RoomAboveKeyboard(
+            frame: CGRect(x: 0, y: 50, width: 320, height: 100),
+            bar: CGRect(x: 0, y: 110, width: 320, height: 48)
+        )
+        #expect(room.withCoveredRoom(field) == CGRect(x: 0, y: 100, width: 300, height: 200))
+    }
+
     /// A bar that does not stand across the end of the room takes nothing from it.
     ///
     /// The system has already counted one that begins at the end. Another one belongs to a small keyboard

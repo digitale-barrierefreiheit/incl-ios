@@ -62,7 +62,7 @@ private struct CheckboxFace: View {
             configuration.label
                 .dbfTextStyle(.body)
                 .multilineTextAlignment(.leading)
-                .foregroundStyle(.dbf(state.words))
+                .withoutLinks(in: state.words)
         }
         .padding(.vertical, verticalMargin)
         .frame(minHeight: DbfTokens.Sizes.targetIos)
@@ -92,7 +92,7 @@ private struct CheckboxBox: View {
     let isOn: Bool
 
     /// The colors of the box.
-    let palette: ControlPalette
+    let palette: Palette
 
     /// The width and the height.
     @ScaledMetric(relativeTo: .body) private var size = DbfTokens.Sizes.controlChoice

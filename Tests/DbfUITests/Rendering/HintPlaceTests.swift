@@ -10,6 +10,9 @@ struct HintPlaceTests {
     /// Why nobody can use the button, in more words than fit into one line.
     private static let reason: LocalizedStringKey = "Überschriften sind immer fett und nie kursiv."
 
+    /// The width in which the reason fits into one line, also between the margins of a notice.
+    private static let roomOfLongLine: CGFloat = 600
+
     /// The room above a hint with these words, and the hint itself.
     private static let roomOfReason = DbfTokens.Sizes.space2 + Measured(HintText(reason)).size.height
 
@@ -29,6 +32,20 @@ struct HintPlaceTests {
         }
         let button = Measured(DbfButton("Nein", variant: .secondary) {})
         expect(Measured(row).size.height, toBe: button.size.height + Self.roomOfReason)
+    }
+
+    /// The buttons of a notice stand in such a row, too.
+    @Test func standsOnceInANotice() {
+        let heights = [nil, Self.reason].map { reason in
+            let notice = DbfNotice(.warning) {
+                Text("Du löschst dein Konto.")
+            } actions: {
+                DbfButton("Konto löschen", disabledReason: reason) {}
+            }
+            return Measured(notice, within: Self.roomOfLongLine).size.height
+        }
+        let line = Measured(HintText(Self.reason), within: Self.roomOfLongLine).size.height
+        expect(heights[1], toBe: heights[0] + DbfTokens.Sizes.space2 + line)
     }
 
     /// Buttons with the same hint share it.

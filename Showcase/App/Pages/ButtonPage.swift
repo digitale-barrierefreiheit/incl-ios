@@ -17,9 +17,9 @@ struct ButtonPage: View {
             Example("Nicht verfügbar auf dem betonten Band", name: "button-disabled-on-emphasis") {
                 unavailableVariantsOnEmphasis
             }
-            Example("Ladezustand", name: "button-loading") {
+            Example("Ladezustand", name: "button-loading", timeToRest: .seconds(6)) {
                 DbfButton("Antrag absenden", isLoading: true) {}
-                Text("Der Antrag wird gesendet.")
+                SendingStatus()
             }
         }
     }
@@ -35,36 +35,24 @@ struct ButtonPage: View {
 
     /// The same buttons on dark blue.
     private var variantsOnEmphasis: some View {
-        onEmphasis { variants }
+        variants.onEmphasis()
     }
 
     /// A button of each variant that nobody can use, all for the same reason, on dark blue.
     private var unavailableVariantsOnEmphasis: some View {
-        onEmphasis {
-            DbfActions {
-                DbfButton("Nachricht senden", disabledReason: "Gerade gibt es keine Verbindung.") {}
-                DbfButton(
-                    "Entwurf speichern",
-                    variant: .secondary,
-                    disabledReason: "Gerade gibt es keine Verbindung."
-                ) {}
-                DbfButton(
-                    "Anhang entfernen",
-                    variant: .quiet,
-                    disabledReason: "Gerade gibt es keine Verbindung."
-                ) {}
-            }
+        DbfActions {
+            DbfButton("Nachricht senden", disabledReason: "Gerade gibt es keine Verbindung.") {}
+            DbfButton(
+                "Entwurf speichern",
+                variant: .secondary,
+                disabledReason: "Gerade gibt es keine Verbindung."
+            ) {}
+            DbfButton(
+                "Anhang entfernen",
+                variant: .quiet,
+                disabledReason: "Gerade gibt es keine Verbindung."
+            ) {}
         }
-    }
-
-    /// Puts buttons on dark blue, as wide as the page.
-    ///
-    /// - Parameter buttons: The buttons.
-    /// - Returns: The buttons on their surface.
-    private func onEmphasis(@ViewBuilder _ buttons: () -> some View) -> some View {
-        buttons()
-            .padding(DbfTokens.Sizes.space6)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .dbfSurface(.emphasis)
+        .onEmphasis()
     }
 }

@@ -101,6 +101,7 @@ public struct DbfErrorSummary<Field: Hashable & Sendable>: View {
         guard knownCheck != errors.check else { return }
         knownCheck = errors.check
         focusedField = nil
+        LastPress.shared.expectAnswer()
         position.scrollTo(id: SummaryPlace(), anchor: .top)
         do {
             try await Task.sleep(for: VoiceOver.timeToNoticeViews)
@@ -115,6 +116,7 @@ public struct DbfErrorSummary<Field: Hashable & Sendable>: View {
     ///
     /// - Parameter field: The field.
     private func lead(to field: Field) {
+        LastPress.shared.expectAnswer()
         position.scrollTo(id: field, anchor: .top)
         focusedField = field
         voiceOverField = field

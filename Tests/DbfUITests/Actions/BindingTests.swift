@@ -32,6 +32,14 @@ struct BindingTests {
         #expect(setting.isOn)
     }
 
+    /// Whoever wants to know what the app has made of a change hears of it afterwards.
+    @Test func tellsAfterTheValueHasChanged() {
+        var values: [Bool] = []
+        let control = Bindable(setting).isOn.afterChange { values.append(setting.isOn) }
+        control.wrappedValue = true
+        #expect(values == [true])
+    }
+
     /// The library hears nothing when the app changes the value, such as after it could not save it.
     @Test func staysSilentWhenTheAppChangesTheValue() {
         setting.isOn = true

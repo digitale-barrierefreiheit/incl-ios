@@ -33,6 +33,16 @@ extension DbfNoticeType {
         }
     }
 
+    /// The line around the notice for people who have asked for more contrast.
+    ///
+    /// The pale surface hardly stands out from the page, so they would not see where the notice ends.
+    ///
+    /// - Parameter hasMoreContrast: Whether people have asked for more contrast.
+    /// - Returns: The color of the bar, or nothing for everybody else.
+    func frame(hasMoreContrast: Bool) -> Paint {
+        hasMoreContrast ? Paint(accent) : .clear
+    }
+
     /// The color behind the words.
     var surface: DbfColorRole {
         switch self {

@@ -18,7 +18,7 @@ struct CheckboxState: Equatable {
     /// The colors of the box.
     ///
     /// The color of its words is that of the check mark.
-    var palette: ControlPalette {
+    var palette: Palette {
         guard isEnabled else {
             return isOn ? filled(.selectedDisabled, with: .onSelectedDisabled) : emptyAndGray
         }
@@ -39,8 +39,8 @@ struct CheckboxState: Equatable {
     }
 
     /// The colors of a box without a check mark.
-    private var empty: ControlPalette {
-        ControlPalette(
+    private var empty: Palette {
+        Palette(
             words: .text,
             fill: Paint(.background),
             frame: Paint(isTouched ? .text : .borderControl),
@@ -49,8 +49,8 @@ struct CheckboxState: Equatable {
     }
 
     /// The colors of a box without a check mark that people cannot use.
-    private var emptyAndGray: ControlPalette {
-        ControlPalette(words: .textDisabled, fill: Paint(.surfaceDisabled), frame: Paint(.borderDisabled))
+    private var emptyAndGray: Palette {
+        Palette(words: .textDisabled, fill: Paint(.surfaceDisabled), frame: Paint(.borderDisabled))
     }
 
     /// The colors of a box with a check mark.
@@ -59,7 +59,7 @@ struct CheckboxState: Equatable {
     ///   - color: The color of the box and its frame.
     ///   - mark: The color of the check mark.
     /// - Returns: The colors.
-    private func filled(_ color: DbfColorRole, with mark: DbfColorRole) -> ControlPalette {
-        ControlPalette(words: mark, fill: Paint(color), frame: Paint(color), frameWidth: frameWidth)
+    private func filled(_ color: DbfColorRole, with mark: DbfColorRole) -> Palette {
+        Palette(words: mark, fill: Paint(color), frame: Paint(color), frameWidth: frameWidth)
     }
 }

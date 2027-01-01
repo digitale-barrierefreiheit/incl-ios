@@ -24,9 +24,10 @@ struct LabeledField<Field: View>: View {
         ActionStart { begin in
             VStack(alignment: .leading, spacing: gap) {
                 QuestionText(question: question)
+                    .contentShape(Rectangle())
                     .onTapGesture { focus?.wrappedValue = true }
                     .accessibilityHidden(true)
-                field(begin)
+                field { _ = begin() }
             }
         }
         .takingNeededHeight()

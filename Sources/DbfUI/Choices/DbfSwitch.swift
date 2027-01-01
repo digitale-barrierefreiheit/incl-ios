@@ -61,11 +61,11 @@ public struct DbfSwitch: View {
     /// The label with its hint, and the switch of iOS.
     public var body: some View {
         ActionStart { begin in
-            Toggle(isOn: $isOn.onChange(begin)) {
+            Toggle(isOn: $isOn.onChange { _ = begin() }) {
                 VStack(alignment: .leading, spacing: gap) {
                     Text(label)
                         .dbfTextStyle(.body)
-                        .foregroundStyle(.dbf(isEnabled ? .text : .textDisabled))
+                        .withoutLinks(in: isEnabled ? .text : .textDisabled)
                     if let hint { HintText(hint) }
                 }
             }

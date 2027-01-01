@@ -67,12 +67,35 @@ final class NoticeTests: XCTestCase {
         XCTAssert(form.element(named: Self.failure).staysOutOfView())
     }
 
+    /// Whoever goes back to the beginning of the page while they wait stays there.
+    func testLeavesThePageToPeopleWhoReturn() {
+        let (app, form) = openForm(with: Connection.slow(seconds: 15))
+        form.buttons["Antrag absenden"].tap()
+        app.returnToBeginning(awayFrom: form.buttons["Antrag absenden"])
+        XCTAssert(form.element(named: Self.failure).staysOutOfView())
+    }
+
     /// Whoever writes while they wait stays in their field.
     func testLeavesThePageToPeopleWhoWrite() {
         let (_, form) = openForm(with: Connection.slow(seconds: 15))
         form.buttons["Antrag absenden"].tap()
         form.element(.textField, named: "Name").tap()
         XCTAssert(form.buttons["Noch einmal senden"].staysOutOfView())
+    }
+
+    /// Whoever has deleted a file reads that in its place, and can take it back.
+    func testTakesBackADeletion() {
+        let app = XCUIApplication.launched(at: .catalog(.notice))
+        let files = app.example("notice-deleted")
+        let button = files.buttons["Einladung zum Vortrag löschen"]
+        app.scrollOn(until: button)
+        button.tap()
+        let notice = files.element(named: "Erledigt: Die Datei „Einladung zum Vortrag“ ist gelöscht.")
+        XCTAssert(notice.waitForExistence(timeout: .patience))
+        app.scrollOn(until: files.buttons["Rückgängig machen"])
+        files.buttons["Rückgängig machen"].tap()
+        XCTAssert(notice.waitForNonExistence(timeout: .patience))
+        XCTAssert(button.exists)
     }
 
     /// People see the whole notice below the setting that they have changed, also in a list.

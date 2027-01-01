@@ -30,7 +30,7 @@ struct SymbolManifest: Decodable {
     var catalog: AssetCatalog {
         var drawings = AssetCatalog()
         for symbol in icons + marks {
-            drawings.add(symbol.name, svg: symbol.svg)
+            drawings.add(symbol.name, svg: symbol.svg, isMirrored: symbol.isMirrored == true)
         }
         return drawings
     }

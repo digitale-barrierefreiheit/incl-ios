@@ -28,8 +28,9 @@ enum PageGroup: CaseIterable, Identifiable {
         switch self {
         case .components:
             [
-                .button, .toggleButton, .segmentedButton, .settings, .checkbox, .radioButton, .dropdown,
-                .textField, .textArea, .notice, .errorSummary, .link, .card, .disclosure, .accordion,
+                .button, .toggleButton, .segmentedButton, .toolbar, .settings, .checkbox, .radioButton,
+                .dropdown, .selectionList, .textField, .textArea, .notice, .errorSummary, .progress,
+                .carousel, .dialog, .popover, .callout, .link, .card, .badge, .disclosure, .accordion,
                 .navigation,
             ]
         case .layouts: [.section, .split, .form, .heading]

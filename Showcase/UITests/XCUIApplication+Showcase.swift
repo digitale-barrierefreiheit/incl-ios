@@ -44,6 +44,14 @@ extension XCUIApplication {
         typeText(words)
     }
 
+    /// Turns the device, and waits until the app has followed.
+    ///
+    /// - Parameter orientation: How somebody holds the device.
+    func turn(to orientation: UIDeviceOrientation) {
+        XCUIDevice.shared.orientation = orientation
+        XCTAssert(wait(for: \.isOnItsSide, toEqual: orientation.isLandscape, timeout: .patience))
+    }
+
     /// The button that closes the keyboard of a text area.
     var keyboardCloser: XCUIElement { buttons["Tastatur schließen"].firstMatch }
 

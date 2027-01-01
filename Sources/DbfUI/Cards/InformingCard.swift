@@ -19,15 +19,23 @@ struct InformingCard<Content: View>: View {
 
     /// The card.
     ///
-    /// People can copy its words, and VoiceOver offers its title as a heading.
+    /// People can copy its words. VoiceOver reads all of the card before the one beside it.
     var body: some View {
-        CardText(content) {
-            Text(title)
-                .foregroundStyle(.dbf(.heading))
-                .accessibilityAddTraits(.isHeader)
-        }
-        .textSelection(.enabled)
-        .modifier(CardSurface(look: look))
+        CardText(content) { heading }
+            .textSelection(.enabled)
+            .modifier(CardSurface(look: look))
+            .accessibilityElement(children: .contain)
+    }
+
+    /// The title, which VoiceOver offers as a heading.
+    ///
+    /// SwiftUI makes a link out of an address in it. People can copy it, but nothing here leads there.
+    private var heading: some View {
+        Text(title)
+            .foregroundStyle(.dbf(.heading))
+            .tint(DbfColorRole.heading)
+            .environment(\.openURL, OpenURLAction { _ in .discarded })
+            .accessibilityAddTraits(.isHeader)
     }
 
     /// The look of the card.

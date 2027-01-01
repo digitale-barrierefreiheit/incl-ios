@@ -11,15 +11,20 @@ struct Catalog: View {
     /// How people look at the components.
     @State private var viewing = Viewing()
 
-    /// The list and the page.
+    /// The list and the page, from which further pages may open.
+    ///
+    /// Whoever chooses another page in the list leaves them.
     var body: some View {
         NavigationSplitView {
             PageList(page: $page)
         } detail: {
             if let page {
-                PageView(page: page)
-                    .navigationTitle(page.title)
-                    .toolbar { ViewingMenu(viewing: $viewing) }
+                NavigationStack {
+                    PageView(page: page)
+                        .navigationTitle(page.title)
+                        .toolbar { ViewingMenu(viewing: $viewing) }
+                }
+                .id(page)
             }
         }
         .modifier(viewing)

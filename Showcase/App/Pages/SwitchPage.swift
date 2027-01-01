@@ -24,14 +24,14 @@ struct SwitchPage: View {
     /// All settings in one list, which scrolls by itself, or in a list for each picture.
     var body: some View {
         if isExampleAlone {
-            list {
+            ExampleList {
                 availableSettings
                 unavailableSettings
             }
             .exhibited(as: "switch-settings")
-            list { unsavedSettings }.exhibited(as: "switch-not-saved")
+            ExampleList { unsavedSettings }.exhibited(as: "switch-not-saved")
         } else {
-            list {
+            ExampleList {
                 availableSettings
                 unavailableSettings
                 unsavedSettings
@@ -50,7 +50,7 @@ struct SwitchPage: View {
                 hint: "Eine Stimme beschreibt, was im Bild zu sehen ist."
             )
         } header: {
-            heading("Einstellungen für Videos")
+            GroupHeading("Einstellungen für Videos")
         }
     }
 
@@ -64,7 +64,7 @@ struct SwitchPage: View {
             )
             .disabled(true)
         } header: {
-            heading("Nicht verfügbar")
+            GroupHeading("Nicht verfügbar")
         }
     }
 
@@ -76,29 +76,7 @@ struct SwitchPage: View {
             }
             DbfSwitch("Vibration", isOn: $vibrates)
         } header: {
-            heading("Nicht gespeichert")
+            GroupHeading("Nicht gespeichert")
         }
-    }
-
-    /// Puts settings into a list.
-    ///
-    /// - Parameter settings: The settings in their groups.
-    /// - Returns: The list, and at its end the line that tells the tests where it ends.
-    private func list(@ViewBuilder of settings: () -> some View) -> some View {
-        List {
-            settings()
-            Section {
-            } footer: {
-                EndOfExample()
-            }
-        }
-    }
-
-    /// The heading of a group, darker than the gray of the system, which is hard to read.
-    ///
-    /// - Parameter title: What the settings have in common.
-    /// - Returns: The heading.
-    private func heading(_ title: LocalizedStringKey) -> some View {
-        Text(title).dbfTextStyle(.label).foregroundStyle(.dbf(.text))
     }
 }

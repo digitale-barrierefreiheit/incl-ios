@@ -1,33 +1,35 @@
-import Combine
-import SwiftUI
-import UIKit
+/// Hears when people go on to something else while they wait for an answer: when they scroll or write, or
+/// when they move the focus of a keyboard or of an assistive app.
+@MainActor
+final class ActionWatch {
+    /// Hears people who scroll with a finger, a mouse or a trackpad.
+    private let scrolling: ScrollListener
 
-/// Forgets the last action as soon as people scroll or write while they wait for its answer.
-///
-/// The view itself shows nothing.
-struct ActionWatch: View {
-    /// What the system tells when people go into a field, and with each letter that they write.
-    private static let writing = Publishers.MergeMany(
-        [
-            UITextField.textDidBeginEditingNotification, UITextField.textDidChangeNotification,
-            UITextView.textDidBeginEditingNotification, UITextView.textDidChangeNotification,
-        ].map { NotificationCenter.default.publisher(for: $0) }
-    )
+    /// Hears people who scroll in another way.
+    private let gliding: GlideListener
 
-    /// Hears fingers in the window, and what the system tells about its fields.
-    var body: some View {
-        ScrollListener { LastAction.shared.forget() }
-            .onReceive(Self.writing.receive(on: DispatchQueue.main)) { goOn(in: $0.object as? UIView) }
-            .accessibilityHidden(true)
+    /// Hears people who write.
+    private let writing: WritingListener
+
+    /// Hears people who move the focus of a keyboard or of an assistive app.
+    private let focus: FocusListener
+
+    /// Begins to listen.
+    ///
+    /// - Parameter onGoingOn: What happens when people go on to something else.
+    init(onGoingOn: @escaping @MainActor () -> Void) {
+        scrolling = ScrollListener(onScroll: onGoingOn)
+        gliding = GlideListener(onGliding: onGoingOn)
+        writing = WritingListener(onWriting: onGoingOn)
+        focus = FocusListener(onLeaving: onGoingOn)
     }
 
-    /// Forgets the action if people are in a field.
+    /// Listens to people who have used a control, and no longer to what happens around the one before.
     ///
-    /// A field that closes when people send a form may also change its text, because the system corrects the
-    /// last word. By now, nobody is in it any more.
-    ///
-    /// - Parameter field: The field.
-    private func goOn(in field: UIView?) {
-        if field?.isFirstResponder == true { LastAction.shared.forget() }
+    /// - Parameter control: The place of the control.
+    func listen(around control: Place) {
+        if let window = control.mark?.window { scrolling.listen(in: window) }
+        gliding.listen(to: control.pages)
+        focus.listen(around: control)
     }
 }

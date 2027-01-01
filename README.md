@@ -123,18 +123,25 @@ The [manual](https://design.digitale-barrierefreiheit.org/komponenten/) (in Germ
 | `DbfIconButton` | closing, searching or printing, shown as a symbol | [Button](https://design.digitale-barrierefreiheit.org/komponenten/button) |
 | `DbfToggleButton` | something beside a content that is on or off, such as captions | [Toggle Button](https://design.digitale-barrierefreiheit.org/komponenten/toggle-button) |
 | `DbfSegmentedButton` | one of two to four short choices, such as a view | [Segmented Button](https://design.digitale-barrierefreiheit.org/komponenten/segmented-button) |
+| `DbfToolbar`, `DbfToolbarGroup`, `DbfToolbarButton` | three or more buttons for the same content, such as a text; a button that can do nothing says why | [Toolbar](https://design.digitale-barrierefreiheit.org/komponenten/toolbar) |
 | `DbfSwitch` | a setting that applies at once | [Switch](https://design.digitale-barrierefreiheit.org/komponenten/switch) |
 | `DbfCheckbox`, `DbfCheckboxGroup` | a single consent, or several answers | [Checkbox](https://design.digitale-barrierefreiheit.org/komponenten/checkbox) |
 | `DbfRadioGroup` | one answer out of a few | [Radio Button](https://design.digitale-barrierefreiheit.org/komponenten/radio-button) |
-| `DbfDropdown` | one answer out of more than six | [Dropdown](https://design.digitale-barrierefreiheit.org/komponenten/dropdown) |
+| `DbfDropdown` | one answer out of seven to about 15 | [Dropdown](https://design.digitale-barrierefreiheit.org/komponenten/dropdown) |
+| `DbfSelectionList` | one or more answers out of a longer list, with a search on a page of its own | [Selection List](https://design.digitale-barrierefreiheit.org/komponenten/selection-list) |
 | `DbfTextField` | an answer on one line | [Text Field](https://design.digitale-barrierefreiheit.org/komponenten/text-field) |
 | `DbfTextArea` | an answer on several lines; counts the characters if there is a limit | [Text Area](https://design.digitale-barrierefreiheit.org/komponenten/text-area) |
 | `DbfNotice` | what people need to know now, such as the result of an action | [Notice](https://design.digitale-barrierefreiheit.org/komponenten/notice) |
 | `DbfErrorSummary`, `DbfFormErrors` | all errors of a form at its top, each leading to its field | [Error Summary](https://design.digitale-barrierefreiheit.org/komponenten/error-summary) |
+| `DbfLoading`, `DbfProgress`, `DbfGoal` | something that still loads, how far an upload is, or how close a goal is | [Progress](https://design.digitale-barrierefreiheit.org/komponenten/progress) |
+| `DbfBadge`, `DbfBadgeCount` | a word or a number right behind a name, such as what is full or how much is new | [Badge](https://design.digitale-barrierefreiheit.org/komponenten/badge) |
 | `DbfLink`, `DbfText` | a way to a page, a file, another website or a protected area, alone or in a text | [Link](https://design.digitale-barrierefreiheit.org/komponenten/link) |
 | `DbfCardList`, `DbfCard` | two to six topics, each in a few sentences | [Card](https://design.digitale-barrierefreiheit.org/komponenten/card) |
+| `DbfCarousel`, `DbfCarouselItem` | three to seven pictures of the same kind, or cards, one after the other | [Carousel](https://design.digitale-barrierefreiheit.org/komponenten/carousel) |
 | `DbfDisclosure`, `DbfAccordion` | more information for those who want it | [Disclosure](https://design.digitale-barrierefreiheit.org/komponenten/disclosure), [Accordion](https://design.digitale-barrierefreiheit.org/komponenten/accordion) |
-| `DbfNavigation` | the three to five areas of an app | [Navigation](https://design.digitale-barrierefreiheit.org/komponenten/navigation) |
+| `DbfNavigation` | the three to five areas of an app, with a number where something waits | [Navigation](https://design.digitale-barrierefreiheit.org/komponenten/navigation) |
+
+Some parts are those of iOS itself, such as [dialogs](https://design.digitale-barrierefreiheit.org/komponenten/dialog), [popovers](https://design.digitale-barrierefreiheit.org/komponenten/popover) and [tips](https://design.digitale-barrierefreiheit.org/komponenten/callout). `.dbfPresentation()` gives sheets and popovers our ground, and `.tipViewStyle(.dbf)` makes tips easy to read. The manual shows the code.
 
 Layouts put components in order. All of them are on the page [iOS-Apps](https://design.digitale-barrierefreiheit.org/digital/ios) of the manual.
 
@@ -157,6 +164,7 @@ The online manual may not have the newest pages yet. They are in `docs/` of the 
 - **Modifiers of SwiftUI** work as usual. `.keyboardType(_:)` and `.focused(_:equals:)` reach the text field, and `.disabled(true)` makes a component unavailable.
 - **Your app checks the answers** and passes on what is wrong. The components show it and tell VoiceOver.
 - **The page scrolls by itself** where people expect it: to the error summary after they have sent a form, to a notice that answers an action, and to the field in which they write, so that the keyboard does not cover it.
+- **A connected keyboard** reaches every control as soon as people have turned on Full Keyboard Access in the settings of their device. In a text area, the return key starts a new line and never sends the form, and the tab key leads to the next field.
 - **Mistakes** show early: the compiler finds a field without a label. While you debug, the console warns, for example, about a field that is not available and does not say why. These warnings have the subsystem `org.digitale-barrierefreiheit.ui`.
 - **Words** that components bring themselves, such as „(freiwillig)“ or „Fehler:“, are German. Make German a language of your app, so that the words of the system beside them are German, too.
 - **Nothing leaves the device:** the library sends, loads and stores nothing. It depends on no other package.
@@ -188,6 +196,6 @@ The manual comes first: it specifies every component, and a test compares both. 
 
 [MIT](LICENSE), with these exceptions:
 
-- **The ring from the logo** (`ring-outer.svg`), which shows in the emphasized band and in a button whose action goes on. The association keeps all rights to it. Outside the association's own work, ask before you pass it on: verein@digitale-barrierefreiheit.org.
+- **The ring from the logo** (`ring-outer.svg`), which shows in the emphasized band, in a button whose action goes on, in the loading sign and in the ring of a goal. The association keeps all rights to it. Outside the association's own work, ask before you pass it on: verein@digitale-barrierefreiheit.org. If you collect money with such a goal, say whose collection it is, or it looks like one of the association.
 - **Inter**, the typeface, under the [SIL Open Font License](Sources/DbfDesign/Resources/FontLicense/Inter.txt).
 - **Tabler Icons**, from which many symbols come, under [their own MIT license](Sources/DbfDesign/Resources/SymbolsLicense/tabler-icons.txt).

@@ -28,6 +28,9 @@ struct AnswerPage: View {
         /// The place of the notice.
         let notice = Place()
 
+        /// The place of another button far below, so that people see only one of them at a time.
+        let otherButton = Place()
+
         /// Whether the notice is there.
         var hasNotice = false
     }
@@ -50,6 +53,9 @@ struct AnswerPage: View {
         }
     }
 
+    /// The row far below in which the other button stands.
+    private static let otherRow = 10
+
     /// The button near the lower edge of the window, what stands above it and what follows.
     @ViewBuilder private var content: some View {
         Color.clear.frame(height: 500)
@@ -59,6 +65,7 @@ struct AnswerPage: View {
         }
         ForEach(0..<20, id: \.self) { number in
             Color.clear.frame(height: CGFloat(40 + number * 37 % 260))
+                .marked(as: number == Self.otherRow ? parts.otherButton : nil)
         }
     }
 

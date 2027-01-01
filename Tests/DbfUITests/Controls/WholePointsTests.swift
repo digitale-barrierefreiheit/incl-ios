@@ -25,6 +25,13 @@ struct WholePointsTests {
         #expect(room == ProposedViewSize(width: 245, height: 99))
     }
 
+    /// What is left of a row may lack a rounding error, which takes no room from the words.
+    @Test func overlooksRoundingErrors() {
+        let left = CGFloat(266.3333333333333) - 57.333333333333336 - 8
+        #expect(left < 201)
+        #expect(WholePoints.room(within: ProposedViewSize(width: left, height: nil)).width == 201)
+    }
+
     /// If nobody limits the room, it stays without a limit.
     @Test func keepsFreeRoom() {
         let room = WholePoints.room(within: ProposedViewSize(width: .infinity, height: nil))

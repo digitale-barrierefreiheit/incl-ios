@@ -17,7 +17,7 @@ struct WrappingRow: Layout {
         var isHint = false
 
         /// Whether the part takes a whole line, although its words need less.
-        var fillsLine: Bool { size.width > idealWidth }
+        var fillsLine: Bool { !size.width.fits(in: idealWidth) }
 
         /// The size beside others, to which the part leaves as much room as it can.
         var sizeBesideOthers: CGSize {
@@ -113,7 +113,7 @@ struct WrappingRow: Layout {
         let widths = controls.map(\.idealWidth)
         let neighbors = zip(widths, widths.dropFirst()).map { $0 + gap + $1 }
         let wholeLine = widths.reduce(-gap) { $0 + gap + $1 }
-        let breaksWords = wrapsAllAtOnce ? wholeLine > width : neighbors.allSatisfy { $0 > width }
+        let breaksWords = !(wrapsAllAtOnce ? [wholeLine] : neighbors).contains { $0.fits(in: width) }
         let isNarrow = width < DbfTokens.Sizes.containerNarrowest * textScale
         return breaksWords || (isNarrow && controls.allSatisfy(\.fillsLine))
     }
@@ -129,7 +129,8 @@ struct WrappingRow: Layout {
         guard let last = placed.last else { return .zero }
         let behindLast = CGPoint(x: last.maxX + gap, y: last.minY)
         let nextLine = (placed.map(\.maxY).max() ?? 0) + (part.isHint ? hintGap : gap)
-        let fitsBehindLast = !part.isHint && behindLast.x + part.sizeBesideOthers.width <= width
+        let end = behindLast.x + part.sizeBesideOthers.width
+        let fitsBehindLast = !part.isHint && end.fits(in: width)
         return fitsBehindLast ? behindLast : CGPoint(x: 0, y: nextLine)
     }
 }

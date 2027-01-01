@@ -46,7 +46,7 @@ struct ApplicationForm: View {
             switch answer {
             case .failed: failure
             case .arrived: success
-            case nil: if isSending { Text("Der Antrag wird gesendet.") }
+            case nil: if isSending { SendingStatus() }
             }
         }
         .onAppear { if isExampleAlone { (attempts, answer) = (1, .failed) } }

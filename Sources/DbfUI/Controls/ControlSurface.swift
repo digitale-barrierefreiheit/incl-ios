@@ -1,12 +1,12 @@
 import SwiftUI
 
 /// Puts the words of a control on a surface that is large enough for every finger.
-struct ControlSurface: ViewModifier {
+struct ControlSurface<Outline: InsettableShape>: ViewModifier {
     /// The colors of the control.
-    let palette: ControlPalette
+    let palette: Palette
 
     /// The outline of the control.
-    let shape: RoundedEnds
+    let shape: Outline
 
     /// The size below which the control never shrinks.
     var smallestSize = CGSize(width: DbfTokens.Sizes.targetIos, height: DbfTokens.Sizes.targetIos)
@@ -22,7 +22,10 @@ struct ControlSurface: ViewModifier {
             .foregroundStyle(palette.words)
             .padding(DbfTokens.Sizes.borderControl)
             .frame(minWidth: smallestSize.width, minHeight: smallestSize.height)
-            .background { shape.fill(palette.fill) }
+            .background {
+                shape.fill(palette.ground)
+                shape.fill(palette.fill)
+            }
             .overlay {
                 let hidden = palette.frameWidth / 2
                 shape.inset(by: hidden)

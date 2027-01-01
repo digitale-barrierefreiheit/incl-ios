@@ -21,9 +21,7 @@ struct HintText: View {
     /// The sentence as running text.
     var body: some View {
         ReadingLines(width: lineWidth) {
-            Text(hint)
-                .dbfTextStyle(.body)
-                .foregroundStyle(.dbf(.textMuted))
+            Text(hint).dbfTextStyle(.body).withoutLinks(in: .textMuted)
         }
     }
 }

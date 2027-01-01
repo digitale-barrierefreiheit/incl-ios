@@ -9,32 +9,32 @@ extension DbfButtonVariant {
     ///   - isTouched: Whether a finger or a pointer is on the button.
     ///   - hasMoreContrast: Whether people have asked for more contrast.
     /// - Returns: The colors.
-    func palette(isTouched: Bool, hasMoreContrast: Bool) -> ControlPalette {
+    func palette(isTouched: Bool, hasMoreContrast: Bool) -> Palette {
         let words = isTouched ? DbfColorRole.linkHover : .link
         return switch self {
         case .primary:
-            ControlPalette(words: .onAction, fill: Paint(isTouched ? .actionHover : .action))
+            Palette(words: .onAction, fill: Paint(isTouched ? .actionHover : .action))
         case .secondary:
-            ControlPalette(
+            Palette(
                 words: words,
                 fill: isTouched ? Paint(words, opacity: DbfTokens.Tint.hover) : .clear,
                 frame: Paint(isTouched ? words : .borderControl),
                 frameWidth: (isTouched && hasMoreContrast ? 2 : 1) * DbfTokens.Sizes.borderControl
             )
         case .quiet:
-            ControlPalette(words: words)
+            Palette(words: words)
         }
     }
 
     /// The gray colors of a button that people cannot use.
-    var unavailablePalette: ControlPalette {
+    var unavailablePalette: Palette {
         switch self {
         case .primary:
-            ControlPalette(words: .textDisabled, fill: Paint(.surfaceDisabled), frame: Paint(.borderDisabled))
+            Palette(words: .textDisabled, fill: Paint(.surfaceDisabled), frame: Paint(.borderDisabled))
         case .secondary:
-            ControlPalette(words: .textDisabled, frame: Paint(.borderDisabled))
+            Palette(words: .textDisabled, frame: Paint(.borderDisabled))
         case .quiet:
-            ControlPalette(words: .textDisabled)
+            Palette(words: .textDisabled)
         }
     }
 }

@@ -25,6 +25,7 @@ struct NoticeHeading: View {
             NoticeLabel(type: type, word: word)
             if let title { title.dbfTextStyle(titleStyle) }
         }
+        .withoutLinks(in: .text)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(spokenWords)
         .accessibilityAddTraits(.isHeader)

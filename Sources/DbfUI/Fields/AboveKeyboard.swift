@@ -16,14 +16,6 @@ struct AboveKeyboard: ViewModifier {
         let text: String
     }
 
-    /// The time before each look at the page: right after the occasion, and once the system has moved the
-    /// page by itself.
-    private static let pauses = [Duration.milliseconds(20), .milliseconds(400)]
-
-    /// Tells that the keyboard has opened, or that people have moved to another field meanwhile.
-    private static let openings = NotificationCenter.default
-        .publisher(for: UIResponder.keyboardDidShowNotification)
-
     /// What people have written.
     let text: String
 
@@ -46,7 +38,7 @@ struct AboveKeyboard: ViewModifier {
     func body(content: Content) -> some View {
         content
             .background { Color.clear.marked(as: place).padding(.vertical, -DbfTokens.Sizes.space2) }
-            .onReceive(Self.openings) { _ in
+            .onReceive(KeyboardOpening.news) { _ in
                 if isWriting { openings += 1 }
             }
             .task(id: occasion) { await comeAboveKeyboard() }
@@ -58,10 +50,14 @@ struct AboveKeyboard: ViewModifier {
     }
 
     /// Lets the page show the field, as long as people write in it.
+    ///
+    /// Whoever has used a button since then waits for its answer. The app may empty the field with it, and
+    /// the page would leave the answer again.
     private func comeAboveKeyboard() async {
         guard isWriting else { return }
-        for pause in Self.pauses {
-            guard (try? await Task.sleep(for: pause)) != nil else { return }
+        for pause in KeyboardOpening.pauses {
+            guard (try? await Task.sleep(for: pause)) != nil, LastAction.shared.control == nil
+            else { return }
             place.comeAboveKeyboard(isAnimated: !isMotionReduced)
         }
     }

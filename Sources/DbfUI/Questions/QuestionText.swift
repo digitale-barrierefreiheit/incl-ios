@@ -5,6 +5,9 @@ struct QuestionText: View {
     /// The question.
     let question: Question
 
+    /// Whether the question is the title of a page.
+    var isTitle = false
+
     /// The font of the word for what is optional, which steps back behind the question.
     @StyledFont(.body) private var plainFont: Font
 
@@ -16,7 +19,8 @@ struct QuestionText: View {
         VStack(alignment: .leading, spacing: gap) {
             label
                 .dbfTextStyle(.label)
-                .foregroundStyle(.dbf(.text))
+                .withoutLinks(in: .text)
+                .accessibilityAddTraits(isTitle ? .isHeader : [])
             if let hint = question.hint { HintText(hint) }
             if let error = question.error { ErrorText(message: error).padding(.top, gap) }
         }

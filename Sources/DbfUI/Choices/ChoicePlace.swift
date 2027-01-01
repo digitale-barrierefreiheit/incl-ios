@@ -12,6 +12,9 @@ struct ChoicePlace: Equatable {
 
         /// In a column, all equally wide, with words that start below each other.
         case column
+
+        /// In a toolbar, all equally high, with a little less room around their words than elsewhere.
+        case toolbar
     }
 
     /// The width of the line that two neighbors share.

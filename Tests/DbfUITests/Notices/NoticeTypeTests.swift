@@ -39,6 +39,20 @@ struct NoticeTypeTests {
         #expect(accent.ratio >= appearance.leastContrastOfShapes)
     }
 
+    /// Whoever has asked for more contrast sees where a notice ends, because its surface is pale.
+    ///
+    /// - Parameters:
+    ///   - type: The type.
+    ///   - ground: The surface on which the notice stands.
+    @Test(arguments: DbfNoticeType.allCases, Ground.all.filter { $0.surface != .emphasis })
+    func showsWhereItEnds(type: DbfNoticeType, ground: Ground) {
+        let frame = type.frame(hasMoreContrast: ground.appearance.hasMoreContrast)
+        #expect((frame != .clear) == ground.appearance.hasMoreContrast)
+        guard frame != .clear else { return }
+        let contrast = Contrast(of: ground.color(of: frame.role), on: ground.color(of: .background))
+        #expect(contrast.ratio >= ground.appearance.leastContrastOfShapes)
+    }
+
     /// Words get less room to the edges the larger the text and the narrower the window is.
     @Test func leavesRoomForWords() {
         let sides = [

@@ -5,8 +5,14 @@
       "comment" : "Joins texts that are translated by themselves.",
       "shouldTranslate" : false
     },
+    "%@ %lld von %lld" : {
+      "comment" : "The number of a picture in a carousel, such as „Folie 7 von 13“. The first placeholder holds the word for a picture."
+    },
     "%@ (Anmeldung nötig)" : {
       "comment" : "What VoiceOver says about a link into an area that opens only after signing in. The placeholder holds the words of the link."
+    },
+    "%@ gefunden" : {
+      "comment" : "Above the options of a list that fit a search. The placeholder holds their number with their name, such as „2 Sprachen“."
     },
     "%@%@" : {
       "comment" : "Joins the pieces of a running text.",
@@ -20,11 +26,20 @@
       "comment" : "Joins texts that are translated by themselves.",
       "shouldTranslate" : false
     },
+    "%@, %lld ausgewählt" : {
+      "comment" : "Above the options of a list with a search. The first placeholder holds their number with their name, such as „29 Sprachen“, the second one says how many of them people have chosen."
+    },
+    "%@, nichts ausgewählt" : {
+      "comment" : "Above the options of a list with a search, as long as people have chosen none. The placeholder holds their number with their name, such as „29 Sprachen“."
+    },
     "%@, öffnet sich im Browser" : {
       "comment" : "What VoiceOver says about a link that leaves the app. The placeholder holds the words of the link."
     },
     "%@: %@" : {
-      "comment" : "A message with the word for its kind before it, such as an error."
+      "comment" : "What a text is about before the text, such as the word for an error before its message, or the number of a picture before what it shows."
+    },
+    "%lld bis %lld von %lld" : {
+      "comment" : "The numbers of the cards in a carousel that people see side by side, such as „2 bis 4 von 5“."
     },
     "%lld Zeichen zu viel" : {
       "comment" : "Below a text area whose text is too long."
@@ -32,11 +47,26 @@
     "(freiwillig)" : {
       "comment" : "Behind the question of a field that people may leave empty."
     },
+    "Abbrechen" : {
+      "comment" : "The button below a bar that stops what goes on."
+    },
     "Achtung" : {
       "comment" : "The word for a notice about an action whose consequences last."
     },
+    "aufgeklappt" : {
+      "comment" : "What VoiceOver says after a title whose content is open."
+    },
+    "ausgeschaltet, nicht verfügbar, %@" : {
+      "comment" : "What VoiceOver says about a gray button in a toolbar that is off. The placeholder says why nobody can turn it on now."
+    },
     "Bitte wählen" : {
       "comment" : "What a dropdown shows as long as people have chosen nothing."
+    },
+    "Das dauert länger als sonst." : {
+      "comment" : "Follows the sentence that says what loads if it takes longer than five seconds."
+    },
+    "eingeschaltet, nicht verfügbar, %@" : {
+      "comment" : "What VoiceOver says about a gray button in a toolbar that is on. The placeholder says why nobody can turn it off now."
     },
     "Erledigt" : {
       "comment" : "The word for a notice about something that has worked."
@@ -47,8 +77,20 @@
     "Hinweis" : {
       "comment" : "The word for a notice with something that helps."
     },
+    "Hinweis schließen" : {
+      "comment" : "What VoiceOver says about the cross at a tip, which closes it for good."
+    },
+    "nicht verfügbar, %@" : {
+      "comment" : "What VoiceOver says about a gray button in a toolbar. The placeholder says why it can do nothing now."
+    },
+    "Nichts gefunden" : {
+      "comment" : "Above the options of a list if none of them fits a search."
+    },
     "Noch %lld Zeichen" : {
       "comment" : "Below a text area with a limit."
+    },
+    "Schon ausgewählt:" : {
+      "comment" : "Below the options that fit a search, before the names of chosen ones that do not fit it."
     },
     "Tastatur schließen" : {
       "comment" : "The button above the keyboard that puts it away."
@@ -58,6 +100,9 @@
     },
     "Wird geladen" : {
       "comment" : "What VoiceOver says about a button whose action goes on."
+    },
+    "zugeklappt" : {
+      "comment" : "What VoiceOver says after a title whose content is closed."
     }
   },
   "version" : "1.0"

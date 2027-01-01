@@ -12,13 +12,8 @@ extension Place {
         guard let mark else { return }
         for page in pages {
             let frame = mark.convert(mark.bounds, to: page)
-            let text = WrittenText(on: page)
-            let room = RoomAboveKeyboard(
-                frame: page.convert(page.bounds.inset(by: page.adjustedContentInset), to: nil),
-                bar: text?.bar
-            )
-            let parts = text?.field(in: frame, on: page)?.parts ?? [frame]
-            guard let part = room.firstFitting(parts) else { continue }
+            let parts = WrittenText(on: page)?.field(in: frame, on: page)?.parts ?? [frame]
+            guard let part = RoomAboveKeyboard(of: page).firstFitting(parts) else { continue }
             page.scrollVertically(to: part, isAnimated: isAnimated)
         }
     }

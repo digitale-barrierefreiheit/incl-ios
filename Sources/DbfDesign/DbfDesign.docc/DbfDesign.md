@@ -12,6 +12,8 @@ The components of `DbfUI` are made of these parts, and an app uses them for ever
 - **Texts** have styles. `.dbfTextStyle(.heading1)` sets the heading of a page in Inter, and it grows with the text
   size of the device.
 - **Symbols** stand beside words. `DbfSymbol(.captions)` takes the color of the words and grows with them.
+- **Sheets and popovers** start afresh. With `.dbfPresentation()`, they have a solid ground and the colors of a page,
+  whatever surface they open from.
 - **Settings** of an app add to those of the device. `.dbfMoreContrast(_:)` and `.dbfLargerText(by:)` stand on its root
   view, and sheets and menus follow them, too.
 

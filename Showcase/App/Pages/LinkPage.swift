@@ -1,7 +1,7 @@
 import DbfUI
 import SwiftUI
 
-/// Links in a text and in a list.
+/// Links in a text and in a list, and addresses that are none.
 struct LinkPage: View {
     /// The website of the association.
     private static let website = URL(string: "https://digitale-barrierefreiheit.org")
@@ -20,6 +20,7 @@ struct LinkPage: View {
             Example("In einer Liste", name: "link-list") {
                 if let website = Self.website { LinkList(website: website) }
             }
+            Example("Adressen ohne Link", name: "link-none") { AddressLabels() }
         }
     }
 }

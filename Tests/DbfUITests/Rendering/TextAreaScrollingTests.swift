@@ -1,4 +1,3 @@
-import Observation
 import SwiftUI
 import Testing
 import UIKit
@@ -38,41 +37,5 @@ struct TextAreaScrollingTests {
             let input = try #require(page.textView)
             #expect(!input.panGestureRecognizer.isEnabled)
         }
-    }
-}
-
-/// A message that people write.
-@MainActor
-@Observable
-private final class Message {
-    /// What may change while a text area shows the message: its length, whether people can write, and how
-    /// large the letters are.
-    static let changes: [@MainActor (Message) -> Void] = [
-        { $0.text += "\nZwei" },
-        { $0.isSent = true },
-        { $0.isSent = false },
-        { $0.textSize = .accessibility3 },
-    ]
-
-    /// The text.
-    var text = "Eins"
-
-    /// Whether the message is on its way, so that nobody can change it.
-    var isSent = false
-
-    /// The text size that people have chosen.
-    var textSize = DynamicTypeSize.large
-}
-
-/// The text area for a message.
-private struct MessageArea: View {
-    /// The message.
-    @Bindable var message: Message
-
-    /// The text area as its message wants it.
-    var body: some View {
-        DbfTextArea("Deine Nachricht", text: $message.text, hint: "Schreib uns, worum es geht.")
-            .disabled(message.isSent)
-            .dynamicTypeSize(message.textSize)
     }
 }

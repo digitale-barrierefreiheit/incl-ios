@@ -13,23 +13,23 @@ struct PaletteTests {
     private static let lined = palettes(hasMoreContrast: true).filter { $0.innerLine != .clear }
 
     /// The colors of all controls that people cannot use now.
-    private static let unavailable: [ControlPalette] =
+    private static let unavailable: [Palette] =
         DbfButtonVariant.allCases.map(\.unavailablePalette)
         + [false, true].map { ChoiceState(isOn: $0, isEnabled: false).palette }
         + [false, true].map { CheckboxState(isOn: $0, isEnabled: false).palette }
         + [FieldState(isEnabled: false).palette]
 
     /// The colors of the titles that open something, whether somebody touches them or not.
-    private static let titles: [ControlPalette] = [false, true].flatMap { isTouched in
+    private static let titles: [Palette] = [false, true].flatMap { isTouched in
         [DisclosurePlace.text, .accordion]
             .map { $0.palette(isTouched: isTouched) }
             .flatMap { palette in
-                [palette.title, palette.sign].map { ControlPalette(words: $0, fill: palette.fill) }
+                [palette.title, palette.sign].map { Palette(words: $0, fill: palette.fill) }
             }
     }
 
     /// The colors of all fields that people can use.
-    private static let fields: [ControlPalette] = [false, true].flatMap { hasError in
+    private static let fields: [Palette] = [false, true].flatMap { hasError in
         [false, true].map { FieldState(hasError: hasError, isTouched: $0).palette }
     }
 
@@ -40,7 +40,7 @@ struct PaletteTests {
     ///
     /// - Parameter hasMoreContrast: Whether people have asked for more contrast.
     /// - Returns: The colors of each control in each of its states.
-    private static func palettes(hasMoreContrast: Bool) -> [ControlPalette] {
+    private static func palettes(hasMoreContrast: Bool) -> [Palette] {
         [false, true].flatMap { isTouched in
             DbfButtonVariant.allCases
                 .map { $0.palette(isTouched: isTouched, hasMoreContrast: hasMoreContrast) }
@@ -61,7 +61,7 @@ struct PaletteTests {
     ///   - palette: The colors of a control that people can use.
     ///   - ground: The surface on which it stands.
     @Test(arguments: usable + titles, Ground.all)
-    func makesWordsEasyToRead(palette: ControlPalette, ground: Ground) {
+    func makesWordsEasyToRead(palette: Palette, ground: Ground) {
         let colors = SeenColors(of: palette, on: ground)
         let contrast = Contrast(of: colors.words, on: colors.ground)
         #expect(contrast.ratio >= ground.appearance.leastContrastOfWords)
@@ -73,7 +73,7 @@ struct PaletteTests {
     ///   - palette: The colors of a control that people cannot use.
     ///   - ground: The surface on which it stands.
     @Test(arguments: unavailable, Ground.all)
-    func keepsUnavailableWordsReadable(palette: ControlPalette, ground: Ground) {
+    func keepsUnavailableWordsReadable(palette: Palette, ground: Ground) {
         let colors = SeenColors(of: palette, on: ground)
         #expect(Contrast(of: colors.words, on: colors.ground).ratio >= 4.5)
     }
@@ -84,7 +84,7 @@ struct PaletteTests {
     ///
     /// - Parameter palette: The colors of the control.
     @Test(arguments: unavailable)
-    func quietsWhatPeopleCannotUse(palette: ControlPalette) {
+    func quietsWhatPeopleCannotUse(palette: Palette) {
         #expect([.textDisabled, .onSelectedDisabled].contains(palette.words))
         #expect([.clear, Paint(.surfaceDisabled), Paint(.selectedDisabled)].contains(palette.fill))
         #expect([.clear, Paint(.borderDisabled), Paint(.selectedDisabled)].contains(palette.frame))
@@ -98,7 +98,7 @@ struct PaletteTests {
     ///   - palette: The colors of a control that people can use.
     ///   - ground: The surface on which it stands.
     @Test(arguments: usable.filter { $0.frame != .clear || $0.fill != .clear }, Ground.all)
-    func makesControlsEasyToFind(palette: ControlPalette, ground: Ground) {
+    func makesControlsEasyToFind(palette: Palette, ground: Ground) {
         let colors = SeenColors(of: palette, on: ground)
         let ratios = [colors.ground, colors.frame].map { Contrast(of: $0, on: colors.surroundings).ratio }
         #expect(ratios.contains { $0 >= ground.appearance.leastContrastOfShapes })
@@ -112,7 +112,7 @@ struct PaletteTests {
     ///   - palette: The colors of a control with such a line.
     ///   - ground: The surface on which it stands.
     @Test(arguments: lined, Ground.all.filter(\.appearance.hasMoreContrast))
-    func setsSecondLinesApart(palette: ControlPalette, ground: Ground) {
+    func setsSecondLinesApart(palette: Palette, ground: Ground) {
         let colors = SeenColors(of: palette, on: ground)
         let contrast = Contrast(of: colors.innerLine, on: colors.ground)
         #expect(contrast.ratio >= ground.appearance.leastContrastOfShapes)
@@ -124,7 +124,7 @@ struct PaletteTests {
     ///   - palette: The colors of a field that people can use.
     ///   - ground: The background of a page.
     @Test(arguments: fields, page)
-    func makesFieldsEasyToUse(palette: ControlPalette, ground: Ground) {
+    func makesFieldsEasyToUse(palette: Palette, ground: Ground) {
         let colors = SeenColors(of: palette, on: ground)
         let words = Contrast(of: colors.words, on: colors.ground)
         let frame = Contrast(of: colors.frame, on: colors.surroundings)

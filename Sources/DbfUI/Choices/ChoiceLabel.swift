@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The words on a toggle button or on a segment, with their symbol.
+/// The words on a toggle button, on a segment or on a button in a toolbar, with their symbol.
 struct ChoiceLabel: View {
     /// What stands on the control.
     let words: ChoiceWords
@@ -23,7 +23,7 @@ struct ChoiceLabel: View {
             } icon: {
                 DbfSymbol(icon)
             }
-            .labelStyle(SymbolBesideWords())
+            .labelStyle(SymbolBesideWords(isSymbolLast: icon == .forward))
         } else {
             Text(words.title)
         }

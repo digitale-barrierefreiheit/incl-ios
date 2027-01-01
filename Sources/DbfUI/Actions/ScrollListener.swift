@@ -1,35 +1,12 @@
-import SwiftUI
 import UIKit
 
-/// Hears when people scroll anywhere in the window, with a finger, a mouse or a trackpad.
+/// Hears when people scroll anywhere in a window, with a finger, a mouse or a trackpad.
 ///
-/// The view itself shows nothing, and every other gesture works as before.
-struct ScrollListener: UIViewRepresentable {
+/// Every other gesture works as before.
+@MainActor
+final class ScrollListener: NSObject, UIGestureRecognizerDelegate {
     /// What happens then.
-    let onScroll: @MainActor () -> Void
-
-    /// Creates what listens.
-    ///
-    /// - Parameter context: The surroundings.
-    /// - Returns: A view without content.
-    func makeUIView(context: Context) -> PanListener {
-        PanListener()
-    }
-
-    /// Hands over what happens then.
-    ///
-    /// - Parameters:
-    ///   - listener: The view without content.
-    ///   - context: The surroundings.
-    func updateUIView(_ listener: PanListener, context: Context) {
-        listener.onPan = onScroll
-    }
-}
-
-/// Hears fingers that move over the window in which it stands.
-final class PanListener: UIView, UIGestureRecognizerDelegate {
-    /// What happens then.
-    var onPan: @MainActor () -> Void = {}
+    private let onScroll: @MainActor () -> Void
 
     /// Notices the movement.
     private lazy var recognizer: UIPanGestureRecognizer = {
@@ -39,21 +16,28 @@ final class PanListener: UIView, UIGestureRecognizerDelegate {
         return pan
     }()
 
-    /// Begins to listen to the new window, and no longer to the old one.
+    /// Prepares to listen.
     ///
-    /// - Parameter newWindow: The new window, or nothing if the view disappears.
-    override func willMove(toWindow newWindow: UIWindow?) {
-        super.willMove(toWindow: newWindow)
-        window?.removeGestureRecognizer(recognizer)
-        newWindow?.addGestureRecognizer(recognizer)
+    /// - Parameter onScroll: What happens when people scroll.
+    init(onScroll: @escaping @MainActor () -> Void) {
+        self.onScroll = onScroll
+    }
+
+    /// Listens in a window, and no longer in the one before.
+    ///
+    /// - Parameter window: The window.
+    func listen(in window: UIWindow) {
+        guard recognizer.view !== window else { return }
+        recognizer.view?.removeGestureRecognizer(recognizer)
+        window.addGestureRecognizer(recognizer)
     }
 
     /// Tells about the movement, and leaves it to the other gestures.
     ///
     /// - Parameter gestureRecognizer: What has noticed the movement.
     /// - Returns: Always `false`, so that the movement stays without any effect here.
-    override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-        onPan()
+    func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        onScroll()
         return false
     }
 

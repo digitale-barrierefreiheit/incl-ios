@@ -102,13 +102,13 @@ extension DbfTokens {
         /// Token `color.role.emphasis-ring`.
         public static let emphasisRing = Colors.blue800
 
-        /// Crisp shadow of an emphasis card that stands apart (D-072), which `roles-emphasis` hands to the
-        /// card as its `shadow`: in light mode the gray of every other card's shadow, in dark mode Blue 800,
-        /// a step lighter than the card's Blue 900. There the offset reads as a lighter edge of the navy
-        /// layer in its own hue, not as a shadow cast by the light of „Ebenen“; a gray edge behind navy
-        /// looked like a plate out of register (design-critic, 2026-12-19). In dark mode it differs from the
-        /// page by 1.6 : 1, as the shadow of other cards does, and from the card by 1.3 : 1; in light mode it
-        /// is the shadow of other cards. Paper shows no shadow.
+        /// Crisp shadow of an emphasis card that stands apart, which `roles-emphasis` hands to the card as
+        /// its `shadow`: in light mode the gray of every other card's shadow, in dark mode Blue 800, a step
+        /// lighter than the card's Blue 900. There the offset reads as a lighter edge of the navy layer in
+        /// its own hue, not as a shadow cast by the light of „Ebenen“; a gray edge behind navy looked like a
+        /// plate out of register. In dark mode it differs from the page by 1.6 : 1, as the shadow of other
+        /// cards does, and from the card by 1.3 : 1; in light mode it is the shadow of other cards. Paper
+        /// shows no shadow.
         ///
         /// Token `color.role.emphasis-shadow`.
         public static let emphasisShadow = Colors.neutral200
@@ -131,16 +131,23 @@ extension DbfTokens {
         /// Token `color.role.error-surface`.
         public static let errorSurface = Colors.red100
 
-        /// Focus of a link in running text: in Jetpack Compose its fill (D-073), on websites the inner line
-        /// of its focus ring, which stands out from the surface (D-077). Neutral 950 on light surfaces,
-        /// yellow in dark mode and on the emphasis surface (`emphasis-focus-in-text`).
+        /// Focus of a link in running text: in Jetpack Compose its fill, on websites the inner line of its
+        /// focus ring, which stands out from the surface. Neutral 950 on light surfaces, yellow in dark mode
+        /// and on the emphasis surface (`emphasis-focus-in-text`).
         ///
         /// Token `color.role.focus-in-text`.
         public static let focusInText = Colors.neutral950
 
+        /// Inner line of the focus ring around a control: dark in light and in dark mode. On a dark page it
+        /// looks like a gap, which keeps the yellow line apart from a light blue fill (1.5 : 1 beside each
+        /// other).
+        ///
         /// Token `color.role.focus-inner`.
         public static let focusInner = Colors.neutral950
 
+        /// Outer line of the focus ring around a control: yellow in light and in dark mode. It shows the
+        /// focus on dark surfaces, the inner line on light ones.
+        ///
         /// Token `color.role.focus-outer`.
         public static let focusOuter = Colors.brandYellow
 
@@ -148,14 +155,13 @@ extension DbfTokens {
         public static let heading = Colors.blue900
 
         /// Bar and symbol of an important notice: colours of the brand, the navy of the website on light
-        /// surfaces and paper, the yellow of the logo in dark mode; its word stays in the text color (D-036,
-        /// D-040).
+        /// surfaces and paper, the yellow of the logo in dark mode; its word stays in the text color.
         ///
         /// Token `color.role.important`.
         public static let important = Colors.blue800
 
         /// Surface of an important notice: as calm as the other four types, in neutral instead of a hue of
-        /// its own; its content keeps the calm roles (D-040).
+        /// its own; its content keeps the calm roles.
         ///
         /// Token `color.role.important-surface`.
         public static let importantSurface = Colors.neutral50
@@ -188,19 +194,20 @@ extension DbfTokens {
 
         /// Focus of a link in running text: in Jetpack Compose its text, underline and symbols on
         /// `focus-in-text` (14.2 : 1), on websites the outer line of its focus ring, on which the text after
-        /// the link stays readable (10.6 : 1, in dark mode 13.7 : 1; D-077).
+        /// the link stays readable (10.6 : 1, in dark mode 13.7 : 1).
         ///
         /// Token `color.role.on-focus-in-text`.
         public static let onFocusInText = Colors.brandYellow
 
         /// Words, symbol and check mark on a toggle button or a segment that is on and on the chosen
-        /// possibility in the open list of a dropdown, knob and check mark of a switch that is on (D-081).
+        /// possibility in the open list of a dropdown, knob and check mark of a switch that is on, and the
+        /// number in the box of a Pagination.
         ///
         /// Token `color.role.on-selected`.
         public static let onSelected = Colors.neutral0
 
         /// Words, symbol and check mark on a toggle button, a segment or a checkbox that is on but not
-        /// available, and knob and check mark of such a switch (D-081, proposed).
+        /// available, and knob and check mark of such a switch.
         ///
         /// Token `color.role.on-selected-disabled`.
         public static let onSelectedDisabled = Colors.neutral0
@@ -214,13 +221,12 @@ extension DbfTokens {
         /// Token `color.role.selected`.
         public static let selected = Colors.blue800
 
-        /// Surface of a toggle button, a segment or a checkbox that is on but not available (D-078), and of a
-        /// switch (D-081, proposed), and the knob of such a switch that is off: the fill stays and loses its
-        /// color. It stands out by 4.3 : 1 from one that is off and not available, in dark mode by 3.7 : 1,
-        /// so that people see at a glance what was chosen, also without a check mark. On paper a checkbox has
-        /// no fill. With more contrast it stays as it is: a step further it would come closer to the blue of
-        /// one that is available, 1.4 : 1 instead of 1.5 : 1, while now the two are 2.1 : 1 apart, in dark
-        /// mode 2.7 : 1 (D-088, item 8, proposed).
+        /// Surface of a toggle button, a segment or a checkbox that is on but not available, and of a switch,
+        /// and the knob of such a switch that is off: the fill stays and loses its color. It stands out by
+        /// 4.3 : 1 from one that is off and not available, in dark mode by 3.7 : 1, so that people see at a
+        /// glance what was chosen, also without a check mark. On paper a checkbox has no fill. With more
+        /// contrast it stays as it is: a step further it would come closer to the blue of one that is
+        /// available, 1.4 : 1 instead of 1.5 : 1, while now the two are 2.1 : 1 apart, in dark mode 2.7 : 1.
         ///
         /// Token `color.role.selected-disabled`.
         public static let selectedDisabled = Colors.neutral600
@@ -228,12 +234,11 @@ extension DbfTokens {
         /// Token `color.role.selected-hover`.
         public static let selectedHover = Colors.blue900
 
-        /// Crisp shadow of every card that stands apart, a decoration (D-072): a step closer to the page than
-        /// the separators (`border`), which frame a plain card, so that the shadow stays subtle and shy (the
-        /// association, 2026-12-19); the link of a card is known by the underline of its title, not by the
-        /// shadow. Neutral 200 in light mode; Neutral 800 in dark mode, lighter than the card, where it reads
-        /// as a lighter edge of the layer, because a darker shadow would vanish on Neutral 950. Paper shows
-        /// no shadow.
+        /// Crisp shadow of every card that stands apart, a decoration: a step closer to the page than the
+        /// separators (`border`), which frame a plain card, so that the shadow stays subtle and shy; the link
+        /// of a card is known by the underline of its title, not by the shadow. Neutral 200 in light mode;
+        /// Neutral 800 in dark mode, lighter than the card, where it reads as a lighter edge of the layer,
+        /// because a darker shadow would vanish on Neutral 950. Paper shows no shadow.
         ///
         /// Token `color.role.shadow`.
         public static let shadow = Colors.neutral200
@@ -253,8 +258,8 @@ extension DbfTokens {
         public static let surfaceCode = Colors.neutral50
 
         /// Surface of text fields, text areas, dropdowns, empty checkboxes, radio buttons, primary buttons
-        /// and of toggle buttons, segments and switches that are off, while they are not available (disabled,
-        /// D-071): a pale gray, on which `text-disabled` keeps 6.5 : 1 in light mode and 7.6 : 1 in dark
+        /// and of toggle buttons, segments and switches that are off, while they are not available
+        /// (disabled): a pale gray, on which `text-disabled` keeps 6.5 : 1 in light mode and 7.6 : 1 in dark
         /// mode, although WCAG exempts disabled controls. The emphasis surface sets it to itself, because a
         /// pale gray would glare there. Read-only fields have no surface; they look like text.
         ///
@@ -267,9 +272,9 @@ extension DbfTokens {
         /// Token `color.role.surface-emphasis`.
         public static let surfaceEmphasis = Colors.blue900
 
-        /// Surface of a plain card (D-072): the page background in light mode and on paper; Neutral 900 in
-        /// dark mode, a step lighter than the page (1.24 : 1); its frame (`border`) carries the edge. Also of
-        /// the open list of a dropdown, which lies above the page (D-081); its frame is `border-control`.
+        /// Surface of a plain card: the page background in light mode and on paper; Neutral 900 in dark mode,
+        /// a step lighter than the page (1.24 : 1); its frame (`border`) carries the edge. Also of the open
+        /// list of a dropdown, which lies above the page; its frame is `border-control`.
         ///
         /// Token `color.role.surface-raised`.
         public static let surfaceRaised = Colors.neutral0
@@ -277,9 +282,9 @@ extension DbfTokens {
         /// Token `color.role.text`.
         public static let text = Colors.neutral950
 
-        /// Words, symbols and marks of a control that is not available (D-071): the gray of `text-muted`. A
-        /// role of its own, because it stays as it is with more contrast, where every other word gets
-        /// stronger: a control that is not available must not look available there (D-088).
+        /// Words, symbols and marks of a control that is not available: the gray of `text-muted`. A role of
+        /// its own, because it stays as it is with more contrast, where every other word gets stronger: a
+        /// control that is not available must not look available there.
         ///
         /// Token `color.role.text-disabled`.
         public static let textDisabled = Colors.neutral700

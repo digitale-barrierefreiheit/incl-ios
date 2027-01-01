@@ -22,21 +22,19 @@ private struct LinkCardFace: View {
     /// Whether a pointer rests on the card.
     let isUnderPointer: Bool
 
-    /// Whether a keyboard has moved the focus to the card.
-    @Environment(\.isFocused) private var isFocused
-
     /// How people look at the colors.
     @Environment(\.appearance) private var appearance
 
     /// The words on their surface.
     var body: some View {
         configuration.label
+            .withoutLinks(in: .text)
             .modifier(CardSurface(look: .link(attention, hasMoreContrast: appearance.hasMoreContrast)))
     }
 
     /// How close somebody is to opening the card.
     private var attention: CardAttention {
-        if configuration.isPressed || isFocused { return .held }
+        if configuration.isPressed { return .held }
         return isUnderPointer ? .pointedAt : .none
     }
 }

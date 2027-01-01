@@ -46,9 +46,12 @@ public struct DbfCheckbox: View {
     }
 
     /// The legend, and the checkbox below it.
+    ///
+    /// VoiceOver knows the name of the checkbox from the toggle. If it found the words inside as well, it
+    /// would offer a second action with this name.
     public var body: some View {
         ChoiceGroup(question: question) {
-            Toggle(isOn: $isOn) { Text(label) }
+            Toggle(isOn: $isOn) { Text(label).accessibilityHidden(true) }
                 .toggleStyle(CheckboxStyle())
                 .accessibilityLabel(question.spoken(Text(label)))
                 .accessibilityInputLabels([label])

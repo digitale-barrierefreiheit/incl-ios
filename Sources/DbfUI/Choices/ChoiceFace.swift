@@ -20,6 +20,9 @@ struct ChoiceFace: View {
     /// How much room a line leaves for words.
     @Environment(\.lineRoom) private var lineRoom
 
+    /// How the toolbar around a segment looks.
+    @Environment(\.toolbar) private var toolbar
+
     /// How large the person reads.
     @TextScale private var textScale: CGFloat
 
@@ -30,51 +33,40 @@ struct ChoiceFace: View {
     ///
     /// When the control switches, only its colors fade. Nothing in it slides.
     var body: some View {
-        HStack(spacing: composition.gap * textScale) {
-            if composition.hasRoomForCheckMark { checkMark }
-            label
-        }
-        .dbfTextStyle(.button)
-        .multilineTextAlignment(
-            composition.hasRoomForCheckMark || composition.fillsLine ? .leading : .center
-        )
-        .padding(.horizontal, composition.margin * textScale)
-        .padding(.vertical, verticalMargin)
-        .frame(
-            maxWidth: isInRow || composition.fillsLine ? .infinity : nil,
-            maxHeight: isInRow ? .infinity : nil,
-            alignment: composition.fillsLine ? .leading : .center
-        )
-        .animation(nil, value: style.isOn)
-        .modifier(surface)
+        WordsBehindCheckMark(composition: composition) { label.withoutLinks(in: palette.words) }
+            .dbfTextStyle(.button)
+            .multilineTextAlignment(
+                composition.hasRoomForCheckMark || composition.fillsLine ? .leading : .center
+            )
+            .padding(.horizontal, composition.margin * textScale)
+            .padding(.vertical, toolbar?.roomAboveWords ?? verticalMargin)
+            .frame(
+                maxWidth: isInRow || composition.fillsLine ? .infinity : nil,
+                maxHeight: isInRow ? .infinity : nil,
+                alignment: composition.fillsLine ? .leading : .center
+            )
+            .animation(nil, value: style.isOn)
+            .modifier(surface)
     }
 
-    /// The check mark in its room, which stays empty while the control is off.
-    private var checkMark: some View {
-        CheckMark(square: composition.checkMarkSquare)
-            .frame(width: checkMarkRoom, height: checkMarkRoom)
-            .opacity(style.isOn ? 1 : 0)
-    }
-
-    /// The width and the height of the room in which the check mark stands.
-    private var checkMarkRoom: CGFloat {
-        composition.checkMarkRoom * textScale
-    }
-
-    /// The state in this moment.
-    private var state: ChoiceState {
-        ChoiceState(
+    /// The colors in this moment.
+    ///
+    /// In a toolbar, a segment lies on the color of the page like the buttons beside it.
+    private var palette: Palette {
+        var colors = ChoiceState(
             isOn: style.isOn,
             isEnabled: isEnabled,
             isTouched: isTouched,
             hasMoreContrast: appearance.hasMoreContrast
-        )
+        ).palette
+        if toolbar != nil { colors.ground = Paint(.background) }
+        return colors
     }
 
     /// The surface below the words.
-    private var surface: ControlSurface {
+    private var surface: ControlSurface<RoundedEnds> {
         ControlSurface(
-            palette: state.palette,
+            palette: palette,
             shape: RoundedEnds(style.place.roundedEnds),
             smallestSize: style.place.smallestSize
         )
@@ -85,6 +77,7 @@ struct ChoiceFace: View {
         ChoiceComposition(
             words: style.words,
             isOn: style.isOn,
+            hasMoreContrast: appearance.hasMoreContrast,
             arrangement: style.place.arrangement,
             room: lineRoom
         )

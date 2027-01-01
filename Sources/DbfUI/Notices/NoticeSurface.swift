@@ -13,7 +13,10 @@ struct NoticeSurface: ViewModifier {
     /// Whether the words need the room of the margins.
     @Environment(\.isRoomScarce) private var isRoomScarce
 
-    /// Draws the surface and the bar.
+    /// How people look at the colors.
+    @Environment(\.appearance) private var appearance
+
+    /// Draws the surface, the bar and, for people who have asked for more contrast, a frame.
     ///
     /// - Parameter content: The words, which stay as narrow as lines that are easy to read.
     /// - Returns: The notice, as wide as its place in the layout.
@@ -31,6 +34,12 @@ struct NoticeSurface: ViewModifier {
                 Rectangle()
                     .fill(.dbf(type.accent))
                     .frame(width: DbfTokens.Sizes.borderAccent)
+            }
+            .overlay {
+                Rectangle().strokeBorder(
+                    type.frame(hasMoreContrast: appearance.hasMoreContrast),
+                    lineWidth: DbfTokens.Sizes.borderHairline
+                )
             }
     }
 

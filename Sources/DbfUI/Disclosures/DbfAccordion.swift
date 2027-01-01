@@ -50,7 +50,7 @@ public struct DbfAccordion<Content: View>: View {
             }
         }
         .environment(\.disclosurePlace, .accordion)
-        .environment(\.openSection, allowsMultiple ? nil : $openSection)
+        .environment(\.openSection, allowsMultiple ? nil : openSection)
         .modifier(TitleHold(openSection: openSection))
         .dbfReadingWidth()
     }

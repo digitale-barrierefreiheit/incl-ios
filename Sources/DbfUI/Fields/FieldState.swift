@@ -10,15 +10,15 @@ struct FieldState: Equatable {
     var isTouched = false
 
     /// The colors of the field.
-    var palette: ControlPalette {
+    var palette: Palette {
         guard isEnabled else {
-            return ControlPalette(
+            return Palette(
                 words: .textDisabled,
                 fill: Paint(.surfaceDisabled),
                 frame: Paint(.borderDisabled)
             )
         }
-        return ControlPalette(
+        return Palette(
             words: .text,
             fill: Paint(.background),
             frame: Paint(frame),

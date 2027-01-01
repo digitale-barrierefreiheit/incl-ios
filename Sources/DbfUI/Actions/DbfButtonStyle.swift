@@ -13,12 +13,20 @@ public struct DbfButtonStyle: ButtonStyle {
     /// Where the action leads.
     var direction = DbfButtonDirection.forward
 
+    /// Whether the button can do something now.
+    ///
+    /// Some buttons turn gray, but people can still press them to learn why.
+    var isAvailable = true
+
+    /// Whether the words stand closer to the frame, so that two buttons have room side by side.
+    var isTight = false
+
     /// Draws the button.
     ///
     /// - Parameter configuration: The words of the button, and whether somebody presses it.
     /// - Returns: The button.
     public func makeBody(configuration: Configuration) -> some View {
-        ButtonFace(configuration: configuration, variant: variant, direction: direction)
+        ButtonFace(configuration: configuration, look: self)
     }
 }
 

@@ -40,7 +40,7 @@ private struct DisclosureRow: View {
     /// around them.
     var body: some View {
         arrangement {
-            configuration.label.foregroundStyle(palette.title)
+            configuration.label.withoutLinks(in: palette.title)
             DisclosureSign(isExpanded: isExpanded).foregroundStyle(palette.sign)
         }
         .dbfTextStyle(.label)

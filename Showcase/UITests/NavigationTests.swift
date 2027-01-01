@@ -28,6 +28,15 @@ final class NavigationTests: XCTestCase {
         }
     }
 
+    /// VoiceOver reads the name of an area with what waits there, and no number a second time.
+    func testSaysHowMuchWaits() {
+        let app = XCUIApplication.launched(at: .exhibition(from: .navigation))
+        app.goOn(to: "navigation-count")
+        let area = app.element(.button, named: "Nachrichten")
+        XCTAssertEqual(area.label, "Nachrichten, 3 neue")
+        XCTAssertEqual(area.value as? String ?? "", "")
+    }
+
     /// The names of all areas stand out, also if the navigation appears in an app that is already running.
     ///
     /// - Throws: An error if there is no picture of a name.

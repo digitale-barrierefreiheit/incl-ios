@@ -64,6 +64,20 @@ struct Picture {
         colors == other.colors
     }
 
+    /// Measures how much of the height of this picture looks different in another one.
+    ///
+    /// - Parameter other: The other picture.
+    /// - Returns: The height in points, or nothing if the pictures have different sizes.
+    func heightOfDifference(to other: Picture) -> CGFloat? {
+        let length = image.bytesPerRow
+        guard colors.count == other.colors.count, length == other.image.bytesPerRow else { return nil }
+        let rows = stride(from: 0, to: colors.count, by: length).filter { start in
+            let row = start..<min(start + length, colors.count)
+            return colors[row] != other.colors[row]
+        }
+        return CGFloat(rows.count) / pixelsPerPoint
+    }
+
     /// Whether the view draws something at a place.
     ///
     /// - Parameter place: The place in the coordinates of the view, which are negative before and above it.

@@ -3,8 +3,8 @@ import SwiftUI
 
 /// The screen for an example that stands alone.
 struct Stage<Content: View>: View {
-    /// The name of the picture in the manual.
-    let name: String
+    /// The name of the picture in the manual, or nothing as long as the example does not look like it.
+    let name: String?
 
     /// The example, which may reach from one edge of the screen to the other.
     @ViewBuilder let content: Content

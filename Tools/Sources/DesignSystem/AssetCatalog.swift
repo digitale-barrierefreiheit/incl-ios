@@ -21,14 +21,26 @@ struct AssetCatalog {
     /// - Parameters:
     ///   - name: The name by which the app finds the drawing.
     ///   - svg: The drawing.
-    mutating func add(_ name: String, svg: String) {
+    ///   - isMirrored: Whether the system mirrors the drawing where people read from right to left.
+    mutating func add(_ name: String, svg: String, isMirrored: Bool = false) {
         files["\(name).imageset/\(name).svg"] = svg.replacing("currentColor", with: "#000") + "\n"
-        files["\(name).imageset/Contents.json"] = """
+        files["\(name).imageset/Contents.json"] = settings(of: "\(name).svg", isMirrored: isMirrored)
+    }
+
+    /// Says how an app shows a drawing.
+    ///
+    /// - Parameters:
+    ///   - file: The file with the drawing.
+    ///   - isMirrored: Whether the system mirrors the drawing where people read from right to left.
+    /// - Returns: The file that Xcode reads.
+    private func settings(of file: String, isMirrored: Bool) -> String {
+        let direction = isMirrored ? ",\n      \"language-direction\" : \"left-to-right\"" : ""
+        return """
             {
               "images" : [
                 {
-                  "filename" : "\(name).svg",
-                  "idiom" : "universal"
+                  "filename" : "\(file)",
+                  "idiom" : "universal"\(direction)
                 }
               ],
               "info" : {

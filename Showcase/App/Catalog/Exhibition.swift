@@ -19,13 +19,14 @@ struct Exhibition: View {
     ///
     /// The button stands outside of the example, so that its picture does not show it. Around both is the
     /// color of a page, but no surface: that would change the buttons which the system draws in its bars.
+    /// Every example begins anew, also if it consists of the same parts as the one before it.
     var body: some View {
         Group(subviews: pages) { examples in
             VStack(alignment: .leading, spacing: 0) {
                 Button("Nächstes Beispiel") { position += 1 }
                     .buttonStyle(.dbfQuiet)
                     .disabled(position + 1 >= examples.count)
-                examples[position]
+                examples[position].id(position)
             }
         }
         .background(.dbf(.background))

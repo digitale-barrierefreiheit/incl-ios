@@ -7,7 +7,7 @@ struct ColorRoleFile {
     ///
     /// - Parameter tokens: The tokens of light mode.
     init(tokens: [DesignToken]) {
-        roles = tokens.filter { $0.path.starts(with: ["color", "role"]) }
+        roles = tokens.filter { $0.isForApps && $0.path.starts(with: ["color", "role"]) }
     }
 
     /// Writes the enumeration in Swift.

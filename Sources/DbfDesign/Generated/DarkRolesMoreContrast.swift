@@ -110,38 +110,34 @@ extension DbfTokens {
         public static let error = Colors.red300
 
         /// Token `color.role.error-surface`.
-        public static let errorSurface = Colors.neutral900
+        public static let errorSurface = Colors.neutralTintedDarkerRed
 
         /// Token `color.role.focus-in-text`.
         public static let focusInText = Colors.brandYellow
 
         /// Token `color.role.focus-inner`.
-        public static let focusInner = Colors.brandYellow
+        public static let focusInner = Colors.neutral950
 
         /// Token `color.role.focus-outer`.
-        public static let focusOuter = Colors.neutral950
+        public static let focusOuter = Colors.brandYellow
 
         /// Token `color.role.heading`.
         public static let heading = Colors.neutral0
 
         /// Bar and symbol of an important notice: colours of the brand, the navy of the website on light
-        /// surfaces and paper, the yellow of the logo in dark mode; its word stays in the text color (D-036,
-        /// D-040).
+        /// surfaces and paper, the yellow of the logo in dark mode; its word stays in the text color.
         ///
         /// Token `color.role.important`.
         public static let important = Colors.brandYellow
 
-        /// Surface of an important notice: as calm as the other four types, in neutral instead of a hue of
-        /// its own; its content keeps the calm roles (D-040).
-        ///
         /// Token `color.role.important-surface`.
-        public static let importantSurface = Colors.neutral900
+        public static let importantSurface = Colors.neutralTintedDarkerYellow
 
         /// Token `color.role.info`.
         public static let info = Colors.blue300
 
         /// Token `color.role.info-surface`.
-        public static let infoSurface = Colors.neutral900
+        public static let infoSurface = Colors.neutralTintedDarkerBlue
 
         /// Token `color.role.link`.
         public static let link = Colors.blue200
@@ -194,7 +190,7 @@ extension DbfTokens {
         public static let success = Colors.green300
 
         /// Token `color.role.success-surface`.
-        public static let successSurface = Colors.neutral900
+        public static let successSurface = Colors.neutralTintedDarkerGreen
 
         /// Token `color.role.surface-calm`.
         public static let surfaceCalm = Colors.neutral900
@@ -227,6 +223,6 @@ extension DbfTokens {
         public static let warning = Colors.amber300
 
         /// Token `color.role.warning-surface`.
-        public static let warningSurface = Colors.neutral900
+        public static let warningSurface = Colors.neutralTintedDarkerAmber
     }
 }

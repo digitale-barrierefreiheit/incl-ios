@@ -36,18 +36,25 @@ struct ImportedDesignSystemTests {
         }
     }
 
-    /// All sizes that the design system itself writes for iOS have the same names and values here.
+    /// All numbers that the design system itself writes for iOS have the same names and values here.
     ///
+    /// - Parameters:
+    ///   - family: The enumeration that holds the numbers, both here and there.
+    ///   - count: How many of them there are at least.
     /// - Throws: An error if a file is missing.
-    @Test func matchesTheSizesOfTheDesignSystem() throws {
+    @Test(arguments: [("Sizes", 50), ("Icon", 3), ("Tint", 2), ("Layout", 4), ("Ring", 1)])
+    func matchesTheNumbersOfTheDesignSystem(family: String, count: Int) throws {
         let original = try text(
             at: Self.designSystem.appending(path: "packages/tokens/swift/DbfTokens.swift")
         )
-        let sizes = try text(at: Self.library.appending(path: "Sources/DbfDesign/Generated/Sizes.swift"))
-        let constants = original.matches(of: /static let \w+: CGFloat = [\d.]+/).map(\.output)
-        #expect(constants.count > 50)
-        for constant in constants where !constant.contains("let scale") {
-            #expect(sizes.contains("public \(constant)\n"), "\(constant)")
+        let generated = try text(
+            at: Self.library.appending(path: "Sources/DbfDesign/Generated/\(family).swift")
+        )
+        let numbers = original.components(separatedBy: "public enum ").first { $0.hasPrefix("\(family) {") }
+        let constants = numbers?.matches(of: /static let \w+: \[?\w+\]? = [\[\], \d.]+/).map(\.output) ?? []
+        #expect(constants.count >= count)
+        for constant in constants {
+            #expect(generated.contains("public \(constant)\n"), "\(constant)")
         }
     }
 

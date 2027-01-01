@@ -24,9 +24,10 @@ struct SeenColors {
     /// - Parameters:
     ///   - palette: The colors of the control.
     ///   - surface: The surface on which the control stands, and the mode.
-    init(of palette: ControlPalette, on surface: Ground) {
+    init(of palette: Palette, on surface: Ground) {
         surroundings = surface.color(of: .background)
-        ground = Self.lay(palette.fill, over: surroundings, on: surface)
+        let below = Self.lay(palette.ground, over: surroundings, on: surface)
+        ground = Self.lay(palette.fill, over: below, on: surface)
         frame = Self.lay(palette.frame, over: ground, on: surface)
         innerLine = Self.lay(palette.innerLine, over: ground, on: surface)
         words = surface.color(of: palette.words)

@@ -12,8 +12,7 @@ struct ActionButton<Label: View>: View {
     var body: some View {
         ActionStart { begin in
             Button {
-                begin()
-                action()
+                if begin() { action() }
             } label: {
                 label
             }

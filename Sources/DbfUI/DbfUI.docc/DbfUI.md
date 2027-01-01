@@ -47,6 +47,14 @@ which component, and how to write its words.
 - ``DbfButtonStyle``
 - ``DbfIconButtonSymbol``
 
+### Toolbars
+
+- ``DbfToolbar``
+- ``DbfToolbarGroup``
+- ``DbfToolbarButton``
+- ``DbfToolbarLook``
+- ``DbfToolbarLabels``
+
 ### Choices
 
 - ``DbfCheckbox``
@@ -63,6 +71,7 @@ which component, and how to write its words.
 - ``DbfTextField``
 - ``DbfTextArea``
 - ``DbfDropdown``
+- ``DbfSelectionList``
 
 ### Notices
 
@@ -71,6 +80,22 @@ which component, and how to write its words.
 - ``DbfNoticeAnnouncement``
 - ``DbfErrorSummary``
 - ``DbfFormErrors``
+
+### Progress
+
+- ``DbfLoading``
+- ``DbfProgress``
+- ``DbfGoal``
+
+### Badges
+
+- ``DbfBadge``
+- ``DbfBadgeType``
+- ``DbfBadgeCount``
+
+### Tips
+
+- ``DbfTipViewStyle``
 
 ### Links
 
@@ -82,6 +107,11 @@ which component, and how to write its words.
 
 - ``DbfCardList``
 - ``DbfCard``
+
+### Carousels
+
+- ``DbfCarousel``
+- ``DbfCarouselItem``
 
 ### Disclosures
 

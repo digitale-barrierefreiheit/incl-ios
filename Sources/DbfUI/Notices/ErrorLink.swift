@@ -20,9 +20,7 @@ struct ErrorLink: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: gap) {
             if !isRoomScarce { point }
-            Button {
-                lead()
-            } label: {
+            ActionButton(action: lead) {
                 Text(verbatim: message).underline()
             }
             .buttonStyle(LinkStyle())

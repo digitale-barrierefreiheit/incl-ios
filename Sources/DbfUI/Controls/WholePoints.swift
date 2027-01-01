@@ -10,7 +10,7 @@ struct WholePoints: Layout {
     /// - Parameter proposal: The room that is there.
     /// - Returns: The room in whole points, which is not larger.
     static func room(within proposal: ProposedViewSize) -> ProposedViewSize {
-        ProposedViewSize(width: proposal.width?.rounded(.down), height: proposal.height?.rounded(.down))
+        ProposedViewSize(width: proposal.width?.wholePoints, height: proposal.height?.wholePoints)
     }
 
     /// Finds the size of the view.

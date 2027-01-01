@@ -7,6 +7,9 @@ nonisolated struct RoundedEnds: InsettableShape {
     /// The sides whose two corners are rounded.
     private let ends: Edge.Set
 
+    /// How round the corners are at most.
+    private let radius: CGFloat
+
     /// How far the shape stays away from its bounds.
     private let inset: CGFloat
 
@@ -17,18 +20,22 @@ nonisolated struct RoundedEnds: InsettableShape {
 
     /// Creates a shape that fills its bounds.
     ///
-    /// - Parameter ends: The sides whose two corners are rounded.
-    init(_ ends: Edge.Set) {
-        self.init(ends, inset: 0)
+    /// - Parameters:
+    ///   - ends: The sides whose two corners are rounded.
+    ///   - radius: How round the corners are at most. A lower shape has half circles at its ends.
+    init(_ ends: Edge.Set, radius: CGFloat = DbfTokens.Sizes.radiusButtonEnd) {
+        self.init(ends, radius: radius, inset: 0)
     }
 
     /// Creates a shape.
     ///
     /// - Parameters:
     ///   - ends: The sides whose two corners are rounded.
+    ///   - radius: How round the corners are at most.
     ///   - inset: How far the shape stays away from its bounds.
-    private init(_ ends: Edge.Set, inset: CGFloat) {
+    private init(_ ends: Edge.Set, radius: CGFloat, inset: CGFloat) {
         self.ends = ends
+        self.radius = radius
         self.inset = inset
     }
 
@@ -37,8 +44,8 @@ nonisolated struct RoundedEnds: InsettableShape {
     /// - Parameter rect: The bounds of the shape.
     /// - Returns: The outline.
     func path(in rect: CGRect) -> Path {
-        let radius = max(0, min(DbfTokens.Sizes.radiusButtonEnd, rect.height / 2) - inset)
-        return UnevenRoundedRectangle(cornerRadii: cornerRadii(radius), style: .circular)
+        let seenRadius = max(0, min(radius, rect.height / 2) - inset)
+        return UnevenRoundedRectangle(cornerRadii: cornerRadii(seenRadius), style: .circular)
             .path(in: rect.insetBy(dx: inset, dy: inset))
     }
 
@@ -47,7 +54,7 @@ nonisolated struct RoundedEnds: InsettableShape {
     /// - Parameter amount: How far each side moves inward.
     /// - Returns: The smaller shape.
     func inset(by amount: CGFloat) -> RoundedEnds {
-        RoundedEnds(ends, inset: inset + amount)
+        RoundedEnds(ends, radius: radius, inset: inset + amount)
     }
 
     /// Rounds the corners at the ends and leaves the others sharp.

@@ -64,6 +64,9 @@ public struct DbfSegmentedButton<Value: Hashable>: View {
     /// Whether people can use the segmented button.
     @Environment(\.isEnabled) private var isEnabled
 
+    /// How the toolbar around the segmented button looks, if there is one.
+    @Environment(\.toolbar) private var toolbar
+
     /// The room above and below the segments.
     @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space2
 
@@ -106,10 +109,12 @@ public struct DbfSegmentedButton<Value: Hashable>: View {
                 isCheckMarkHidden: isCheckMarkHidden,
                 isEqualWidth: isEqualWidth
             ) {
-                selection = $0
+                $selection.choose($0)
             }
             HintList([question.hint] + choices.map(\.hint))
         }
+        .padding(.horizontal, toolbar?.segmentMargin.width ?? 0)
+        .padding(.vertical, toolbar?.segmentMargin.height ?? 0)
         .takingNeededHeight()
         .accessibilityElement(children: .contain)
         .accessibilityLabel(question.name)

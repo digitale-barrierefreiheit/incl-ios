@@ -33,7 +33,7 @@ struct HeadingWords: View {
                 if texts.allSatisfy(\.layout.breaksOnlyBetweenWords) { wholeWords }
             }
             .dbfTextStyle(style)
-            .foregroundStyle(.dbf(.heading))
+            .withoutLinks(in: .heading)
             .takingNeededHeight()
             .accessibilityLabel(Text(words))
             .accessibilityAddTraits(.isHeader)

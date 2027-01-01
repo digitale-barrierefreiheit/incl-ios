@@ -13,14 +13,29 @@ struct TabBarTests {
     ///
     /// - Throws: An error if there is no picture.
     @Test func cutsTheSymbolOutOfASquare() throws {
-        let symbol = try #require(UIImage(dbf: .date)).filled
-        let picture = try #require(Picture(of: Image(uiImage: symbol)))
+        let picture = try #require(Picture(of: Image(ofArea: .date, isCurrent: true, in: .leftToRight)))
         let (corner, edge) = (CGPoint(x: 1, y: 1), CGPoint(x: 1, y: 14))
         let (line, paper) = (CGPoint(x: 14, y: 13), CGPoint(x: 14, y: 18))
         #expect(!picture.isDrawn(at: corner))
         #expect(picture.isDrawn(at: edge))
         #expect(!picture.isDrawn(at: line))
         #expect(picture.isDrawn(at: paper))
+    }
+
+    /// A symbol that follows the reading direction does so in its square as well.
+    ///
+    /// The points of a list stand where its lines begin, so that the square shows between both.
+    ///
+    /// - Parameters:
+    ///   - direction: The reading direction.
+    ///   - beginsAtTheLeft: Whether the points stand at the left.
+    /// - Throws: An error if there is no picture.
+    @Test(arguments: [(LayoutDirection.leftToRight, true), (.rightToLeft, false)])
+    func mirrorsTheSymbolInItsSquare(direction: LayoutDirection, beginsAtTheLeft: Bool) throws {
+        let symbol = Image(ofArea: .list, isCurrent: true, in: direction)
+        let picture = try #require(Picture(of: symbol.environment(\.layoutDirection, direction)))
+        #expect(picture.isDrawn(at: CGPoint(x: 9.5, y: 13.5)) == beginsAtTheLeft)
+        #expect(picture.isDrawn(at: CGPoint(x: 18.5, y: 13.5)) != beginsAtTheLeft)
     }
 
     /// Only the current area has a filled symbol, which is a little larger than the others.
@@ -47,7 +62,7 @@ struct TabBarTests {
         }
     }
 
-    /// Finds the tab bar of an app with three areas in the window of a phone.
+    /// Finds the tab bar of an app with three areas.
     ///
     /// - Parameter area: The number of the current area.
     /// - Returns: The tab bar of the system.
@@ -60,18 +75,6 @@ struct TabBarTests {
                 .init(3, "Kontakt", icon: .mail),
             ]
         ) { _ in Color.clear }
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 320, height: 640))
-        window.rootViewController = UIHostingController(rootView: navigation)
-        window.isHidden = false
-        window.layoutIfNeeded()
-        return try #require(Self.tabBar(in: window))
-    }
-
-    /// Finds the tab bar in a view.
-    ///
-    /// - Parameter view: The view that contains it somewhere.
-    /// - Returns: The tab bar, or nothing if there is none.
-    private static func tabBar(in view: UIView) -> UITabBar? {
-        view as? UITabBar ?? view.subviews.lazy.compactMap { tabBar(in: $0) }.first
+        return try OpenApp(navigation).tabBar()
     }
 }

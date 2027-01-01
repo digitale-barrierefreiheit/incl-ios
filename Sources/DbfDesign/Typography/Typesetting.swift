@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// How the design system sets a kind of text.
-struct Typesetting {
+package struct Typesetting {
     /// The distance from line to line that Inter brings by itself, as a multiple of the font size.
     private static let naturalLineHeight: CGFloat = 1.21
 
@@ -25,6 +25,25 @@ struct Typesetting {
 
     /// Whether the text stands in capital letters.
     var isUppercase = false
+
+    /// The large number of a goal, which counts more than everything around it.
+    package static var figure: Typesetting {
+        Typesetting(
+            narrowSize: DbfTokens.Sizes.textSizeMinFigure,
+            wideSize: DbfTokens.Sizes.textSizeFigure,
+            weight: .bold,
+            lineHeight: 1,
+            tracking: DbfTokens.Tracking.display,
+            reference: .largeTitle
+        )
+    }
+
+    /// The same text in letters as strong as those of a label.
+    var emphasized: Typesetting {
+        var strong = self
+        strong.weight = .semibold
+        return strong
+    }
 
     /// Chooses the font size in a wide window for people who have chosen another text size.
     ///

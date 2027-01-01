@@ -44,6 +44,19 @@ final class KeyboardTests: XCTestCase {
         XCTAssert(app.element(.textField, named: "Deine Nachricht").endComesIntoView())
     }
 
+    /// The tab key of a connected keyboard leads to the next field, and with the shift key back.
+    ///
+    /// It writes nothing. Whoever uses only a keyboard would not get out of the text area otherwise.
+    func testLeavesATextAreaWithTheTabKey() {
+        let app = startedMessage()
+        app.typeKey(.tab, modifierFlags: [])
+        app.write("x")
+        XCTAssertEqual(unusualCharacters(of: "Alternativtext", in: app), "x")
+        app.typeKey(.tab, modifierFlags: .shift)
+        app.write("x")
+        XCTAssertEqual(unusualCharacters(of: "Deine Nachricht", in: app), "x")
+    }
+
     /// People can close the keyboard of a text area, whose return key starts a new line.
     ///
     /// The button stands in a bar of the system, which belongs to the navigation of an app.
@@ -61,6 +74,17 @@ final class KeyboardTests: XCTestCase {
         let app = startedMessage(with: XCUIApplication.largestText)
         XCTAssertGreaterThan(app.keyboardCloser.frame.width, usualWidth * 1.5)
         XCTAssert(app.frame.contains(app.keyboardCloser.frame))
+    }
+
+    /// Finds what a text contains although the examples of the showcase do not.
+    ///
+    /// - Parameters:
+    ///   - name: The question of the text area.
+    ///   - app: The showcase.
+    /// - Returns: Every letter „x“ and every tab.
+    private func unusualCharacters(of name: String, in app: XCUIApplication) -> String {
+        let text = app.element(.textField, named: name).value as? String ?? ""
+        return text.filter { "x\t".contains($0) }
     }
 
     /// Begins to write a message.

@@ -39,7 +39,7 @@ public struct DbfKicker: View {
         Stripe()
         Text(topic)
             .dbfTextStyle(.kicker)
-            .foregroundStyle(.dbf(.text))
+            .withoutLinks(in: .text)
             .takingNeededHeight()
             .accessibilityLabel(topic)
     }

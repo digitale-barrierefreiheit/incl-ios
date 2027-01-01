@@ -14,6 +14,9 @@ struct ChoiceRow<Value: Hashable>: View {
     /// Chooses this possibility, or takes the choice back.
     let choose: () -> Void
 
+    /// Whether long words need the room of the check mark to stay whole.
+    @Environment(\.isRoomScarce) private var isRoomScarce
+
     /// The room between the words and the check mark.
     @ScaledMetric(relativeTo: .body) private var gap = DbfTokens.Sizes.space3
 
@@ -21,9 +24,11 @@ struct ChoiceRow<Value: Hashable>: View {
     @ScaledMetric(relativeTo: .body) private var hintGap = DbfTokens.Sizes.space1
 
     /// The words at the start of the row and the check mark at its end.
+    ///
+    /// The check mark always has its place. A choice therefore moves nothing.
     var body: some View {
         ActionButton(action: choose) {
-            HStack(spacing: gap) {
+            MarkAtEnd(gap: gap, isRoomScarce: isRoomScarce) {
                 words.frame(maxWidth: .infinity, alignment: .leading)
                 checkMark
             }

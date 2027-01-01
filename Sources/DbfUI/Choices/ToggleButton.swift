@@ -18,8 +18,11 @@ struct ToggleButton: View {
     @State private var isUnderPointer = false
 
     /// The button.
+    ///
+    /// VoiceOver knows its name from the toggle. If it found the words inside as well, it would offer a
+    /// second action with this name.
     var body: some View {
-        Toggle(isOn: $isOn) { ChoiceLabel(words: words) }
+        Toggle(isOn: $isOn) { ChoiceLabel(words: words).accessibilityHidden(true) }
             .toggleStyle(ToggleButtonStyle(words: words, isUnderPointer: isUnderPointer))
             .onHover { isUnderPointer = $0 }
             .accessibilityLabel(spokenLabel)

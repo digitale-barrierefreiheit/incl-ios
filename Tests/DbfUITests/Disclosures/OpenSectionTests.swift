@@ -4,43 +4,46 @@ import Testing
 
 @testable import DbfUI
 
-/// At most one section of an accordion is open.
+/// An accordion knows which of its sections is open, and which title its page has to hold.
+@MainActor
 struct OpenSectionTests {
-    /// A section that opens closes the former one.
-    @Test func closesTheFormerSection() {
-        var isFormerOpen = true
-        var openSection = OpenSection()
-        openSection.change(to: UUID(), at: nil) { isFormerOpen = false }
-        #expect(isFormerOpen)
-        openSection.change(to: UUID(), at: nil) {}
-        #expect(!isFormerOpen)
-    }
+    /// The only section that is open.
+    private let openSection = OpenSection()
 
-    /// A section that people have closed and open again stays open.
-    @Test func neverClosesASectionForItself() {
-        let section = UUID()
-        var isOpen = true
-        var openSection = OpenSection()
-        openSection.change(to: section, at: nil) { isOpen = false }
-        openSection.change(to: section, at: nil) { isOpen = false }
-        #expect(isOpen)
+    /// The section that has opened last is the only one.
+    @Test func knowsTheLastSection() {
+        #expect(openSection.id == nil)
+        for section in [UUID(), UUID()] {
+            openSection.open(section, withTitleAt: nil)
+            #expect(openSection.id == section)
+        }
     }
 
     /// The page holds a title only where another section closes and may move it.
-    @Test func holdsTheTitleWhenAnotherSectionCloses() {
-        var openSection = OpenSection()
-        openSection.change(to: UUID(), at: .top) {}
-        #expect(openSection.heldPlace == nil)
-        openSection.change(to: UUID(), at: .center) {}
-        #expect(openSection.heldPlace == .center)
+    @Test func holdsTheTitleWhenTheFormerSectionCloses() {
+        let section = UUID()
+        openSection.open(UUID(), withTitleAt: .top)
+        openSection.open(section, withTitleAt: .center)
+        #expect(openSection.heldTitle == nil)
+        openSection.holdTitle()
+        #expect(openSection.heldTitle == HeldTitle(section: section, place: .center))
+    }
+
+    /// A title goes back to where people have tapped it, although it stands elsewhere now.
+    @Test func holdsTheTitleWherePeopleHaveTappedIt() {
+        let section = UUID()
+        openSection.open(section, withTitleAt: .center)
+        openSection.open(section, withTitleAt: .top)
+        openSection.holdTitle()
+        #expect(openSection.heldTitle?.place == .center)
     }
 
     /// Nothing holds a title that nobody sees.
     @Test func leavesAnInvisibleTitleAlone() {
-        var openSection = OpenSection()
-        openSection.change(to: UUID(), at: .top) {}
-        openSection.change(to: UUID(), at: .center) {}
-        openSection.change(to: UUID(), at: nil) {}
-        #expect(openSection.heldPlace == nil)
+        openSection.open(UUID(), withTitleAt: .center)
+        openSection.holdTitle()
+        openSection.open(UUID(), withTitleAt: nil)
+        openSection.holdTitle()
+        #expect(openSection.heldTitle == nil)
     }
 }

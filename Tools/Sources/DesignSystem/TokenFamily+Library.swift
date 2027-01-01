@@ -14,11 +14,19 @@ extension TokenFamily {
             name: "Sizes",
             purpose: "Lengths in points at the default text size.",
             type: "CGFloat",
+            measure: .lengths,
             groups: [
                 .named("radius"), .named("border"), .named("shadow"), .named("focus"), .named("space"),
                 .named("layout"), .named("container"), .named("control"), .named("target"),
                 .named("text", "size"), .named("text", "size-min"),
             ]
+        ),
+        TokenFamily(
+            name: "Layout",
+            purpose: "The share of a width or a height that something takes, such as a carousel's picture.",
+            type: "CGFloat",
+            measure: .shares,
+            groups: [.unnamed("layout")]
         ),
         TokenFamily(
             name: "Icon",
@@ -28,7 +36,7 @@ extension TokenFamily {
         ),
         TokenFamily(
             name: "Tint",
-            purpose: "The shares of a color that a control mixes into its surface, as an opacity.",
+            purpose: "The shares of a color that lies over another one, as an opacity.",
             type: "Double",
             groups: [.unnamed("tint")]
         ),

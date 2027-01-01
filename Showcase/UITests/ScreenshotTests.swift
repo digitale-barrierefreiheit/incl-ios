@@ -1,11 +1,12 @@
 import XCTest
 
-/// Takes pictures of all examples.
+/// Takes pictures of all examples, and of what opens from them.
 ///
 /// Those in light and in dark mode are for the manual. Those with very large text and from right to left show
 /// whether the components stand that.
 ///
-/// Each kind has a test of its own, because the system stops a test after a quarter of an hour.
+/// Each kind starts the app anew, and has a test of its own: one that has run for a quarter of an hour could
+/// not start the app again.
 @MainActor
 final class ScreenshotTests: XCTestCase {
     /// Takes the pictures in light mode.
@@ -39,7 +40,7 @@ final class ScreenshotTests: XCTestCase {
         )
     }
 
-    /// Writes a picture of each example into the folder that `Scripts/take-screenshots.sh` names.
+    /// Writes the pictures into the folder that `Scripts/take-screenshots.sh` names.
     ///
     /// An example that is higher than the screen gets a picture of each further part, with its number.
     ///
@@ -58,11 +59,11 @@ final class ScreenshotTests: XCTestCase {
         }
         let folder = URL(filePath: path, directoryHint: .isDirectory)
         let app = XCUIApplication.launched(at: .exhibition(mode: mode), with: settings)
-        try app.visitExamples { example in
+        try app.visitExamples { exhibit in
             var part = 1
-            try app.visitParts {
-                let name = part == 1 ? example : "\(example)-\(part)"
-                try app.pictureOfStage().write(to: folder.appending(path: "\(name)_\(appearance).png"))
+            try exhibit.visitParts {
+                let name = part == 1 ? exhibit.name : "\(exhibit.name)-\(part)"
+                try exhibit.picture().write(to: folder.appending(path: "\(name)_\(appearance).png"))
                 part += 1
             }
         }

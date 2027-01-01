@@ -2,7 +2,7 @@ import XCTest
 
 /// What people see of the app without scrolling.
 extension XCUIElement {
-    /// How long a test watches whether the page moves although it should not.
+    /// How long a test watches whether something changes although it should not.
     private static let watch: TimeInterval = 3
 
     /// The width of the focus ring around a field.
@@ -23,9 +23,15 @@ extension XCUIElement {
     ///
     /// XCTest does not know whether a finger would hit an element far away from the screen, and stops the
     /// test that asks for it.
-    private var isPartlyInView: Bool {
+    var isPartlyInView: Bool {
         XCUIApplication().room.intersects(frame)
     }
+
+    /// Whether people see no part of the element.
+    private var isOutOfView: Bool { !isPartlyInView }
+
+    /// Whether the element is wider than high, like an app on a phone that lies on its side.
+    var isOnItsSide: Bool { frame.width > frame.height }
 
     /// Waits until people see the whole element.
     ///
@@ -48,12 +54,31 @@ extension XCUIElement {
         wait(for: \.isEndInView, toEqual: true, timeout: .patience)
     }
 
+    /// Watches whether people go on seeing the whole element.
+    ///
+    /// - Returns: Whether they do.
+    func staysInView() -> Bool { keeps(\.isInView) }
+
     /// Waits until the element is on the page, and watches whether the page moves to it then.
     ///
     /// - Returns: Whether it appears where people do not see it.
     func staysOutOfView() -> Bool {
-        waitForExistence(timeout: .patience)
-            && !wait(for: \.isPartlyInView, toEqual: true, timeout: Self.watch)
+        waitForExistence(timeout: .patience) && keeps(\.isOutOfView)
+    }
+
+    /// Watches whether something about the element stays as it is.
+    ///
+    /// It takes every look to its end. A `wait(for:toEqual:timeout:)` breaks off its last one when the time
+    /// is over, and the element then seems to be gone.
+    ///
+    /// - Parameter state: What stays true.
+    /// - Returns: Whether it does.
+    private func keeps(_ state: KeyPath<XCUIElement, Bool>) -> Bool {
+        let end = Date.now.addingTimeInterval(Self.watch)
+        repeat {
+            guard self[keyPath: state] else { return false }
+        } while Date.now < end
+        return true
     }
 
     /// Tells whether people see the whole element and what surrounds it.
@@ -80,7 +105,7 @@ extension XCUIApplication {
     /// The part of the screen that the keyboard leaves free.
     ///
     /// Elements behind the keyboard are hittable on iOS 18, although a finger only hits the keyboard.
-    fileprivate var room: CGRect {
+    var room: CGRect {
         guard keyboards.firstMatch.exists else { return frame }
         let edge = covers.filter(\.exists).map(\.frame.minY).min() ?? frame.maxY
         return frame.divided(atDistance: edge - frame.minY, from: .minYEdge).slice

@@ -112,8 +112,8 @@ public struct DbfNotice<Content: View, Actions: View>: View {
         VStack(alignment: .leading, spacing: gap) {
             NoticeHeading(type: type, label: label, title: title)
             content
-            Group(subviews: actions) { actions in
-                if !actions.isEmpty { DbfActions { actions }.padding(.top, gap) }
+            Group(subviews: actions) { buttons in
+                if !buttons.isEmpty { DbfActions { actions }.padding(.top, gap) }
             }
         }
         .modifier(NoticeSurface(type: type))

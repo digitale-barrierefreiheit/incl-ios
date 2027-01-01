@@ -34,8 +34,8 @@ public struct DbfBand<Content: View>: View {
     /// How large the person reads.
     @TextScale private var textScale: CGFloat
 
-    /// The width of the band.
-    @State private var width: CGFloat = 0
+    /// How far the band reaches.
+    @State private var extent = BandExtent()
 
     /// Creates a band.
     ///
@@ -60,15 +60,15 @@ public struct DbfBand<Content: View>: View {
         SectionBlocks(roomAtEnd: ring?.roomBesideWords ?? 0) { content }
             .background { if let ring { BandArc(ring: ring) } }
             .dbfSurface(isEmphasized ? .emphasis : .calm)
-            .onGeometryChange(for: CGFloat.self) {
-                $0.size.width
+            .onGeometryChange(for: BandExtent.self) {
+                BandExtent($0)
             } action: {
-                width = $0
+                extent = $0
             }
     }
 
     /// The ring, if there is one.
     private var ring: BandRing? {
-        isEmphasized && !isRingHidden ? BandRing(bandWidth: width, textScale: textScale) : nil
+        isEmphasized && !isRingHidden ? BandRing(in: extent, textScale: textScale) : nil
     }
 }

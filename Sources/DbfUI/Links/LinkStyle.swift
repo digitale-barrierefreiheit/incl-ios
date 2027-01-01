@@ -24,7 +24,7 @@ private struct LinkFace: View {
         configuration.label
             .dbfTextStyle(.body)
             .multilineTextAlignment(.leading)
-            .foregroundStyle(.dbf(isUnderPointer || configuration.isPressed ? .linkHover : .link))
+            .withoutLinks(in: isUnderPointer || configuration.isPressed ? .linkHover : .link)
             .frame(maxWidth: .infinity, minHeight: DbfTokens.Sizes.targetIos, alignment: .leading)
             .takingNeededHeight()
             .contentShape(Rectangle())

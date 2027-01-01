@@ -21,6 +21,9 @@ public struct DbfToggleButton: View {
     /// Whether people can use the button.
     @Environment(\.isEnabled) private var isEnabled
 
+    /// How the toolbar around the button looks, if there is one.
+    @Environment(\.toolbar) private var toolbar
+
     /// Creates a toggle button.
     ///
     /// - Parameters:
@@ -28,7 +31,8 @@ public struct DbfToggleButton: View {
     ///   - icon: The symbol before the words. It stays when the button is on.
     ///   - isOn: Whether the button is on.
     ///   - hint: A sentence below the button, in ``DbfActions`` below the whole row. If nobody can use the
-    ///     button now, it says why.
+    ///     button now, it says why. In a ``DbfToolbar``, it appears only when somebody presses the gray
+    ///     button.
     ///   - isLabelHidden: Whether only the symbol is visible. VoiceOver reads the title all the same.
     ///   - isCheckMarkHidden: Whether a button without a symbol shows no check mark when it is on.
     ///   - isHintHidden: Whether only VoiceOver reads the hint, because it is visible once for several
@@ -55,9 +59,20 @@ public struct DbfToggleButton: View {
 
     /// The button, and the hint below it.
     public var body: some View {
-        ToggleButton(words: words, isOn: $isOn, spokenLabel: Text(words.title), hint: hint)
-            .modifier(HintBelowButton(hint: visibleHint))
-            .warnsDevelopers(about: Misuse.found([.unexplained: !isEnabled && hint == nil]))
+        Group {
+            if let toolbar {
+                ToolbarToggle(
+                    words: toolbar.labels.words(of: words),
+                    isOn: $isOn,
+                    hint: hint,
+                    isHintHidden: isHintHidden
+                )
+            } else {
+                ToggleButton(words: words, isOn: $isOn, spokenLabel: Text(words.title), hint: hint)
+                    .modifier(HintBelowButton(hint: visibleHint))
+            }
+        }
+        .warnsDevelopers(about: Misuse.found([.unexplained: !isEnabled && hint == nil]))
     }
 
     /// The hint, unless only VoiceOver reads it.

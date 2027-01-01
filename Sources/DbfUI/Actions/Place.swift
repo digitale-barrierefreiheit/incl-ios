@@ -17,6 +17,21 @@ final class Place {
         sequence(first: mark) { $0?.superview }.compactMap { $0 as? UIScrollView }
     }
 
+    /// Where the view stands in its window, or nowhere if it is not on the page.
+    var frame: CGRect {
+        guard let mark, mark.window != nil else { return .null }
+        return mark.convert(mark.bounds, to: nil)
+    }
+
+    /// Where the view stands on the screen, as assistive apps count it, or nowhere if it is not on the page.
+    var frameOnScreen: CGRect { mark?.frameOnScreen ?? .null }
+
+    /// Whether people can reach the view.
+    var reach: ControlReach {
+        guard let mark, mark.window != nil else { return .gone }
+        return mark.isCovered ? .covered : .open
+    }
+
     /// Waits until the view has its place on the page, a moment after SwiftUI lets it appear.
     ///
     /// - Returns: Whether the view is on the page. It is not if it has disappeared meanwhile.
@@ -29,13 +44,16 @@ final class Place {
 
     /// Scrolls at once until people see the whole place, or its beginning if it is higher than the window.
     ///
-    /// Nothing moves if they see it already.
+    /// Nothing moves if they see it already. A keyboard and the bar on it may still be open.
     func comeIntoView() {
         guard let mark else { return }
         let beginning = CGRect(origin: .zero, size: CGSize(width: mark.bounds.width, height: 1))
         for page in pages {
-            page.scrollVertically(to: mark.convert(mark.bounds, to: page), isAnimated: false)
-            page.scrollVertically(to: mark.convert(beginning, to: page), isAnimated: false)
+            let room = RoomAboveKeyboard(of: page)
+            for part in [mark.bounds, beginning] {
+                let covered = room.withCoveredRoom(mark.convert(part, to: page))
+                page.scrollVertically(to: covered, isAnimated: false)
+            }
         }
     }
 }

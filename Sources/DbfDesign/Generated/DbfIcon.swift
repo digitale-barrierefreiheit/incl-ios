@@ -21,6 +21,21 @@ public enum DbfIcon: String, CaseIterable, Sendable {
     /// „Zuklappen“
     case collapse
 
+    /// „Sortierbar“
+    case sort
+
+    /// „Aufsteigend sortiert“
+    case sortAscending = "sort-ascending"
+
+    /// „Absteigend sortiert“
+    case sortDescending = "sort-descending"
+
+    /// „Zweig geschlossen“
+    case branchClosed = "branch-closed"
+
+    /// „Zweig offen“
+    case branchOpen = "branch-open"
+
     /// „Externer Link“
     case external
 
@@ -35,6 +50,33 @@ public enum DbfIcon: String, CaseIterable, Sendable {
 
     /// „Startseite“
     case home
+
+    /// „Löschen“
+    case delete
+
+    /// „Rückgängig“
+    case undo
+
+    /// „Wiederholen“
+    case redo
+
+    /// „Überschrift“
+    case heading
+
+    /// „Unterüberschrift“
+    case subheading
+
+    /// „Fett“
+    case bold
+
+    /// „Verlinken“
+    case link
+
+    /// „Liste“
+    case list
+
+    /// „Nummerierung“
+    case listNumbered = "list-numbered"
 
     /// „E-Mail“
     case mail

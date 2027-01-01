@@ -2,6 +2,8 @@ import SwiftUI
 
 /// A field for several lines of text, which grows with what people write.
 ///
+/// On a connected keyboard, the return key starts a new line, and the tab key leads to the next field.
+///
 /// ```swift
 /// DbfTextArea("Deine Nachricht", text: $model.message, hint: "Schreib uns, worum es geht.")
 /// ```

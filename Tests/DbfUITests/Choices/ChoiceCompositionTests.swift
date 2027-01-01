@@ -20,6 +20,7 @@ struct ChoiceCompositionTests {
         ChoiceComposition(
             words: ChoiceWords(title: "Fett"),
             isOn: isOn,
+            hasMoreContrast: false,
             arrangement: arrangement,
             room: room
         )
@@ -71,11 +72,27 @@ struct ChoiceCompositionTests {
         #expect(!composition(arrangement: .row, room: room).fillsLine)
     }
 
+    /// With more contrast, a check mark has its room also where the app leaves it out otherwise.
+    ///
+    /// - Parameter hasMoreContrast: Whether people have asked for more contrast.
+    @Test(arguments: [true, false])
+    func showsHiddenCheckMarksWithMoreContrast(hasMoreContrast: Bool) {
+        let hidden = ChoiceComposition(
+            words: ChoiceWords(title: "Fett", isCheckMarkHidden: true),
+            isOn: true,
+            hasMoreContrast: hasMoreContrast,
+            arrangement: .apart,
+            room: .ample
+        )
+        #expect(hidden.hasRoomForCheckMark == hasMoreContrast)
+    }
+
     /// A symbol alone has the same small margin on each side, and never takes a whole line.
     @Test func keepsSymbolsSmall() {
         let symbol = ChoiceComposition(
             words: ChoiceWords(title: "Untertitel", icon: .captions, isLabelHidden: true),
             isOn: true,
+            hasMoreContrast: false,
             arrangement: .apart,
             room: .minimal
         )

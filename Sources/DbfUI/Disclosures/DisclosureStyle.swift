@@ -7,29 +7,16 @@ import SwiftUI
 struct DisclosureStyle: DisclosureGroupStyle {
     /// Puts the content below the title.
     ///
-    /// VoiceOver gets the title as the system would show it, and says in its own words whether the content is
-    /// open. Whoever opens or closes it goes on to something else and no longer waits for an answer.
+    /// Whoever opens or closes it goes on to something else and no longer waits for an answer.
     ///
     /// - Parameter configuration: The title, the content, and whether it is open.
     /// - Returns: The disclosure.
     func makeBody(configuration: Configuration) -> some View {
-        let isExpanded = configuration.$isExpanded.onChange(LastAction.shared.forget)
         VStack(alignment: .leading, spacing: 0) {
-            Button {
-                isExpanded.wrappedValue.toggle()
-            } label: {
-                configuration.label
+            SectionTitle(isOpen: configuration.$isExpanded) { isOpen in
+                let isExpanded = isOpen.onChange(LastAction.shared.forget)
+                DisclosureButton(isExpanded: isExpanded) { configuration.label }
             }
-            .buttonStyle(DisclosureTitleStyle(isExpanded: configuration.isExpanded))
-            .accessibilityRepresentation {
-                DisclosureGroup(isExpanded: isExpanded) {
-                    EmptyView()
-                } label: {
-                    configuration.label
-                }
-                .disclosureGroupStyle(.automatic)
-            }
-            .modifier(SectionOpening(isOpen: configuration.$isExpanded))
             if configuration.isExpanded { configuration.content }
         }
     }

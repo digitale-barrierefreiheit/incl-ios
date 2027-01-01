@@ -41,14 +41,18 @@ final class ControlTests: XCTestCase {
         wait(for: [expectation(for: showsAnswer, evaluatedWith: dropdown)], timeout: .patience)
     }
 
-    /// A title opens the text below it and closes it again.
+    /// A title opens the text below it and closes it again, and VoiceOver knows which of both it has done.
+    ///
+    /// From iOS 27 on, the system tells it in its own words, which no test can see.
     func testOpensADisclosure() {
         let example = XCUIApplication.launched(at: .catalog(.disclosure)).example("disclosure-closed")
-        let title = example.element(named: "Was ist eine Audiodeskription?")
+        let title = example.element(.button, named: "Was ist eine Audiodeskription?")
         let text = example.element(.staticText, named: "Eine Stimme beschreibt")
         XCTAssertFalse(text.exists)
+        if #unavailable(iOS 27) { XCTAssertEqual(title.value as? String, "zugeklappt") }
         title.tap()
         XCTAssert(text.waitForExistence(timeout: .patience))
+        if #unavailable(iOS 27) { XCTAssertEqual(title.value as? String, "aufgeklappt") }
         title.tap()
         XCTAssert(text.waitForNonExistence(timeout: .patience))
     }
@@ -71,6 +75,19 @@ final class ControlTests: XCTestCase {
             app.write("Hinterhaus")
             XCTAssertEqual(text.value as? String, "Hinterhaus")
         }
+    }
+
+    /// A tap on an address in the words of a control means the control, and does not lead out of the app.
+    func testMeansTheControlWithATapOnAnAddress() {
+        let app = XCUIApplication.launched(at: .exhibition(from: .link))
+        app.goOn(to: "link-none")
+        let copy = app.element(named: "Kopie an info@example.org")
+        XCTAssert(copy.comesIntoView())
+        copy.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 140, dy: 22)).tap()
+        XCTAssertEqual(copy.value as? String, "1")
+        let send = app.element(.button, named: "An name@example.org senden")
+        send.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 100, dy: 22)).tap()
+        XCTAssert(app.element(named: "Die Einladung ist unterwegs.").waitForExistence(timeout: .patience))
     }
 
     /// The page follows the first finger that starts on a text area, which fills most of a phone with the

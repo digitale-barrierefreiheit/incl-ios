@@ -27,7 +27,7 @@ struct LinkCard<Content: View>: View {
                     words: Text(title),
                     notes: LinkNote.notes(on: destination, isSignInRequired: isSignInRequired)
                 )
-                .foregroundStyle(.dbf(isUnderPointer ? .linkHover : .link))
+                .withoutLinks(in: isUnderPointer ? .linkHover : .link)
             }
         }
         .buttonStyle(LinkCardStyle(isUnderPointer: isUnderPointer))

@@ -10,6 +10,9 @@ struct Symbol: Decodable {
 
         /// The drawing.
         case svg
+
+        /// Whether the drawing follows the reading direction.
+        case isMirrored = "mirror"
     }
 
     /// The name after what it means, such as `audio-description`.
@@ -20,6 +23,11 @@ struct Symbol: Decodable {
 
     /// The drawing as an SVG.
     let svg: String
+
+    /// Whether the drawing follows the reading direction, such as an arrow that points back.
+    ///
+    /// The file says so only for those that do.
+    var isMirrored: Bool?
 
     /// The case of the symbol in the enumeration of all symbols.
     var declaration: String {

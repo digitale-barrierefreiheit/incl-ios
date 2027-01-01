@@ -9,8 +9,9 @@ extension Image {
     /// - Parameters:
     ///   - icon: What the symbol means.
     ///   - isCurrent: Whether people see this area now.
-    init(ofArea icon: DbfIcon, isCurrent: Bool) {
-        if isCurrent, let symbol = UIImage(dbf: icon) {
+    ///   - direction: The reading direction, which some symbols follow.
+    init(ofArea icon: DbfIcon, isCurrent: Bool, in direction: LayoutDirection) {
+        if isCurrent, let symbol = UIImage(dbf: icon, in: direction) {
             self.init(uiImage: symbol.filled)
         } else {
             self.init(dbf: icon)

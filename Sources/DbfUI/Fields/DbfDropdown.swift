@@ -80,11 +80,9 @@ public struct DbfDropdown<Value: Hashable>: View {
                     hasRowForNothing: !isSetting
                 )
             } label: {
-                DropdownFace(
-                    chosen: chosenName,
-                    hasError: question.error != nil,
-                    isUnderPointer: isUnderPointer
-                )
+                ChosenAnswer(names: [chosenName].compactMap(\.self), symbol: .expand)
+                    .modifier(FieldMargins())
+                    .modifier(FieldFrame(hasError: question.error != nil, isTouched: isUnderPointer))
             }
             .menuOrder(.fixed)
             .onHover { isUnderPointer = $0 }

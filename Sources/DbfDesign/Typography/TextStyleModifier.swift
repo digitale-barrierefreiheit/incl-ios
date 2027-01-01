@@ -5,11 +5,11 @@ struct TextStyleModifier: ViewModifier {
     /// The font of the texts.
     @StyledFont private var font: Font
 
-    /// Prepares the settings of a text style.
+    /// Prepares the settings.
     ///
-    /// - Parameter style: The text style.
-    init(_ style: DbfTextStyle) {
-        _font = StyledFont(style)
+    /// - Parameter typesetting: How the design system sets the texts.
+    init(_ typesetting: Typesetting) {
+        _font = StyledFont(typesetting)
     }
 
     /// Applies the settings.
@@ -38,6 +38,14 @@ extension View {
     /// - Parameter style: The kind of text.
     /// - Returns: The view with its texts set.
     public func dbfTextStyle(_ style: DbfTextStyle) -> some View {
-        modifier(TextStyleModifier(style))
+        typeset(as: style.typesetting)
+    }
+
+    /// Sets the texts of a view in a way that no public text style describes.
+    ///
+    /// - Parameter typesetting: How the design system sets the texts.
+    /// - Returns: The view with its texts set.
+    package func typeset(as typesetting: Typesetting) -> some View {
+        modifier(TextStyleModifier(typesetting))
     }
 }

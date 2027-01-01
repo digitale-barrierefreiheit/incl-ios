@@ -23,9 +23,18 @@ package struct StyledFont: DynamicProperty {
 
     /// Prepares the font of a text style.
     ///
-    /// - Parameter style: The text style.
-    package init(_ style: DbfTextStyle) {
-        typesetting = style.typesetting
+    /// - Parameters:
+    ///   - style: The text style.
+    ///   - isBold: Whether the letters are as strong as those of a label, whatever the style.
+    package init(_ style: DbfTextStyle, isBold: Bool = false) {
+        self.init(isBold ? style.typesetting.emphasized : style.typesetting)
+    }
+
+    /// Prepares the font of a text that no public text style describes.
+    ///
+    /// - Parameter typesetting: How the design system sets the text.
+    package init(_ typesetting: Typesetting) {
+        self.typesetting = typesetting
         _narrowSize = ScaledMetric(wrappedValue: typesetting.narrowSize, relativeTo: typesetting.reference)
         _wideSize = ScaledMetric(wrappedValue: typesetting.wideSize, relativeTo: typesetting.reference)
     }
@@ -44,7 +53,7 @@ package struct StyledFont: DynamicProperty {
     }
 
     /// The font size in this window.
-    var size: CGFloat {
+    package var size: CGFloat {
         windowWidth == .regular
             ? typesetting.sizeInWideWindow(narrowSize: narrowSize, wideSize: wideSize)
             : narrowSize

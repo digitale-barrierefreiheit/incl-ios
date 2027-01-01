@@ -88,7 +88,7 @@ public struct DbfRadioGroup<Value: Hashable>: View {
                     choices: choices,
                     question: question,
                     isChosen: { $0 == selection },
-                    choose: { selection = $0 }
+                    choose: { $selection.choose($0) }
                 )
             }
         case .segmentedButton(let isCheckMarkHidden, let isEqualWidth):
@@ -100,7 +100,7 @@ public struct DbfRadioGroup<Value: Hashable>: View {
                     isCheckMarkHidden: isCheckMarkHidden,
                     isEqualWidth: isEqualWidth
                 ) {
-                    selection = $0
+                    $selection.choose($0)
                 }
                 HintList(choices.map(\.hint))
             }

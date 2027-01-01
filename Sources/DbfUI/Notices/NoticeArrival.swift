@@ -10,6 +10,9 @@ struct NoticeArrival: ViewModifier {
     /// On iOS 18, a lazy stack takes the first movement back while it creates more of its parts.
     private static let attempts = 3
 
+    /// The time between two attempts, in which the page takes on its new parts.
+    private static let timeBetweenAttempts = Duration.milliseconds(20)
+
     /// What VoiceOver says, or nothing if the notice is a part of the page.
     let announcement: Announcement?
 
@@ -32,6 +35,7 @@ struct NoticeArrival: ViewModifier {
         content
             .marked(as: announcement == nil ? nil : place)
             .task(id: announcement) { await arrive() }
+            .onReceive(KeyboardOpening.news) { _ in Task { await stayAboveKeyboard() } }
     }
 
     /// Lets VoiceOver read the title and the page show the notice, unless people know it already.
@@ -39,15 +43,39 @@ struct NoticeArrival: ViewModifier {
         guard let announcement, announcement != knownAnnouncement else { return }
         knownAnnouncement = announcement
         announcement.post()
-        if !isUnprompted { await comeIntoView() }
+        if !isUnprompted, await place.isOnPage() { await comeIntoView() }
     }
 
-    /// Lets the page show the control and the notice, as long as somebody waits for the answer.
+    /// Lets the page show the notice again if the keyboard has opened after it.
+    ///
+    /// Behind a question, the keyboard closes and comes back only a moment after the answer.
+    private func stayAboveKeyboard() async {
+        guard announcement != nil, announcement == knownAnnouncement, !isUnprompted else { return }
+        for pause in KeyboardOpening.pauses {
+            guard (try? await Task.sleep(for: pause)) != nil else { return }
+            await comeIntoView()
+        }
+    }
+
+    /// Lets the page show the control and the notice, as long as somebody waits for the answer and the notice
+    /// stands there.
     private func comeIntoView() async {
         for _ in 0..<Self.attempts {
-            guard await place.isOnPage(), let control = LastAction.shared.control else { return }
+            guard let control = LastAction.shared.control, answers(control) else { return }
+            LastPress.shared.expectAnswer()
             control.comeIntoView()
             place.comeIntoView()
+            guard (try? await Task.sleep(for: Self.timeBetweenAttempts)) != nil else { return }
         }
+    }
+
+    /// Tells whether the notice may answer the action at a control.
+    ///
+    /// - Parameter control: The place of the control.
+    /// - Returns: Whether the control stands near the notice in the same window, or has vanished.
+    private func answers(_ control: Place) -> Bool {
+        guard let window = place.mark?.window, (control.mark?.window ?? window) === window
+        else { return false }
+        return AnswerPlace(notice: place.frame, windowHeight: window.bounds.height).answers(control.frame)
     }
 }

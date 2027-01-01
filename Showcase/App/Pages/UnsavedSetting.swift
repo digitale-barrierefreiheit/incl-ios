@@ -33,7 +33,7 @@ struct UnsavedSetting<Value: Equatable, Control: View>: View {
                 }
             }
         }
-        .onAppear { hasFailed = isExampleAlone }
+        .onAppear { if isExampleAlone { hasFailed = true } }
         .task(id: value) { await save() }
     }
 

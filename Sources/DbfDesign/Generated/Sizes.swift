@@ -6,19 +6,19 @@ extension DbfTokens {
     public enum Sizes {
         /// The rounded end of buttons and calls to action, half their minimum height (3 rem): on one line a
         /// half circle like the end of a stripe, on several lines rounded corners that leave the words whole.
-        /// Buttons round the end they point to (D-026): the trailing end by default, the leading end for
-        /// backward actions, both ends for actions without a direction.
+        /// Buttons round the end they point to: the trailing end by default, the leading end for backward
+        /// actions, both ends for actions without a direction.
         ///
         /// Token `radius.button-end`.
         public static let radiusButtonEnd: CGFloat = 24
 
-        /// Text fields, text areas, dropdowns and checkboxes: crisp, like most surfaces (D-069).
+        /// Text fields, text areas, dropdowns and checkboxes: crisp, like most surfaces.
         ///
         /// Token `radius.control`.
         public static let radiusControl: CGFloat = 0
 
-        /// Circles like the dots beside the stripes of the logo: radio buttons and their dot (D-069), the
-        /// knob of a switch (D-081, proposed).
+        /// Circles like the dots beside the stripes of the logo: radio buttons and their dot, the knob of a
+        /// switch, the dot around the number of a Badge.
         ///
         /// Token `radius.dot`.
         public static let radiusDot: CGFloat = 999
@@ -28,7 +28,7 @@ extension DbfTokens {
 
         /// The rounded end of the logo's stripes: a half circle at any height. The stripes of the kicker and
         /// of key figures round their leading end; the track of a switch, which points in no direction,
-        /// rounds both ends (D-081, proposed).
+        /// rounds both ends.
         ///
         /// Token `radius.stripe`.
         public static let radiusStripe: CGFloat = 999
@@ -36,7 +36,7 @@ extension DbfTokens {
         /// Token `border.accent`.
         public static let borderAccent: CGFloat = 4
 
-        /// Borders of inputs, switches and secondary buttons (≥ 3:1 contrast).
+        /// Borders of inputs, switches and secondary buttons (≥ 3:1 contrast), and of an emphasized Badge.
         ///
         /// Token `border.control`.
         public static let borderControl: CGFloat = 2
@@ -92,7 +92,7 @@ extension DbfTokens {
         public static let space32: CGFloat = 128
 
         /// Inside cards from a list width of 38 rem; below, a card takes card-narrow, below 20 rem space.4
-        /// and below 10 rem space.2 (packages/css/components/card.css).
+        /// and below 12 rem space.2, in the apps below 10 rem (packages/css/components/card.css).
         ///
         /// Token `layout.card`.
         public static let layoutCard: CGFloat = 32
@@ -126,6 +126,11 @@ extension DbfTokens {
         /// Token `layout.section-narrow`.
         public static let layoutSectionNarrow: CGFloat = 56
 
+        /// How far the foot of the speech bubble around a callout reaches below its lower edge.
+        ///
+        /// Token `layout.speech-foot`.
+        public static let layoutSpeechFoot: CGFloat = 22
+
         /// From it, a list of four cards sets them in a row.
         ///
         /// Token `container.cards-four`.
@@ -141,6 +146,12 @@ extension DbfTokens {
         /// Token `container.cards-two`.
         public static let containerCardsTwo: CGFloat = 608
 
+        /// From it, the arrows of a Carousel lie on its pictures or stand beside its Cards; below, they stand
+        /// at the ends of the row of dots. Two arrows with their room take 7.5 rem, a quarter of this width.
+        ///
+        /// Token `container.carousel-arrows`.
+        public static let containerCarouselArrows: CGFloat = 480
+
         /// Below it – a phone of 320 px, or one of 640 px at 200 % text – a card moves its words 1 rem from
         /// its edges (space.4). The width of a narrow window, too (`max-narrow:`): below it, words wider than
         /// their line break in every layout, and short code and the details of a file may wrap.
@@ -148,17 +159,17 @@ extension DbfTokens {
         /// Token `container.narrow`.
         public static let containerNarrow: CGFloat = 320
 
-        /// Below it, which happens only with enlarged text, cards and code samples move their words 0.5 rem
-        /// from their edges (space.2), and toggle buttons and segments as wide as their line keep 0.25 rem at
-        /// their end.
+        /// Below it, which happens only with enlarged text, toggle buttons and segments as wide as their line
+        /// keep 0.25 rem at their end. In the apps cards move their words 8 dp or pt from their edges there
+        /// (space.2); on websites they do so below container.tight.
         ///
         /// Token `container.narrowest`.
         public static let containerNarrowest: CGFloat = 160
 
         /// The box of a checkbox and the circle of a radio button, 24 CSS px, and the height of a switch,
-        /// which is twice as wide (D-081). Their marks take their proportions from it, and so does every
-        /// other check mark: on a toggle button or a segment that is on (D-074), in the open list of a
-        /// dropdown and on a switch whose page chooses it (D-081).
+        /// which is twice as wide. Their marks take their proportions from it, and so does every other check
+        /// mark: on a toggle button or a segment that is on, in the open list of a dropdown and on a switch
+        /// whose page chooses it.
         ///
         /// Token `control.choice`.
         public static let controlChoice: CGFloat = 24
@@ -194,8 +205,8 @@ extension DbfTokens {
         /// Token `text.size.figure`.
         public static let textSizeFigure: CGFloat = 72
 
-        /// Legal footnotes only, 15 px: an x-height of at least 8 px as EN 301 549 recommends (D-047). Never
-        /// for interactive labels.
+        /// Legal footnotes only, 15 px: an x-height of at least 8 px as EN 301 549 recommends. Never for
+        /// interactive labels.
         ///
         /// Token `text.size.fine`.
         public static let textSizeFine: CGFloat = 15

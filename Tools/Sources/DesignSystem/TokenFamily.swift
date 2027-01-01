@@ -34,6 +34,9 @@ struct TokenFamily {
     /// The type of its constants, if Swift does not find it out by itself.
     let type: String?
 
+    /// What its constants measure.
+    var measure = Measure.anything
+
     /// The groups whose tokens belong to the family.
     let groups: [Group]
 
@@ -64,7 +67,7 @@ struct TokenFamily {
     ///   - group: The group to which it belongs.
     /// - Returns: The constant, or nothing if apps do not need the token.
     private func constant(for token: DesignToken, in group: Group) -> String? {
-        guard token.isForApps, let value = SwiftValue(token.value) else {
+        guard token.isForApps, measure.suits(token.value), let value = SwiftValue(token.value) else {
             return nil
         }
         let path = group.isNamed ? token.path : Array(token.path.dropFirst(group.path.count))

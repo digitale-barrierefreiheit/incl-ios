@@ -14,7 +14,8 @@ extension DbfTokens {
         /// Token `icon.scale.inline`.
         public static let scaleInline: CGFloat = 1.125
 
-        /// Status symbol of a notice: 24 px next to the 16 px label.
+        /// Status symbol of a notice: 24 px next to the 16 px label. Also the arrows of a Carousel, 27 px: a
+        /// narrow tip looks smaller than other symbols.
         ///
         /// Token `icon.scale.status`.
         public static let scaleStatus: CGFloat = 1.5

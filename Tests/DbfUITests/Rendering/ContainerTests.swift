@@ -25,7 +25,7 @@ struct ContainerTests {
     /// Otherwise a disclosure in it would close the section around it as soon as somebody opens it.
     @Test func setsContentsApartFromSections() {
         let place = Witness<DisclosurePlace>.Memory()
-        let openSection = Witness<Binding<OpenSection>?>.Memory()
+        let openSection = Witness<OpenSection?>.Memory()
         let accordion = DbfAccordion {
             DbfDisclosure("Untertitel", isExpanded: .constant(true)) {
                 Witness(of: \.disclosurePlace, memory: place)

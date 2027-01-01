@@ -44,7 +44,7 @@ struct ControlSurfaceTests {
     /// - Throws: An error if there is no picture.
     @Test func joinsBothLines() throws {
         let surface = ControlSurface(
-            palette: ControlPalette(words: .text, frame: Paint(.text), innerLine: Paint(.text)),
+            palette: Palette(words: .text, frame: Paint(.text), innerLine: Paint(.text)),
             shape: RoundedEnds(.horizontal),
             smallestSize: CGSize(width: 2 * Self.size, height: Self.size)
         )

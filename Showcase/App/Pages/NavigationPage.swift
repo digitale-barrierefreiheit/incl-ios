@@ -3,22 +3,14 @@ import SwiftUI
 
 /// The areas of an app.
 struct NavigationPage: View {
-    /// The area that people see.
-    @State private var area = Area.events
+    /// Whether each app has the whole screen for itself.
+    @Environment(\.isExampleAlone) private var isExampleAlone
 
-    /// A small app with three areas, one of which has a button in the bar of its page.
+    /// An app in which something waits, and for the pictures another one without.
     var body: some View {
-        VStack {
-            DbfNavigation(selection: $area, destinations: Area.allCases.map(\.destination)) { area in
-                if area == .contact {
-                    NavigationStack {
-                        AreaPage(area: area).toolbar { Button("Anrufen") {} }
-                    }
-                } else {
-                    AreaPage(area: area)
-                }
-            }
+        if isExampleAlone {
+            MemberApp(areas: [.home, .events, .contact]).exhibited(as: "navigation-areas")
         }
-        .exhibited(as: "navigation-areas")
+        MemberApp(areas: [.home, .events, .messages]).exhibited(as: "navigation-count")
     }
 }

@@ -55,10 +55,17 @@ struct ChoiceStateTests {
     }
 
     /// A check mark says that a control is on, unless a symbol stands there or the app leaves the mark out.
+    ///
+    /// Whoever has asked for more contrast sees the mark also where the app leaves it out.
     @Test func showsACheckMarkWithoutASymbol() {
-        #expect(ChoiceWords(title: "Liste").hasCheckMark)
-        #expect(!ChoiceWords(title: "Liste", icon: .captions).hasCheckMark)
-        #expect(!ChoiceWords(title: "Liste", isCheckMarkHidden: true).hasCheckMark)
+        let hidden = ChoiceWords(title: "Liste", isCheckMarkHidden: true)
+        #expect(ChoiceWords(title: "Liste").hasCheckMark(withMoreContrast: false))
+        #expect(!hidden.hasCheckMark(withMoreContrast: false))
+        #expect(hidden.hasCheckMark(withMoreContrast: true))
+        for hasMoreContrast in [false, true] {
+            let symbol = ChoiceWords(title: "Liste", icon: .captions)
+            #expect(!symbol.hasCheckMark(withMoreContrast: hasMoreContrast))
+        }
     }
 
     /// Words disappear only if a symbol stands in for them.

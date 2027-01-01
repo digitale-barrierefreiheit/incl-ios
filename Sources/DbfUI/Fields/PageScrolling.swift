@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 /// Leaves every finger on a text area to the page.
 ///
@@ -21,31 +20,5 @@ struct PageScrolling: ViewModifier {
                 guard await place.isOnPage() else { return }
                 place.textView?.panGestureRecognizer.isEnabled = false
             }
-    }
-}
-
-/// The text view of the system at a place.
-extension Place {
-    /// The text view that fills the place.
-    ///
-    /// The nearest one counts, because another page may lie behind this one, such as behind a sheet.
-    fileprivate var textView: UITextView? {
-        guard let mark else { return nil }
-        return sequence(first: mark, next: \.superview).lazy
-            .compactMap { $0.textView(behind: mark) }
-            .first
-    }
-}
-
-/// The text views among the parts of a view.
-extension UIView {
-    /// Finds the text view that stands where a mark stands.
-    ///
-    /// - Parameter mark: The mark.
-    /// - Returns: The text view, or nothing if this view has none there.
-    fileprivate func textView(behind mark: UIView) -> UITextView? {
-        let center = mark.convert(CGPoint(x: mark.bounds.midX, y: mark.bounds.midY), to: self)
-        if let view = self as? UITextView, view.bounds.contains(center) { return view }
-        return subviews.lazy.compactMap { $0.textView(behind: mark) }.first
     }
 }

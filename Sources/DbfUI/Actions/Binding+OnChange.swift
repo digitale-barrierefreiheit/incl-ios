@@ -17,4 +17,20 @@ extension Binding {
             self.transaction(transaction).wrappedValue = newValue
         }
     }
+
+    /// Tells what has become of the value that a control has changed.
+    ///
+    /// Nobody hears of it when the app changes the value.
+    ///
+    /// - Parameter action: What happens right after the change, before anything on the page follows it.
+    /// - Returns: The same value.
+    @MainActor
+    func afterChange(_ action: @escaping @MainActor () -> Void) -> Binding {
+        Binding { @MainActor in
+            wrappedValue
+        } set: { @MainActor newValue, transaction in
+            self.transaction(transaction).wrappedValue = newValue
+            action()
+        }
+    }
 }

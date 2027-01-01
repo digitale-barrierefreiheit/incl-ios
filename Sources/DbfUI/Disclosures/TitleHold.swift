@@ -13,9 +13,8 @@ struct TitleHold: ViewModifier {
     /// - Returns: The sections as they are.
     func body(content: Content) -> some View {
         ScrollViewReader { page in
-            content.onChange(of: openSection.id) { _, section in
-                guard let section, let place = openSection.heldPlace else { return }
-                page.scrollTo(section, anchor: place)
+            content.onChange(of: openSection.heldTitle) { _, title in
+                if let title { page.scrollTo(title.section, anchor: title.place) }
             }
         }
     }

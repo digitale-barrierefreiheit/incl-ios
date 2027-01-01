@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// The ring of the logo before the words of a button whose action goes on.
+/// The ring of the logo as a sign that something goes on, in the color of what stands around it.
 ///
 /// It turns once a second, for five seconds at most, and stands still for people who want less motion.
 struct LoadingRing: View {
-    /// How often the ring turns before it stands still.
-    private static let turns = 5.0
+    /// How long the ring turns before it stands still.
+    nonisolated static let secondsInMotion = 5.0
 
     /// Whether people want as little motion as possible.
     @Environment(\.accessibilityReduceMotion) private var isMotionReduced
@@ -13,11 +13,18 @@ struct LoadingRing: View {
     /// How far the ring has turned.
     @State private var finishedTurns = 0.0
 
-    /// The width and the height, as large as a symbol beside the words.
-    @ScaledMetric(relativeTo: .body) private var size =
-        DbfTokens.Icon.scaleDefault * DbfTokens.Sizes.textSizeBody
+    /// The width and the height.
+    @ScaledMetric private var size: CGFloat
 
-    /// The ring in the color of the words.
+    /// Prepares the ring.
+    ///
+    /// - Parameter size: The width and the height at the default text size, by default those of a symbol
+    ///   beside words.
+    init(size: CGFloat = DbfTokens.Icon.scaleDefault * DbfTokens.Sizes.textSizeBody) {
+        _size = ScaledMetric(wrappedValue: size, relativeTo: .body)
+    }
+
+    /// The ring.
     var body: some View {
         Image("ring-outer", bundle: .module)
             .resizable()
@@ -30,6 +37,6 @@ struct LoadingRing: View {
     /// Sets the ring in motion.
     private func turn() {
         guard !isMotionReduced else { return }
-        withAnimation(.linear(duration: Self.turns)) { finishedTurns = Self.turns }
+        withAnimation(.linear(duration: Self.secondsInMotion)) { finishedTurns = Self.secondsInMotion }
     }
 }

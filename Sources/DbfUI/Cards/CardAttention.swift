@@ -6,6 +6,6 @@ enum CardAttention: CaseIterable {
     /// A pointer rests on the card.
     case pointedAt
 
-    /// A finger presses the card, or a keyboard has moved the focus to it.
+    /// Somebody presses the card.
     case held
 }

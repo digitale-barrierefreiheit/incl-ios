@@ -1,35 +1,37 @@
+import Observation
 import SwiftUI
 
 /// The only section of an accordion that is open.
-struct OpenSection {
-    /// What tells the section apart from the others, or nothing as long as people have opened none.
+///
+/// The accordion itself closes nothing, because an app may have taken the former section away. Each section
+/// closes as soon as it hears of another one.
+@MainActor
+@Observable
+final class OpenSection {
+    /// What tells the section apart from the others, or nothing as long as none has opened.
     private(set) var id: UUID?
 
-    /// The place in the window at which the page holds the title of the section, while the former one closes.
+    /// The title that the page holds in its place, now that the former section has closed.
     ///
     /// There is nothing to hold if no section closes, or if nobody sees the title.
-    private(set) var heldPlace: UnitPoint?
+    private(set) var heldTitle: HeldTitle?
 
-    /// Closes the section.
-    private var close: () -> Void = {}
+    /// The title of the section, as it stood when the section opened, or nothing if nobody saw it.
+    @ObservationIgnored private var title: HeldTitle?
 
-    /// Closes the section, because another one has opened.
+    /// Tells that a section is open now.
     ///
     /// - Parameters:
-    ///   - section: What tells the other section apart. If it is the same one, it stays open.
-    ///   - place: Where the title of the other section stands in the window, or nothing if nobody sees it.
-    ///   - close: Closes the other section when its turn has come.
-    mutating func change(to section: UUID, at place: UnitPoint?, close: @escaping () -> Void) {
+    ///   - section: What tells the section apart from the others.
+    ///   - place: Where its title stands in the window, or nothing if nobody sees it.
+    func open(_ section: UUID, withTitleAt place: UnitPoint?) {
         guard section != id else { return }
-        self.close()
-        heldPlace = id == nil ? nil : place
         id = section
-        self.close = close
+        title = place.map { HeldTitle(section: section, place: $0) }
     }
-}
 
-/// What a section learns from its accordion.
-extension EnvironmentValues {
-    /// The only section that is open, or nothing where several may be.
-    @Entry var openSection: Binding<OpenSection>? = nil
+    /// Lets the page hold the title of the section, because the former one has closed.
+    func holdTitle() {
+        heldTitle = title
+    }
 }

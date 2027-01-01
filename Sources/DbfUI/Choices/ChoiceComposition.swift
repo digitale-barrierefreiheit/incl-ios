@@ -15,6 +15,9 @@ struct ChoiceComposition {
     /// Whether the control is on.
     let isOn: Bool
 
+    /// Whether people have asked for more contrast.
+    let hasMoreContrast: Bool
+
     /// How the control stands beside others.
     let arrangement: ChoicePlace.Arrangement
 
@@ -27,7 +30,7 @@ struct ChoiceComposition {
     var fillsLine: Bool {
         switch arrangement {
         case .apart: room == .minimal && !words.isSymbolAlone
-        case .row: false
+        case .row, .toolbar: false
         case .column: true
         }
     }
@@ -36,7 +39,7 @@ struct ChoiceComposition {
     ///
     /// Where words start below each other it always has, so that none of them moves.
     var hasRoomForCheckMark: Bool {
-        words.hasCheckMark && (isOn || fillsLine)
+        hasCheckMark && (isOn || fillsLine)
     }
 
     /// The width and the height of the room in which the check mark stands.
@@ -61,14 +64,19 @@ struct ChoiceComposition {
     /// A symbol alone has as much of it there as above and below.
     var margin: CGFloat {
         guard !words.isSymbolAlone else { return DbfTokens.Sizes.space2 }
-        let isCheckMarkAway = words.hasCheckMark && !hasRoomForCheckMark
+        let isCheckMarkAway = hasCheckMark && !hasRoomForCheckMark
         return isCheckMarkAway ? smallestMargin + (checkMarkRoom + gap) / 2 : smallestMargin
+    }
+
+    /// Whether a check mark says that the control is on.
+    private var hasCheckMark: Bool {
+        words.hasCheckMark(withMoreContrast: hasMoreContrast)
     }
 
     /// The room between the edge and whatever stands next to it.
     private var smallestMargin: CGFloat {
         switch room {
-        case .ample: DbfTokens.Sizes.space4
+        case .ample: arrangement == .toolbar ? DbfTokens.Sizes.space1 * 3.5 : DbfTokens.Sizes.space4
         case .scarce: DbfTokens.Sizes.space2
         case .minimal: DbfTokens.Sizes.space1
         }

@@ -49,6 +49,21 @@ struct NeededHeightTests {
         expectNeededHeight(of: DbfFormSection(Self.words) { DbfTextField("Ort", text: .constant("")) })
     }
 
+    /// The buttons of a carousel keep all lines.
+    @Test func keepsTheLinesOfCarousels() {
+        let carousel = DbfCarousel(
+            "Folien",
+            items: [Slide(title: "Anfang"), Slide(title: "Mitte"), Slide(title: "Ende")],
+            description: \.title,
+            previousLabel: Self.words,
+            nextLabel: Self.words,
+            showsWords: true
+        ) { _ in
+            DbfCarouselItem { Color.blue }
+        }
+        expectNeededHeight(of: carousel)
+    }
+
     /// Notices and disclosures keep all lines.
     @Test func keepsTheLinesOfContainers() {
         expectNeededHeight(of: DbfNotice(.info, title: Self.words) { Text(Self.words) })
@@ -71,4 +86,13 @@ struct NeededHeightTests {
         #expect(needed > DbfTokens.Sizes.targetIos, sourceLocation: sourceLocation)
         #expect(taken >= needed, sourceLocation: sourceLocation)
     }
+}
+
+/// A picture of a talk.
+private struct Slide: Identifiable {
+    /// What it is about.
+    let title: String
+
+    /// The title, which no other picture has.
+    var id: String { title }
 }

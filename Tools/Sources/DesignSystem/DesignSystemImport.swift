@@ -56,6 +56,7 @@ public struct DesignSystemImport {
         var files = [
             "DbfColorRole.swift": ColorRoleFile(tokens: try tokens("semantic/light")).source,
             "DbfIcon.swift": symbols.source,
+            "Ring.swift": GoalRingFile(tokens: try tokens("primitive/ring")).source,
             ".swift-format-ignore": "*\n",
         ]
         for family in [.colors] + TokenFamily.measures {

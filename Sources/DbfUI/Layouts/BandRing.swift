@@ -30,13 +30,13 @@ struct BandRing: Equatable {
     /// Fits a ring into a band, if there is room for it.
     ///
     /// - Parameters:
-    ///   - bandWidth: The width of the band.
+    ///   - band: How far the band reaches.
     ///   - textScale: How large the person reads.
-    init?(bandWidth: CGFloat, textScale: CGFloat) {
-        guard bandWidth / textScale >= Self.narrowestBand else { return nil }
-        size = min(Self.largestSize, bandWidth * Self.shareOfBand)
-        let roomOutsidePage = max(0, (bandWidth - DbfTokens.Sizes.layoutPageMax * textScale) / 2)
-        roomBesideWords = max(0, size * Self.visibleWidth - roomOutsidePage)
+    init?(in band: BandExtent, textScale: CGFloat) {
+        guard band.width / textScale >= Self.narrowestBand else { return nil }
+        size = min(Self.largestSize, band.width * Self.shareOfBand)
+        let roomBesidePage = max(0, (band.onPage - DbfTokens.Sizes.layoutPageMax * textScale) / 2)
+        roomBesideWords = max(0, size * Self.visibleWidth - roomBesidePage - band.besidePage)
     }
 }
 
@@ -45,7 +45,7 @@ struct BandArc: View {
     /// The size of the ring.
     let ring: BandRing
 
-    /// The part of the ring that lies inside the band.
+    /// The part of the ring that lies inside the band, up to the edge of the window.
     ///
     /// VoiceOver skips it.
     var body: some View {
@@ -60,5 +60,6 @@ struct BandArc: View {
             }
             .clipped()
             .accessibilityHidden(true)
+            .ignoresSafeArea(edges: .horizontal)
     }
 }

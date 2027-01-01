@@ -35,5 +35,14 @@ struct CardSetting: Equatable {
 /// What a card learns from the list around it.
 extension EnvironmentValues {
     /// What the list around a card has decided for it.
-    @Entry var cardSetting: CardSetting = .alone
+    var cardSetting: CardSetting {
+        get { self[CardSettingKey.self] }
+        set { self[CardSettingKey.self] = newValue }
+    }
+}
+
+/// Names what a list decides for its cards.
+private struct CardSettingKey: PageBoundKey {
+    /// Outside of a list, a card stands alone.
+    static let defaultValue = CardSetting.alone
 }

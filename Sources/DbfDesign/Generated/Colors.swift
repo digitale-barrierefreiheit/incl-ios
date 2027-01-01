@@ -120,8 +120,8 @@ extension DbfTokens {
         /// Token `color.brand.gray-light`.
         public static let brandGrayLight = Color(hex: 0xE3E3E3)
 
-        /// Logo yellow. Small accents only (at most 10 % of an area, D-037): dots, highlight behind dark
-        /// text, focus halo, details on dark surfaces. Never text or meaning on light backgrounds.
+        /// Logo yellow. Small accents only (at most 10 % of an area): dots, highlight behind dark text, focus
+        /// halo, details on dark surfaces. Never text or meaning on light backgrounds.
         ///
         /// Token `color.brand.yellow`.
         public static let brandYellow = Color(hex: 0xFCEA10)
@@ -283,6 +283,46 @@ extension DbfTokens {
         ///
         /// Token `color.neutral.950`.
         public static let neutral950 = Color(hex: 0x18191B)
+
+        /// Warnings: 12 % of Bernstein 300.
+        ///
+        /// Token `color.neutral-tinted.amber`.
+        public static let neutralTintedAmber = Color(hex: 0x2F2B25)
+
+        /// Information: 12 % of Blau 300.
+        ///
+        /// Token `color.neutral-tinted.blue`.
+        public static let neutralTintedBlue = Color(hex: 0x242A30)
+
+        /// Success: 12 % of Grün 300.
+        ///
+        /// Token `color.neutral-tinted.green`.
+        public static let neutralTintedGreen = Color(hex: 0x232D2B)
+
+        /// Errors: 12 % of Rot 300.
+        ///
+        /// Token `color.neutral-tinted.red`.
+        public static let neutralTintedRed = Color(hex: 0x2F2829)
+
+        /// Important messages of the association: 12 % of the yellow of the logo.
+        ///
+        /// Token `color.neutral-tinted.yellow`.
+        public static let neutralTintedYellow = Color(hex: 0x2E2E23)
+
+        /// Token `color.neutral-tinted-darker.amber`.
+        public static let neutralTintedDarkerAmber = Color(hex: 0x2B2823)
+
+        /// Token `color.neutral-tinted-darker.blue`.
+        public static let neutralTintedDarkerBlue = Color(hex: 0x22272D)
+
+        /// Token `color.neutral-tinted-darker.green`.
+        public static let neutralTintedDarkerGreen = Color(hex: 0x222928)
+
+        /// Token `color.neutral-tinted-darker.red`.
+        public static let neutralTintedDarkerRed = Color(hex: 0x2B2526)
+
+        /// Token `color.neutral-tinted-darker.yellow`.
+        public static let neutralTintedDarkerYellow = Color(hex: 0x2A2B22)
 
         /// Token `color.red.100`.
         public static let red100 = Color(hex: 0xFFEDEB)

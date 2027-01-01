@@ -11,6 +11,9 @@ enum Page: String, CaseIterable, Identifiable {
     /// Buttons of which one is chosen.
     case segmentedButton = "segmented-button"
 
+    /// Several buttons that act on the content below them.
+    case toolbar
+
     /// Settings in a list.
     case settings = "switch"
 
@@ -22,6 +25,9 @@ enum Page: String, CaseIterable, Identifiable {
 
     /// One of many answers to a question.
     case dropdown
+
+    /// Answers from a list that is long enough for a search.
+    case selectionList = "selection-list"
 
     /// A line of text.
     case textField = "text-field"
@@ -35,11 +41,29 @@ enum Page: String, CaseIterable, Identifiable {
     /// A form that has been checked.
     case errorSummary = "error-summary"
 
+    /// Signs that something still goes on, or how far it is.
+    case progress
+
+    /// Pictures and cards that people look at one after the other.
+    case carousel
+
+    /// Questions and small tasks that cover the page.
+    case dialog
+
+    /// Settings and explanations that open at a button.
+    case popover
+
+    /// A tip about something new.
+    case callout
+
     /// Links in a text and in a list.
     case link
 
     /// Short texts that lead to further ones.
     case card
+
+    /// Words and numbers behind names.
+    case badge
 
     /// A title that opens more information.
     case disclosure
@@ -80,16 +104,24 @@ enum Page: String, CaseIterable, Identifiable {
         case .button: "Button"
         case .toggleButton: "Toggle Button"
         case .segmentedButton: "Segmented Button"
+        case .toolbar: "Toolbar"
         case .settings: "Switch"
         case .checkbox: "Checkbox"
         case .radioButton: "Radio Button"
         case .dropdown: "Dropdown"
+        case .selectionList: "Selection List"
         case .textField: "Text Field"
         case .textArea: "Text Area"
         case .notice: "Notice"
         case .errorSummary: "Error Summary"
+        case .progress: "Progress"
+        case .carousel: "Carousel"
+        case .dialog: "Dialog"
+        case .popover: "Popover"
+        case .callout: "Callout"
         case .link: "Link"
         case .card: "Card"
+        case .badge: "Badge"
         case .disclosure: "Disclosure"
         case .accordion: "Accordion"
         case .navigation: "Navigation"

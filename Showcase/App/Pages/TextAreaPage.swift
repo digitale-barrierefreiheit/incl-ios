@@ -24,6 +24,7 @@ struct TextAreaPage: View {
                     limit: 80
                 )
             }
+            Example("Nicht verfügbar", name: "text-area-disabled") { SupportQuestions() }
         }
     }
 }
