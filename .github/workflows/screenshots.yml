@@ -1,5 +1,6 @@
 # Takes the pictures of all examples for the manual of the design system. Started by hand, it keeps them
-# as a file for download, one for each device. If it fails, the pictures that exist until then are kept.
+# as a file for download, one for each device. If it fails, the pictures that exist until then are kept,
+# and so is what tells why.
 name: Screenshots
 
 on:
@@ -25,11 +26,11 @@ jobs:
     steps:
       - name: Check out the library
         uses: actions/checkout@v7
-      - name: Start the simulator
-        timeout-minutes: 20
-        run: Scripts/start-simulator.sh "${{ matrix.simulator }}" 27.2
+      - name: Prepare the simulator
+        timeout-minutes: 30
+        run: Scripts/prepare-simulator.sh "${{ matrix.simulator }}" 27.2
       - name: Take the pictures
-        timeout-minutes: 60
+        timeout-minutes: 120
         run: Scripts/take-screenshots.sh ${{ matrix.device }}
       - name: Keep the pictures
         if: ${{ !cancelled() }}
@@ -38,3 +39,11 @@ jobs:
           name: screenshots-${{ matrix.device }}
           path: Screenshots
           if-no-files-found: error
+      - name: Keep the results of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results ${{ matrix.device }}
+          path: |
+            ~/Library/Developer/Xcode/DerivedData/*/Logs/Test/*.xcresult
+            ~/Library/Logs/DiagnosticReports/*.ips

@@ -67,6 +67,8 @@ For everything else, somebody runs the scripts on a Mac, or a workflow on GitHub
 - **Tests** checks every push and every pull request: code and manual on Linux, the app on an iPhone and an iPad with the newest system, and on an iPhone with the oldest one, on macOS. It takes the design system as it is published on GitHub, so a change that needs something new from there is pushed after it.
 - **Screenshots** is started by hand and keeps the pictures as a download.
 
+If a job of theirs fails, it also keeps its results and the reports about crashes.
+
 Never claim that something works on iOS if it has only been compiled or tested on Linux.
 
 ## Project structure
@@ -180,7 +182,7 @@ Everything MUST be tested, and the tests come first:
 - `Showcase/UITests` holds what only a running app shows: a tap on a question leads into its field, an error to the place where it is corrected. `AccessibilityAuditTests` runs Apple's audit on every part of every example in light and in dark mode, without its two checks of the text size, which raise false alarms. It overlooks the bars of the system, whose words `contrast()` measures in a picture.
 - A test cannot turn on the dark mode of the device: `xcodebuild` ignores `XCUIDevice.appearance` without a word. The `Exhibition` takes its mode from `Start`.
 - On a fresh simulator, the system covers the keyboard with an introduction, on iOS 18 together with the bar above it, and what a test types gets lost. `launched(at:with:)` tells the system that people know it already.
-- On a new machine, the first start of a simulator takes several minutes, but Xcode gives a test only five of them to begin, and starts the simulator only then. The workflows therefore run `Scripts/start-simulator.sh` before, which waits until the simulator is ready.
+- On a new machine, the first start of a simulator takes several minutes, and that of an app or the keyboard may take some, too, because the system reads all its parts from the disk. Xcode waits only a moment for them, and starts the simulator only with the tests. The workflows therefore run `Scripts/prepare-simulator.sh` before, which waits until the simulator is ready and starts the showcase once. What goes wrong then does not count.
 - If a finger rests on a text field for a moment before it moves, iOS does not scroll the page, also with fields of its own. `scrollOn(by:)` therefore moves it at once.
 - A busy machine takes seconds for a single look at the app. UI tests wait with `timeout: .patience`, and `Scripts/test.sh` gives a failed test a second try.
 - `isHittable` is true as soon as people see a part of an element, on iOS 18 also behind the keyboard. On iOS 27, a test may stop when it asks an element far away from the screen. `comesIntoView()` waits until people see all of it, `staysOutOfView()` watches only its frame.
